@@ -1,29 +1,69 @@
-import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Card } from 'react-bootstrap'
-const character = ({ character }) => {
+import CharacterArt from './CharacterArt'
+import { show, isYes, isStub } from '../utils'
+
+const Character = ({ character, from }) => {
+  const { statistics: s = {}, defence: d = {} } = character
+  const stub = isStub(character)
+  const affiliations = (character.affiliation || []).filter((a) => a && a !== 'TBD')
+
   return (
-    <Card className="my-3 p-2 rounded" bg="dark">
-      <Link to={`/character/${character._id}`}>
-        <Card.Img src={character.image} variant="top" />
-      </Link>
+    <Link
+      to={`/character/${character.index}`}
+      state={{ from }}
+      className="char-card"
+      aria-label={`${character.name}, ${character.expansion}${
+        s.points ? `, Threat ${s.points}` : ''
+      }`}
+    >
+      <div className="char-card__art">
+        <CharacterArt character={character} />
 
-      <Card.Body className="text-center poppins">
-        <Link
-          to={`/character/${character._id}`}
-          className="text-decoration-none"
-        >
-          <Card.Title as="div" className="bold offwhite">
-            <strong>{character.name}</strong>
-          </Card.Title>
-        </Link>
+        {s.points ? (
+          <div className="threat-badge" title="Threat">
+            <small>Threat</small>
+            {s.points}
+          </div>
+        ) : null}
 
-        <Card.Text as="div">
-          <div className="regular offwhite">{character.expansion}</div>
-        </Card.Text>
-      </Card.Body>
-    </Card>
+        <div className="status-flags">
+          {isYes(character.owned) && <span className="flag flag--owned">Owned</span>}
+          {isYes(character.painted) && <span className="flag flag--painted">Painted</span>}
+          {stub && <span className="flag flag--pending">Stats pending</span>}
+        </div>
+      </div>
+
+      <h2 className="char-card__name">{character.name}</h2>
+
+      <div className="char-card__body">
+        <div className="char-card__meta">
+          <span className="code">{character.expansion}</span>
+          <span>{affiliations.slice(0, 2).join(' · ') || 'No affiliation listed'}</span>
+        </div>
+
+        {!stub && (
+          <div className="mini-stats" aria-label="Stamina and defences">
+            <div className="mini-stat">
+              <b>{show(s.health)}</b>
+              <span>STA</span>
+            </div>
+            <div className="mini-stat mini-stat--physical">
+              <b>{show(d.physical)}</b>
+              <span>PHY</span>
+            </div>
+            <div className="mini-stat mini-stat--energy">
+              <b>{show(d.energy)}</b>
+              <span>ENG</span>
+            </div>
+            <div className="mini-stat mini-stat--mystic">
+              <b>{show(d.mystic)}</b>
+              <span>MYS</span>
+            </div>
+          </div>
+        )}
+      </div>
+    </Link>
   )
 }
 
-export default character
+export default Character

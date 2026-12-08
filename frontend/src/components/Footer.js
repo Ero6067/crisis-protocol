@@ -1,14 +1,17 @@
-import { Container, Row, Col } from "react-bootstrap";
+import { Container } from 'react-bootstrap'
+
 const Footer = () => {
   return (
-    <footer>
+    <footer className="site-footer">
       <Container>
-        <Row className="g-0">
-          <Col className="text-center py-3">Copyright &copy; Kris Lafrance</Col>
-        </Row>
+        <p>Copyright &copy; Kris Lafrance</p>
+        <p>
+          Unofficial fan project. Marvel: Crisis Protocol and its characters belong to Marvel
+          and Atomic Mass Games.
+        </p>
       </Container>
     </footer>
-  );
-};
+  )
+}
 
-export default Footer;
+export default Footer

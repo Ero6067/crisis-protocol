@@ -1,31 +1,207 @@
-import { useState, useEffect } from 'react'
-import { Col, Row } from 'react-bootstrap'
+import { useState, useEffect, useMemo } from 'react'
+import { useSearchParams, useLocation } from 'react-router-dom'
+import { Container } from 'react-bootstrap'
 import Character from '../components/Character'
 import axios from 'axios'
+import { isYes, compareExpansion, powerName } from '../utils'
+
+const COLLECTION_FILTERS = {
+  all: { label: 'Everything', test: () => true },
+  owned: { label: 'Owned', test: (c) => isYes(c.owned) },
+  painted: { label: 'Owned & painted', test: (c) => isYes(c.owned) && isYes(c.painted) },
+  unpainted: { label: 'Owned, not painted', test: (c) => isYes(c.owned) && !isYes(c.painted) },
+  wanted: { label: "Don't own yet", test: (c) => !isYes(c.owned) },
+}
+
+const SORTS = {
+  expansion: { label: 'Release order', fn: (a, b) => compareExpansion(a.expansion, b.expansion) },
+  name: { label: 'Name (A–Z)', fn: (a, b) => a.name.localeCompare(b.name) },
+  'threat-desc': {
+    label: 'Threat (high → low)',
+    fn: (a, b) => (b.statistics?.points ?? -1) - (a.statistics?.points ?? -1),
+  },
+  'threat-asc': {
+    label: 'Threat (low → high)',
+    fn: (a, b) => (a.statistics?.points ?? 99) - (b.statistics?.points ?? 99),
+  },
+}
+
+const TITLES = {
+  all: ['Roster', 'Every released character'],
+  owned: ['My Collection', 'Miniatures on your shelf'],
+  painted: ['Painted', 'Table-ready and looking good'],
+  unpainted: ['Paint Queue', 'Owned but still grey plastic'],
+  wanted: ['Wishlist', "Characters you don't own yet"],
+}
 
 const HomeScreen = () => {
   const [characters, setCharacters] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [params, setParams] = useSearchParams()
+  const location = useLocation()
+
+  const q = params.get('q') || ''
+  const affiliation = params.get('affiliation') || ''
+  const collection = COLLECTION_FILTERS[params.get('collection')] ? params.get('collection') : 'all'
+  const sort = SORTS[params.get('sort')] ? params.get('sort') : 'expansion'
 
   useEffect(() => {
     const fetchCharacters = async () => {
-      const { data } = await axios.get('/api/characters')
-
-      setCharacters(data)
+      try {
+        const { data } = await axios.get('/api/characters')
+        setCharacters(data)
+      } catch (e) {
+        setError('Could not load characters. Is the backend running on port 5000?')
+      } finally {
+        setLoading(false)
+      }
     }
     fetchCharacters()
   }, [])
 
+  const setParam = (key, value, fallback = '') => {
+    const next = new URLSearchParams(params)
+    if (!value || value === fallback) next.delete(key)
+    else next.set(key, value)
+    setParams(next, { replace: true })
+  }
+
+  const affiliations = useMemo(
+    () =>
+      [...new Set(characters.flatMap((c) => c.affiliation || []))]
+        .filter((a) => a && a !== 'TBD')
+        .sort(),
+    [characters],
+  )
+
+  const results = useMemo(() => {
+    const needle = q.trim().toLowerCase()
+    return characters
+      .filter(COLLECTION_FILTERS[collection].test)
+      .filter((c) => !affiliation || (c.affiliation || []).includes(affiliation))
+      .filter((c) => {
+        if (!needle) return true
+        const hay = [c.name, c.alias, c.expansion, ...(c.superpowers || []).map(powerName)]
+          .join(' ')
+          .toLowerCase()
+        return hay.includes(needle)
+      })
+      .sort(SORTS[sort].fn)
+  }, [characters, q, affiliation, collection, sort])
+
+  const filtered = q || affiliation || collection !== 'all' || sort !== 'expansion'
+  const [title, subtitle] = TITLES[collection]
+  const from = location.pathname + location.search
+
   return (
-    <>
-      <h1 className="text-white">Characters</h1>
-      <Row>
-        {characters.map((character) => (
-          <Col key={character.index} sm={12} md={6} lg={4} xl={3}>
-            <Character character={character} />
-          </Col>
-        ))}
-      </Row>
-    </>
+    <Container>
+      <div className="page-title">
+        <h1>{title}</h1>
+        <p>{subtitle}</p>
+      </div>
+
+      <form className="toolbar panel" role="search" onSubmit={(e) => e.preventDefault()}>
+        <div className="field field--search">
+          <label htmlFor="q">Search</label>
+          <input
+            id="q"
+            type="search"
+            placeholder="Name, alias, pack (CP23) or superpower…"
+            value={q}
+            onChange={(e) => setParam('q', e.target.value)}
+          />
+        </div>
+
+        <div className="toolbar__filters">
+          <div className="field">
+            <label htmlFor="affiliation">Affiliation</label>
+            <select
+              id="affiliation"
+              value={affiliation}
+              onChange={(e) => setParam('affiliation', e.target.value)}
+            >
+              <option value="">All affiliations</option>
+              {affiliations.map((a) => (
+                <option key={a} value={a}>
+                  {a}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="field">
+            <label htmlFor="collection">Collection</label>
+            <select
+              id="collection"
+              value={collection}
+              onChange={(e) => setParam('collection', e.target.value, 'all')}
+            >
+              {Object.entries(COLLECTION_FILTERS).map(([key, f]) => (
+                <option key={key} value={key}>
+                  {f.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="field">
+            <label htmlFor="sort">Sort by</label>
+            <select
+              id="sort"
+              value={sort}
+              onChange={(e) => setParam('sort', e.target.value, 'expansion')}
+            >
+              {Object.entries(SORTS).map(([key, s]) => (
+                <option key={key} value={key}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </form>
+
+      {loading ? (
+        <div className="loading">Assembling the roster…</div>
+      ) : error ? (
+        <div className="empty-state panel">
+          <h2>Signal lost</h2>
+          <p>{error}</p>
+        </div>
+      ) : (
+        <>
+          <div className="result-bar" aria-live="polite">
+            <span>
+              Showing <strong>{results.length}</strong> of <strong>{characters.length}</strong>{' '}
+              characters
+            </span>
+            {filtered && (
+              <button
+                type="button"
+                className="btn-clear"
+                onClick={() => setParams({}, { replace: true })}
+              >
+                Clear filters
+              </button>
+            )}
+          </div>
+
+          {results.length ? (
+            <div className="roster-grid">
+              {results.map((character) => (
+                <Character key={character.index} character={character} from={from} />
+              ))}
+            </div>
+          ) : (
+            <div className="empty-state panel">
+              <h2>No heroes (or villains) found</h2>
+              <p>Try a different search or clear the filters.</p>
+            </div>
+          )}
+        </>
+      )}
+    </Container>
   )
 }
 
