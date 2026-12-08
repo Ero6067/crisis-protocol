@@ -8,6 +8,62 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [2.5.0] - 2026-12-08
+
+### Changed
+- Affiliations for every character now follow Atomic Mass Games' official Affiliation List (effective 1 December 2026).
+  - 123 characters that had no affiliations listed now have them.
+  - 44 characters gained affiliations AMG has added since.
+  - The Affiliation filter now also offers Hydra, Hellfire Club, Intelligencia, Thunderbolts, Weapon X, New Mutants, Winter Guard, Sentinels, X-Factor, Legion of the Lost, Thralls of Dracula and Servants of the Apocalypse.
+- Winter Soldier and Punisher are no longer listed as Unaffiliated, and Doctor Strange, Sorcerer Supreme is no longer in Midnight Sons, matching AMG's current list.
+
+### Notes
+- Characters with two forms share the same affiliations: Ant-Man, Wasp, Hood, Ms. Marvel and Hulkbuster.
+- Servants of the Apocalypse also includes the characters AMG lists as possible Horsemen.
+- Hydra Troopers and Hand Ninjas aren't on AMG's list, so they still have none.
+
+## [2.4.3] - 2026-12-08
+
+### Changed
+- Marked 17 characters as owned: Dormammu, Clea, Shang-Chi, Silver Sable, Red Skull (Hydra), Hydra Troopers, Nick Fury Sr. and Howling Commandos, Baron Strucker, Arnim Zola, Steve Rogers, Captain America, The Original Human Torch, Shadowland Daredevil, Elektra, Hand Ninjas, Black Swan, Supergiant and The Blob
+
+## [2.4.2] - 2026-12-08
+
+### Changed
+- Marked the 5 Black Order characters as owned: Corvus Glaive, Proxima Midnight, Black Dwarf, Ebony Maw and Thanos, The Mad Titan
+
+## [2.4.1] - 2026-12-08
+
+### Added
+- A Threat column in the roster's list view, shown in the same yellow as the threat badge on the tiles. Characters whose stats aren't published yet show a dash. On phones, the threat sits next to the owned status.
+
+## [2.4.0] - 2026-12-08
+
+### Added
+- A Tiles / List switch on the roster. The list view shows every character's name, owned status and affiliations in a compact table.
+  - Clicking an affiliation tag in the list filters the roster to that affiliation.
+  - The app remembers your choice in the browser, so it stays the same between visits and across the roster, My Collection, Paint Queue and Wishlist.
+  - On phones, each row stacks the name and owned status above the affiliations.
+
+## [2.3.1] - 2026-12-08
+
+### Changed
+- Marked 14 characters as owned: Jean Grey, Cassandra Nova, Omega Red, Nick Fury, Juggernaut, Colossus, Magik, Gambit, Rogue, Baron Mordo, Doctor Voodoo, Hood (Possessed), Mephisto, Lord of Temptation and Doctor Strange, Sorcerer Supreme
+
+## [2.3.0] - 2026-12-08
+
+### Added
+- Photos for the 117 characters that had none, so every character on the roster now has a picture. Like the earlier ones, they're linked from Atomic Mass Games' image server, not copied into the repo.
+  - Where AMG has a photo of the character on their own, that photo is used.
+  - Where a pack only has a group shot, `imageFocus` frames the right figure.
+
+### Notes
+- Mostly, the photos are AMG's product shots. The 2023 core set characters use their individual reveal photos.
+- Baron Helmut Zemo uses AMG's 2019-vs-2023 comparison image, framed on the 2023 sculpt, because it's the only single photo of him.
+- The Rival Panels: Battle for the Throne characters use gallery photos, because the product shot is mostly terrain.
+- Bastion, Nimrod and Omega Sentinel (MCP09) use photos from the Asmodee US web store. AMG's gallery has only the box art and a promo graphic for that pack.
+- Hand Ninjas use the Asmodee US store photo from the Criminal Underworld pack, which shows them on their own.
+
 ## [2.2.0] - 2026-12-08
 
 ### Added

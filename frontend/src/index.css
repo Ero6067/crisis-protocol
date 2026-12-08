@@ -44,9 +44,15 @@ body {
   line-height: 1.55;
   /* faint halftone dots + a red glow behind the header */
   background-image:
-    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(232, 35, 47, 0.22), transparent 70%),
+    radial-gradient(
+      ellipse 80% 40% at 50% -10%,
+      rgba(232, 35, 47, 0.22),
+      transparent 70%
+    ),
     radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1.4px);
-  background-size: 100% 100%, 7px 7px;
+  background-size:
+    100% 100%,
+    7px 7px;
   background-attachment: fixed;
 }
 
@@ -92,7 +98,14 @@ h3,
 .panel {
   background: var(--panel);
   border: 1px solid var(--line);
-  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
 }
 
 /* ---------- header ---------- */
@@ -342,6 +355,198 @@ h3,
   background: var(--hero-red-dark);
 }
 
+.result-bar__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---------- tiles / list switch ---------- */
+.view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--line);
+}
+
+.view-toggle__btn {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  padding: 0.3rem 0.9rem 0.15rem;
+  cursor: pointer;
+}
+
+.view-toggle__btn + .view-toggle__btn {
+  border-left: 1px solid var(--line);
+}
+
+.view-toggle__btn:hover {
+  color: #fff;
+}
+
+.view-toggle__btn[aria-pressed="true"] {
+  background: var(--hero-red);
+  color: #fff;
+}
+
+.view-toggle__btn:focus-visible {
+  outline: 2px solid var(--energy);
+  outline-offset: 2px;
+}
+
+/* ---------- list view ---------- */
+.roster-list-wrap {
+  padding: 0.35rem 0 var(--cut);
+}
+
+.roster-list {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.roster-list thead th {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-align: left;
+  padding: 0.5rem 1rem 0.4rem;
+  border-bottom: 2px solid var(--line);
+}
+
+.roster-list tbody th,
+.roster-list td {
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  text-align: left;
+}
+
+.roster-list tbody tr:last-child th,
+.roster-list tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.roster-list tbody tr:hover {
+  background: var(--panel-2);
+}
+
+.roster-list__name {
+  font-weight: normal;
+}
+
+.roster-list__name a {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.roster-list__name a:hover,
+.roster-list__name a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--hero-red);
+  text-decoration-thickness: 2px;
+}
+
+.roster-list__owned {
+  white-space: nowrap;
+  width: 1%;
+}
+
+.roster-list .roster-list__threat {
+  width: 1%;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.roster-list__threat-value {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--threat);
+}
+
+/* The column header says "Threat" on wide screens; the label only shows on phones. */
+.roster-list__threat-value small {
+  display: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.roster-list__not-owned,
+.roster-list__none {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.chip--small {
+  font-size: 0.92rem;
+  padding: 0.25rem 0.55rem 0.15rem;
+}
+
+button.chip {
+  cursor: pointer;
+}
+
+button.chip:hover,
+button.chip:focus-visible {
+  border-color: var(--energy);
+  color: #fff;
+}
+
+/* Phones: each row becomes name + owned on top, affiliations underneath. */
+@media (max-width: 600px) {
+  .roster-list thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .roster-list tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    column-gap: 0.75rem;
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .roster-list tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .roster-list tbody th,
+  .roster-list td {
+    padding: 0;
+    border: 0;
+  }
+
+  .roster-list__owned,
+  .roster-list .roster-list__threat {
+    width: auto;
+  }
+
+  .roster-list__threat-value small {
+    display: inline;
+  }
+
+  .roster-list__affiliations {
+    grid-column: 1 / -1;
+    padding-top: 0.4rem !important;
+  }
+}
+
 .empty-state {
   padding: 3rem 1rem;
   text-align: center;
@@ -368,8 +573,17 @@ h3,
   color: var(--text);
   background: var(--panel);
   border: 1px solid var(--line);
-  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
-  transition: transform 0.12s ease, background 0.12s ease;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
+  transition:
+    transform 0.12s ease,
+    background 0.12s ease;
 }
 
 .char-card:hover,
@@ -404,7 +618,11 @@ h3,
   display: grid;
   place-items: center;
   background:
-    radial-gradient(circle at 50% 40%, rgba(56, 198, 244, 0.12), transparent 60%),
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(56, 198, 244, 0.12),
+      transparent 60%
+    ),
     repeating-linear-gradient(135deg, #10131b 0 10px, #0c0f16 10px 20px);
   font-family: var(--font-display);
   font-size: 4.5rem;

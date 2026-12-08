@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { useSearchParams, useLocation } from 'react-router-dom'
 import { Container } from 'react-bootstrap'
 import Character from '../components/Character'
+import RosterList from '../components/RosterList'
 import axios from 'axios'
 import { isYes, compareExpansion, powerName } from '../utils'
 
@@ -34,7 +35,22 @@ const TITLES = {
   wanted: ['Wishlist', "Characters you don't own yet"],
 }
 
+// Tiles or list. The choice is remembered in the browser between visits.
+const VIEWS = [
+  { key: 'tiles', label: 'Tiles' },
+  { key: 'list', label: 'List' },
+]
+const VIEW_KEY = 'roster-view'
+const savedView = () => {
+  try {
+    return localStorage.getItem(VIEW_KEY) === 'list' ? 'list' : 'tiles'
+  } catch (e) {
+    return 'tiles'
+  }
+}
+
 const HomeScreen = () => {
+  const [view, setView] = useState(savedView)
   const [characters, setCharacters] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -59,6 +75,15 @@ const HomeScreen = () => {
     }
     fetchCharacters()
   }, [])
+
+  const chooseView = (next) => {
+    setView(next)
+    try {
+      localStorage.setItem(VIEW_KEY, next)
+    } catch (e) {
+      // storage blocked (e.g. private mode): the choice just isn't remembered
+    }
+  }
 
   const setParam = (key, value, fallback = '') => {
     const next = new URLSearchParams(params)
@@ -176,27 +201,50 @@ const HomeScreen = () => {
               Showing <strong>{results.length}</strong> of <strong>{characters.length}</strong>{' '}
               characters
             </span>
-            {filtered && (
-              <button
-                type="button"
-                className="btn-clear"
-                onClick={() => setParams({}, { replace: true })}
-              >
-                Clear filters
-              </button>
-            )}
+            <div className="result-bar__actions">
+              {filtered && (
+                <button
+                  type="button"
+                  className="btn-clear"
+                  onClick={() => setParams({}, { replace: true })}
+                >
+                  Clear filters
+                </button>
+              )}
+              <div className="view-toggle" role="group" aria-label="Roster layout">
+                {VIEWS.map((v) => (
+                  <button
+                    key={v.key}
+                    type="button"
+                    className="view-toggle__btn"
+                    aria-pressed={view === v.key}
+                    onClick={() => chooseView(v.key)}
+                  >
+                    {v.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
-          {results.length ? (
+          {!results.length ? (
+            <div className="empty-state panel">
+              <h2>No heroes (or villains) found</h2>
+              <p>Try a different search or clear the filters.</p>
+            </div>
+          ) : view === 'list' ? (
+            <div className="panel roster-list-wrap">
+              <RosterList
+                characters={results}
+                from={from}
+                onAffiliation={(a) => setParam('affiliation', a)}
+              />
+            </div>
+          ) : (
             <div className="roster-grid">
               {results.map((character) => (
                 <Character key={character.index} character={character} from={from} />
               ))}
-            </div>
-          ) : (
-            <div className="empty-state panel">
-              <h2>No heroes (or villains) found</h2>
-              <p>Try a different search or clear the filters.</p>
             </div>
           )}
         </>
