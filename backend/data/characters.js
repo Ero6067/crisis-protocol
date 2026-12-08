@@ -62,19 +62,19 @@ const characters = [
         name: 'Charge',
         type: 'Active',
         cost: 2,
-        text: 'Action: This Character immediately makes a move action folled by an attack action. This superpower can be used only once per turn',
+        text: 'Action: This Character immediately makes a move action followed by an attack action. This superpower can be used only once per turn',
       },
       {
         name: 'Counter-Strike',
         type: 'Active',
         cost: 2,
-        text: 'After an attack agains this character is resolved, it may use this superpower. If the attacker is withing [range 3], roll four dice. Deal 1 damage to the attacker for each [Crit] and [Wildcard] rolled.',
+        text: 'After an attack against this character is resolved, it may use this superpower. If the attacker is within [range 3], roll four dice. Deal 1 damage to the attacker for each [Crit] and [Wildcard] rolled.',
       },
       {
         name: 'Master Swordsman',
         type: 'Reactive',
         cost: 2,
-        text: "When it is the target of a [Physical] attack or targets a character with a [Physical] attack, this character may use this superpower. If the enemy character is within [range 2], this character may reroll any number of it's attack or defence dice.",
+        text: "When it is the target of a [Physical] attack or targets a character with a [Physical] attack, this character may use this superpower. If the enemy character is within [range 2], this character may reroll any number of its attack or defence dice.",
       },
       {
         name: 'Strategic Genius',
@@ -157,7 +157,7 @@ const characters = [
         name: 'Counter-Strike',
         type: 'Active',
         cost: 2,
-        text: 'After an attack agains this character is resolved, it may use this superpower. If the attacker is withing [range 3], roll four dice. Deal 1 damage to the attacker for each [Crit] and [Wildcard] rolled.',
+        text: 'After an attack against this character is resolved, it may use this superpower. If the attacker is within [range 3], roll four dice. Deal 1 damage to the attacker for each [Crit] and [Wildcard] rolled.',
       },
       {
         name: 'Martial Artist',
@@ -793,7 +793,7 @@ const characters = [
       mystic: 3,
     },
 
-    affiliation: ['Asgardian', 'Avengers'],
+    affiliation: ['Asgard', 'Avengers'],
     attacks: [],
     superpowers: [
       'Strike',
@@ -827,7 +827,7 @@ const characters = [
       mystic: 3,
     },
 
-    affiliation: ['Asgardian'],
+    affiliation: ['Asgard'],
     attacks: [],
     superpowers: [
       'Strike',
@@ -859,7 +859,7 @@ const characters = [
       mystic: 4,
     },
 
-    affiliation: ['Asgardian'],
+    affiliation: ['Asgard'],
     attacks: [],
     superpowers: [
       'Hel Forged Blade',
@@ -891,7 +891,7 @@ const characters = [
       mystic: 4,
     },
 
-    affiliation: ['Asgardian', 'Cabal'],
+    affiliation: ['Asgard', 'Cabal'],
     attacks: [],
     superpowers: [
       'Strike',
@@ -1260,7 +1260,7 @@ const characters = [
     expansion: 'CP19',
   },
   {
-    index: 'darx-the-destroyer',
+    index: 'drax-the-destroyer',
     name: 'Drax the Destroyer',
     alias: 'Drax',
     statistics: {
@@ -1320,7 +1320,7 @@ const characters = [
     ],
     baseType: '50mm',
     image: 'images/home/CP20_Ronan.png',
-    painted: 'nyes',
+    painted: 'yes',
     owned: 'yes',
     expansion: 'CP20',
   },
@@ -1726,8 +1726,8 @@ const characters = [
     superpowers: [
       'Xiphos, the Sword of the Stars',
       'Blades of Ichor',
-      "Heven's Wrath",
-      "Odindottir's Might",
+      "Heaven's Wrath",
+      "Odinsdottir's Might",
       'Angelic Assassin',
       'Asgardian',
       'Living Ribbons',
@@ -1821,7 +1821,7 @@ const characters = [
       mystic: 2,
     },
 
-    affiliation: ['Cabal', 'Crime Syndicate'],
+    affiliation: ['Cabal', 'Criminal Syndicate'],
     attacks: [],
     superpowers: [
       'Throwing Knife',
@@ -1864,7 +1864,7 @@ const characters = [
       'Rogue Agent',
     ],
     baseType: '35mm',
-    image: 'images/home/CP32_Taskmaser.png',
+    image: 'images/home/CP32_Taskmaster.png',
     painted: 'yes',
     owned: 'yes',
     expansion: 'CP32',
@@ -1972,7 +1972,7 @@ const characters = [
   {
     index: 'medusa',
     name: 'Medusa',
-    alias: 'Medusalith Amazquelin-Boltagon',
+    alias: 'Medusalith Amaquelin-Boltagon',
     statistics: {
       health: 6,
       speed: 'M',
@@ -2094,7 +2094,7 @@ const characters = [
       'Friendly Neighborhood Spider-Team',
       'Web Swing',
       'Witty Banter',
-      'Masterd Spider-Sense',
+      'Mastered Spider-Sense',
       'Wall Crawler',
     ],
     baseType: '50mm',
@@ -2106,7 +2106,7 @@ const characters = [
   {
     index: 'black-cat',
     name: 'Black Cat',
-    alias: 'Felecia Hardy',
+    alias: 'Felicia Hardy',
     statistics: {
       health: 5,
       speed: 'L',
@@ -2254,7 +2254,7 @@ const characters = [
       mystic: 2,
     },
 
-    affiliation: ['Avengers', 'Defenders', 'Uncanny X-Men', 'X-force'],
+    affiliation: ['Avengers', 'Defenders', 'Uncanny X-Men', 'X-Force'],
     attacks: [],
     superpowers: [
       'Adamantium Slash',
@@ -2271,7 +2271,7 @@ const characters = [
     expansion: 'CP40',
   },
   {
-    index: 'sabertooth',
+    index: 'sabretooth',
     name: 'Sabretooth',
     alias: 'Victor Creed',
     statistics: {
@@ -2286,7 +2286,7 @@ const characters = [
       mystic: 3,
     },
 
-    affiliation: ['Brotherhood of Evil Mutants', 'Cabal', 'X-Force'],
+    affiliation: ['Brotherhood of Mutants', 'Cabal', 'X-Force'],
     attacks: [],
     superpowers: [
       'Claw Slash',
@@ -2403,7 +2403,7 @@ const characters = [
   {
     index: 'toad',
     name: 'Toad',
-    alias: 'Mortimore Toynbee',
+    alias: 'Mortimer Toynbee',
     statistics: {
       health: 5,
       speed: 'M',
@@ -2449,14 +2449,14 @@ const characters = [
       mystic: 3,
     },
 
-    affiliation: ['Avengers', 'Inhumans', 'Uncannny X-Men'],
+    affiliation: ['Avengers', 'Inhumans', 'Uncanny X-Men'],
     attacks: [],
     superpowers: [
       'Acrobatic Strike',
       'Animalistic Freestyle',
       'Baser Instincts',
       'Stars and Garters',
-      'Disconcerting, Yet Provatative!',
+      'Disconcerting, Yet Provocative!',
       'Wall Crawler',
     ],
     baseType: '50mm',
@@ -2486,7 +2486,7 @@ const characters = [
     superpowers: [
       'Pistol',
       'Espionage',
-      'Freedon Force (Affiliation: Brotherhood of Mutants)',
+      'Freedom Force (Affiliation: Brotherhood of Mutants)',
       'Expert Sabotage',
       'Martial Artist',
       'Shapeshifter',
@@ -2584,7 +2584,7 @@ const characters = [
       'Strike',
       'Genetic Splicing',
       'Recombinant Disintegration',
-      'Engeered Perfection',
+      'Engineered Perfection',
       'Genetic Negotiation',
       'Such Fun Little Playthings',
       'Molecular Regeneration',
@@ -2945,7 +2945,7 @@ const characters = [
       'Psionic Bolt',
       'Telekinetic Force',
       'Battlefield Manipulation',
-      'Matter Transmutaion',
+      'Matter Transmutation',
       'Shield Mind',
       'Latent Psychic Potential',
       'Flight',
@@ -2980,7 +2980,7 @@ const characters = [
       'Flesh Manipulation',
       'Biokinesis',
       'Psychic Distraction',
-      'Telekinetic Defelction',
+      'Telekinetic Deflection',
       'Telepathic Cloak',
       'Flight',
       'Healing Factor [1]',
@@ -3202,7 +3202,7 @@ const characters = [
       'Spear Thrust',
       'Corner the Beast',
       'Expert Tracker',
-      'Elixer of Calypso',
+      'Elixir of Calypso',
     ],
     baseType: '50mm',
     image: 'images/home/CP58_Kraven.png',
@@ -3457,7 +3457,7 @@ const characters = [
     superpowers: [
       'Supersonic Strike',
       'Cyclonic Vortex',
-      '"speed"ster',
+      'Speedster',
       "Can't Catch Me",
       'Supersonic Reflexes',
       'Wall Crawler',
@@ -3520,7 +3520,7 @@ const characters = [
     affiliation: ['Cabal', 'Convocation'],
     attacks: [],
     superpowers: [
-      'Staf of the Living Tribunal',
+      'Staff of the Living Tribunal',
       'Bolts of Bishru',
       'Rains fo Raggadorr',
       'Master of the Occult',
@@ -3554,7 +3554,7 @@ const characters = [
     affiliation: ['Avengers', 'Convocation', 'Midnight Sons'],
     attacks: [],
     superpowers: [
-      'Sprit Venom',
+      'Spirit Venom',
       'Staff of Legba',
       'Possession',
       'Spiritual Strength',
@@ -3585,7 +3585,7 @@ const characters = [
       mystic: 3,
     },
 
-    affiliation: ['Cabal', 'Crime Syndicate'],
+    affiliation: ['Cabal', 'Criminal Syndicate'],
     attacks: [],
     superpowers: [
       'Hex Shot',
@@ -3616,7 +3616,7 @@ const characters = [
       mystic: 3,
     },
 
-    affiliation: ['Cabal', 'Crime Syndicate'],
+    affiliation: ['Cabal', 'Criminal Syndicate'],
     attacks: [],
     superpowers: [
       'Razor Talons',
@@ -3652,7 +3652,7 @@ const characters = [
     superpowers: [
       'Baleful Bolts of Balthakk',
       'Deadly Daggers of Daveroth',
-      'Shining Circle of the Serphim',
+      'Shining Circle of the Seraphim',
       'Scalpel of St"range"',
       'Chosen of the Vishanti',
       'Eye of Agamotto',
@@ -3686,7 +3686,7 @@ const characters = [
     superpowers: [
       'Demon Claws of Denak',
       'Icy Tendrils of Ikthalon',
-      'Descendant of the Faultine',
+      'Descendant of the Faltine',
       "Oshtur's Mighty Hand",
       'Vapors of Dormammu',
       'Immunity [Incinerate]',
@@ -3701,7 +3701,7 @@ const characters = [
   //CP69 ?/?
   //CP70 ?/?
   {
-    index: 'honesy-badger',
+    index: 'honey-badger',
     name: 'Honey Badger',
     alias: 'Gabrielle Kinney',
     statistics: {

@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Row, Col, Image, ListGroupItem, ListGroup } from 'react-bootstrap'
 import axios from 'axios'
-// import characters from '../characters'
 
 const CharacterScreen = ({ match }) => {
   const [character, setCharacter] = useState({})
