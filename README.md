@@ -20,7 +20,9 @@ The site opens at http://localhost:3000, and the API runs at http://localhost:50
 
 ## About the data
 
-The character data lives in `backend/data/characters.js`. It was gathered from the [Atomic Mass Games product gallery](https://www.atomicmassgames.com/mcp-gallery/), the [Marvel: Crisis Protocol Wiki](https://marvelcrisisprotocol.fandom.com/wiki/Releases) stat cards from packs I own, and AMG's published stat card PDFs (August 2026 updates). Only unique characters are listed, not re-release bundles. Characters marked `dataStatus: 'stub'` still need their stats entered.
+The character data lives in `backend/data/characters.js`. It was gathered from the [Atomic Mass Games product gallery](https://www.atomicmassgames.com/mcp-gallery/), the [Marvel: Crisis Protocol Wiki](https://marvelcrisisprotocol.fandom.com/wiki/Releases), stat cards from packs I own, and AMG's published stat card PDFs (August 2026 updates). Only unique characters are listed, not re-release bundles. Characters marked `dataStatus: 'stub'` still need their stats entered.
+
+After editing the data, run `npm run check:data`. It checks every character for missing or malformed fields, such as an unknown speed, an attack with no strength or a superpower with no type, and lists anything it finds.
 
 ## Changes
 

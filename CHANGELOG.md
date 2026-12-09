@@ -8,6 +8,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [2.11.0] - 2026-12-08
+
+### Added
+- `npm run check:data` (`scripts/check-data.js`) checks every character for missing or malformed fields and exits with an error if it finds any. It covers:
+  - stats, defences and threat
+  - attacks: type, range, strength and power cost
+  - superpowers: type, and a cost for Active and Reactive ones ("X" is allowed)
+  - injured-side blocks
+  - pack codes, owned and painted values, base sizes and photo framing
+
+  All 248 characters pass. It needs no extra packages.
+
+### Removed
+- Unused packages:
+  - root: `react`, `react-dom`, `react-router`, `react-router-dom`, `history`, `scheduler`, `js-tokens`, `loose-envify`, `object-assign` and `regenerator-runtime`. The backend only needs `express` and `dotenv`.
+  - frontend: `@fortawesome/fontawesome-svg-core`, `react-router-bootstrap`, `bootstrap` (the app uses its own Bootswatch copy in `src/bootstrap.min.css`), `web-vitals` and `nodemon`.
+- Create React App's unused web-vitals reporting (`reportWebVitals.js`).
+- `backend/data/attacks.js`, an early placeholder list that nothing read.
+- The frontend's broken `dev` script, which pointed at a file that doesn't exist.
+
+### Changed
+- The root `package.json` now has an accurate description and points `main` at `backend/server.js`.
+
 ## [2.10.2] - 2026-12-08
 
 ### Changed
