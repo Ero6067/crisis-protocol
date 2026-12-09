@@ -8,6 +8,32 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.0.0] - 2026-12-08
+
+The project is now written in TypeScript and the frontend is built with Vite.
+
+### Changed
+- **TypeScript.** Every source file is now TypeScript (`.ts` and `.tsx`).
+  - `shared/types.ts` defines a character entry: its stats, defences, attacks, superpowers, injured side and collection fields. The backend data, the API and the frontend all use it, so a misspelt field or an invalid value (such as speed `'Q'` or attack type `'Enrgy'`) is now an error before the app runs.
+  - The character data is now `backend/data/characters.ts`, checked against those types.
+  - The backend runs as TypeScript directly in Node, with no build step. This needs Node.js 22.18 or newer.
+  - New `npm run typecheck`, and `npm run check`, which runs the type-check and then the data check.
+- **Vite.** The frontend is built with [Vite](https://vite.dev/) instead of Create React App, which is no longer maintained. The dev server starts in under a second, and production builds take about half a second instead of about 20.
+  - `npm run dev` still starts both servers, and the site is still at http://localhost:3000. Vite now refuses to start if port 3000 is taken, rather than moving to another port.
+  - `index.html` moved from `frontend/public/` to `frontend/`, and the Vite settings, including the `/api` proxy to the Express server, live in `frontend/vite.config.ts`.
+  - Production builds go to `frontend/dist/` instead of `frontend/build/`.
+- `npm run check:data` now checks only what types can't: number ranges, repeated ids and names, painted-but-not-owned, stubs that already have stats, and photo framing. Field names and types are left to the type-check.
+- The API returns a 404 with a message for an unknown character id, instead of an empty response.
+- The web app manifest uses the app's own name and colours instead of Create React App's placeholders.
+
+### Fixed
+- The API's startup message was printed before the server was ready to accept requests.
+
+### Removed
+- `react-scripts` and the unused Testing Library packages (about 1,500 installed packages in all).
+- Create React App's `frontend/README.md`, which described setup that no longer applies.
+- Support for superpowers stored as plain names; every superpower is now an object with a name and type.
+
 ## [2.11.0] - 2026-12-08
 
 ### Added

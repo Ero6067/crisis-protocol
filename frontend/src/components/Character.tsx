@@ -1,11 +1,18 @@
-import { Link } from 'react-router-dom'
-import CharacterArt from './CharacterArt'
-import { show, isYes, isStub } from '../utils'
+import { Link } from "react-router-dom";
+import CharacterArt from "./CharacterArt";
+import { show, isYes, isStub, shownAffiliations } from "../utils";
+import type { Character as CharacterData } from "../../../shared/types";
 
-const Character = ({ character, from }) => {
-  const { statistics: s = {}, defence: d = {} } = character
-  const stub = isStub(character)
-  const affiliations = (character.affiliation || []).filter((a) => a && a !== 'TBD')
+interface Props {
+  character: CharacterData;
+  /** Roster URL to return to from the detail page. */
+  from: string;
+}
+
+const Character = ({ character, from }: Props) => {
+  const { statistics: s, defence: d } = character;
+  const stub = isStub(character);
+  const affiliations = shownAffiliations(character);
 
   return (
     <Link
@@ -13,7 +20,7 @@ const Character = ({ character, from }) => {
       state={{ from }}
       className="char-card"
       aria-label={`${character.name}, ${character.expansion}${
-        s.points ? `, Threat ${s.points}` : ''
+        s.points ? `, Threat ${s.points}` : ""
       }`}
     >
       <div className="char-card__art">
@@ -27,8 +34,12 @@ const Character = ({ character, from }) => {
         ) : null}
 
         <div className="status-flags">
-          {isYes(character.owned) && <span className="flag flag--owned">Owned</span>}
-          {isYes(character.painted) && <span className="flag flag--painted">Painted</span>}
+          {isYes(character.owned) && (
+            <span className="flag flag--owned">Owned</span>
+          )}
+          {isYes(character.painted) && (
+            <span className="flag flag--painted">Painted</span>
+          )}
           {stub && <span className="flag flag--pending">Stats pending</span>}
         </div>
       </div>
@@ -38,7 +49,9 @@ const Character = ({ character, from }) => {
       <div className="char-card__body">
         <div className="char-card__meta">
           <span className="code">{character.expansion}</span>
-          <span>{affiliations.slice(0, 2).join(' · ') || 'No affiliation listed'}</span>
+          <span>
+            {affiliations.slice(0, 2).join(" · ") || "No affiliation listed"}
+          </span>
         </div>
 
         {!stub && (
@@ -63,7 +76,7 @@ const Character = ({ character, from }) => {
         )}
       </div>
     </Link>
-  )
-}
+  );
+};
 
-export default Character
+export default Character;

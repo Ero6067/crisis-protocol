@@ -1,0 +1,19 @@
+{
+  // Backend, shared types and scripts. Node runs these .ts files directly, so tsc only checks them.
+  // The frontend has its own settings in frontend/tsconfig.json.
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["backend", "shared", "scripts"]
+}

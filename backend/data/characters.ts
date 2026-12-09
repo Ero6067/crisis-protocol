@@ -1,6 +1,7 @@
-const characters = [
+import type { Character } from '../../shared/types.ts'
+
+const characters: Character[] = [
   {
-    // _id: 1,
     index: 'baron-zemo',
     name: 'Baron Zemo',
     alias: 'Helmut Zemo',

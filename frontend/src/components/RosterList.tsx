@@ -1,9 +1,18 @@
 import { Link } from "react-router-dom";
-import { isYes } from "../utils";
+import { isYes, shownAffiliations } from "../utils";
+import type { Character } from "../../../shared/types";
+
+interface Props {
+  characters: Character[];
+  /** Roster URL to return to from the detail page. */
+  from: string;
+  /** Called with an affiliation name when its chip is clicked. */
+  onAffiliation: (affiliation: string) => void;
+}
 
 // Compact table view of the roster: name, threat, owned status and affiliations.
 // Clicking an affiliation filters the roster by it (onAffiliation).
-const RosterList = ({ characters, from, onAffiliation }) => (
+const RosterList = ({ characters, from, onAffiliation }: Props) => (
   <table className="roster-list">
     <thead>
       <tr>
@@ -18,10 +27,8 @@ const RosterList = ({ characters, from, onAffiliation }) => (
     <tbody>
       {characters.map((c) => {
         const owned = isYes(c.owned);
-        const threat = c.statistics?.points;
-        const affiliations = (c.affiliation || []).filter(
-          (a) => a && a !== "TBD",
-        );
+        const threat = c.statistics.points;
+        const affiliations = shownAffiliations(c);
         return (
           <tr key={c.index}>
             <th scope="row" className="roster-list__name">

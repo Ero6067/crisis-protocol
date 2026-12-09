@@ -3,27 +3,51 @@ import { Link, useParams, useLocation } from "react-router-dom";
 import { Container } from "react-bootstrap";
 import axios from "axios";
 import CharacterArt from "../components/CharacterArt";
-import { show, speedName, isYes, isStub, compareExpansion } from "../utils";
+import {
+  show,
+  speedName,
+  isYes,
+  isStub,
+  compareExpansion,
+  shownAffiliations,
+} from "../utils";
+import type {
+  AttackType,
+  Character,
+  Defence,
+  Statistics,
+} from "../../../shared/types";
 
-const typeClass = (type = "") => {
-  const t = type.toLowerCase();
-  return ["physical", "energy", "mystic"].includes(t) ? t : "";
-};
+type Side = "healthy" | "injured";
+const SIDES: Side[] = ["healthy", "injured"];
+
+// CSS class suffix for an attack type, e.g. "Physical" -> "physical".
+const typeClass = (type: AttackType) => type.toLowerCase();
+
+interface Neighbours {
+  character?: Character;
+  prev?: Character | null;
+  next?: Character | null;
+}
+
+interface LocationState {
+  from?: string;
+}
 
 const CharacterScreen = () => {
-  const { id } = useParams();
+  const { id } = useParams<"id">();
   const location = useLocation();
-  const [characters, setCharacters] = useState(null);
+  const [characters, setCharacters] = useState<Character[] | null>(null);
   const [error, setError] = useState("");
   // Which side of the stat card to show; only characters with an `injured` block can switch.
-  const [side, setSide] = useState("healthy");
+  const [side, setSide] = useState<Side>("healthy");
 
   useEffect(() => {
     const fetchCharacters = async () => {
       try {
-        const { data } = await axios.get("/api/characters");
+        const { data } = await axios.get<Character[]>("/api/characters");
         setCharacters(data);
-      } catch (e) {
+      } catch {
         setError(
           "Could not load characters. Is the backend running on port 5000?",
         );
@@ -38,7 +62,7 @@ const CharacterScreen = () => {
   }, [id]);
 
   // Prev / next follow release order, like flipping through the binder.
-  const { character, prev, next } = useMemo(() => {
+  const { character, prev, next } = useMemo<Neighbours>(() => {
     if (!characters) return {};
     const ordered = [...characters].sort((a, b) =>
       compareExpansion(a.expansion, b.expansion),
@@ -51,7 +75,7 @@ const CharacterScreen = () => {
     };
   }, [characters, id]);
 
-  const backTo = location.state?.from || "/";
+  const backTo = (location.state as LocationState | null)?.from || "/";
 
   if (error) {
     return (
@@ -82,17 +106,19 @@ const CharacterScreen = () => {
 
   const stub = isStub(character);
   // The injured block only lists what differs from the healthy side.
-  const inj = !stub && character.injured;
-  const injured = Boolean(inj) && side === "injured";
-  const s = { ...character.statistics, ...(injured && inj.statistics) };
-  const d = { ...character.defence, ...(injured && inj.defence) };
-  const changedStat = (key) => injured && inj.statistics?.[key] !== undefined;
-  const changedDef = (key) => injured && inj.defence?.[key] !== undefined;
-  const affiliations = (character.affiliation || []).filter(
-    (a) => a && a !== "TBD",
-  );
-  const attacks = (injured && inj.attacks) || character.attacks || [];
-  const powers = (injured && inj.superpowers) || character.superpowers || [];
+  const inj = stub ? undefined : character.injured;
+  // `shown` is the injured block while the injured side is selected, otherwise undefined.
+  const shown = side === "injured" ? inj : undefined;
+  const injured = shown !== undefined;
+  const s: Statistics = { ...character.statistics, ...shown?.statistics };
+  const d: Defence = { ...character.defence, ...shown?.defence };
+  const changedStat = (key: keyof Statistics) =>
+    shown?.statistics?.[key] !== undefined;
+  const changedDef = (key: keyof Defence) =>
+    shown?.defence?.[key] !== undefined;
+  const affiliations = shownAffiliations(character);
+  const attacks = shown?.attacks ?? character.attacks;
+  const powers = shown?.superpowers ?? character.superpowers;
 
   return (
     <Container>
@@ -150,7 +176,7 @@ const CharacterScreen = () => {
                   role="group"
                   aria-label="Stat card side"
                 >
-                  {["healthy", "injured"].map((key) => (
+                  {SIDES.map((key) => (
                     <button
                       key={key}
                       type="button"
@@ -168,7 +194,7 @@ const CharacterScreen = () => {
               <p className="side-note">
                 Injured side. Values that change from the healthy side are
                 highlighted
-                {inj.attacks || inj.superpowers
+                {shown.attacks || shown.superpowers
                   ? ", and the attacks and superpowers below are the injured versions"
                   : ""}
                 .
@@ -254,9 +280,7 @@ const CharacterScreen = () => {
             <section className="section panel" aria-labelledby="h-attacks">
               <h2 id="h-attacks">
                 Attacks
-                {injured && inj.attacks && (
-                  <span className="side-tag">Injured</span>
-                )}
+                {shown?.attacks && <span className="side-tag">Injured</span>}
               </h2>
               {attacks.map((att) => (
                 <div
@@ -266,13 +290,11 @@ const CharacterScreen = () => {
                   <div className="attack__top">
                     <div>
                       <span className="attack__name">{att.name}</span>
-                      {att.type && (
-                        <span
-                          className={`attack__type type-${typeClass(att.type)}`}
-                        >
-                          {att.type}
-                        </span>
-                      )}
+                      <span
+                        className={`attack__type type-${typeClass(att.type)}`}
+                      >
+                        {att.type}
+                      </span>
                     </div>
                     <dl className="attack__nums">
                       <div className="attack__num">
@@ -289,7 +311,7 @@ const CharacterScreen = () => {
                       </div>
                     </dl>
                   </div>
-                  {(att.desc || []).length > 0 && (
+                  {att.desc.length > 0 && (
                     <ul>
                       {att.desc.map((line) => (
                         <li key={line}>{line}</li>
@@ -305,36 +327,20 @@ const CharacterScreen = () => {
             <section className="section panel" aria-labelledby="h-powers">
               <h2 id="h-powers">
                 Superpowers
-                {injured && inj.superpowers && (
+                {shown?.superpowers && (
                   <span className="side-tag">Injured</span>
                 )}
               </h2>
-              {powers.every((p) => typeof p === "string") ? (
-                <div className="chips">
-                  {powers.map((p) => (
-                    <span key={p} className="chip">
-                      {p}
-                    </span>
-                  ))}
+              {powers.map((p) => (
+                <div key={p.name} className="power">
+                  <span className="power__name">{p.name}</span>
+                  <span className="power__tag">{p.type}</span>
+                  {p.cost !== undefined && (
+                    <span className="power__tag">Cost {p.cost}</span>
+                  )}
+                  {p.text && <p>{p.text}</p>}
                 </div>
-              ) : (
-                powers.map((p) =>
-                  typeof p === "string" ? (
-                    <div key={p} className="power">
-                      <span className="power__name">{p}</span>
-                    </div>
-                  ) : (
-                    <div key={p.name} className="power">
-                      <span className="power__name">{p.name}</span>
-                      {p.type && <span className="power__tag">{p.type}</span>}
-                      {p.cost !== undefined && p.cost !== "" && (
-                        <span className="power__tag">Cost {p.cost}</span>
-                      )}
-                      {p.text && <p>{p.text}</p>}
-                    </div>
-                  ),
-                )
-              )}
+              ))}
             </section>
           )}
         </div>
