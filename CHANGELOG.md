@@ -8,6 +8,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [2.8.0] - 2026-12-08
+
+### Added
+- Full stats for 114 characters that were stubs, from AMG's August 2026 stat card PDFs: stamina, speed, size, defences, every attack (range, strength, power cost and effects) and every superpower (type, cost and text). Their tiles no longer say "Stats pending".
+- Hydra Troopers and Hand Ninjas use AMG's grunt cards. They have no threat value.
+
+### Notes
+- Each entry uses the card's healthy side. Injured-side changes aren't stored yet.
+- Emma Frost and Captain Marvel, Cosmic Avenger use their normal-form cards, not Diamond or Binary.
+- Card icons are written out as words: power, damage, Range, Size, and [Crit], [Wildcard], [Hit], [Block] and [Failure] for dice results. Short, Medium and Long stand for the move-distance icons.
+- 18 characters are still stubs, because AMG hasn't published their stat cards yet: the Sentinels (Bastion, Nimrod, Omega Sentinel, Prime Sentinels) and the MCP07–MCP25 characters.
+- Base sizes aren't on the cards, so new entries keep "TBD".
+
 ## [2.7.2] - 2026-12-08
 
 ### Changed
