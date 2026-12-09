@@ -2,7 +2,7 @@
 
 A collection tracker and character reference for **Marvel: Crisis Protocol**, the tabletop miniatures game by Atomic Mass Games.
 
-It lists every released character (222 so far) with its pack, stats, affiliations and superpowers, and tracks which miniatures I own and have painted. You can search the whole roster, filter it by affiliation or collection status, and open any character for a full stat-card view. Quick views show My Collection, the Paint Queue (owned but unpainted) and a Wishlist.
+It lists every released character (248 so far) with its pack, stats, affiliations, attacks and superpowers, and tracks which miniatures I own and have painted. You can search the whole roster, filter it by affiliation or collection status, and open any character for a full stat-card view, with a switch between the card's healthy and injured sides. Quick views show My Collection, the Paint Queue (owned but unpainted) and a Wishlist.
 
 **Built with:** React, React Router and React Bootstrap on the frontend, and a Node.js / Express API serving the character data.
 

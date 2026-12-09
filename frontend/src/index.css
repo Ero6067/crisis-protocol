@@ -17,6 +17,7 @@
   --hero-red: #e8232f;
   --hero-red-dark: #a3121b;
   --threat: #ffc93c;
+  --injured: #f28c38; /* the orange of a stat card's injured side */
   --owned: #4ade80;
   --painted: #f472b6;
   /* defence types (same everywhere) */
@@ -971,6 +972,46 @@ a.chip:hover {
   background: var(--ink);
 }
 
+/* ---------- healthy / injured stat card side ---------- */
+.section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.section__head h2 {
+  margin: 0;
+}
+
+.view-toggle__btn--injured[aria-pressed="true"] {
+  background: var(--injured);
+  color: var(--ink);
+}
+
+.side-note {
+  margin: 0 0 0.7rem;
+  color: var(--muted);
+  border-left: 4px solid var(--injured);
+  padding: 0.4rem 0.75rem;
+  background: var(--ink);
+}
+
+.stat.is-changed {
+  box-shadow: inset 0 0 0 2px var(--injured);
+}
+
+.side-tag {
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  padding: 0.25rem 0.5rem 0.12rem;
+  background: var(--injured);
+  color: var(--ink);
+}
+
 .collection-row {
   display: flex;
   gap: 0.6rem;
@@ -1022,7 +1063,7 @@ a.chip:hover {
 .attack__top {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 0.75rem;
   flex-wrap: wrap;
 }
@@ -1041,17 +1082,58 @@ a.chip:hover {
   margin-left: 0.5rem;
 }
 
+/* Range / Strength / Power: one boxed strip, split into cells like a stat card. */
 .attack__nums {
-  display: flex;
-  gap: 1rem;
-  font-family: var(--font-num);
-  font-size: 1.05rem;
+  display: inline-flex;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--line);
+  background: var(--panel);
+}
+
+/* Top edge in the attack's type colour, like the defence tiles. */
+.attack--physical .attack__nums {
+  border-top-color: var(--physical);
+}
+
+.attack--energy .attack__nums {
+  border-top-color: var(--energy);
+}
+
+.attack--mystic .attack__nums {
+  border-top-color: var(--mystic);
+}
+
+.attack__num {
+  min-width: 4.6rem;
+  padding: 0.25rem 0.65rem 0.3rem;
+  text-align: center;
+}
+
+.attack__num + .attack__num {
+  border-left: 1px solid var(--line);
+}
+
+.attack__num dt {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
   color: var(--muted);
 }
 
-.attack__nums b {
+.attack__num dd {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1;
   color: var(--text);
-  font-size: 1.3rem;
+}
+
+.attack__num--power dd {
+  color: var(--threat);
 }
 
 .attack ul,

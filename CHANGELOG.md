@@ -8,6 +8,33 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [2.10.2] - 2026-12-08
+
+### Changed
+- The range, strength and power strip on each attack has a top border in the attack's type colour (orange Physical, blue Energy, purple Mystic), matching the defence tiles.
+
+## [2.10.1] - 2026-12-08
+
+### Changed
+- Attack range, strength and power on the character page now sit in a boxed strip, one cell each with a divider between them, a small label above a large number, and the power cost in yellow.
+
+## [2.10.0] - 2026-12-08
+
+### Added
+- Injured-side stats for the 111 characters whose stat card changes when injured. Each entry has an `injured` block that stores only what differs from the healthy side: stamina, speed or size, defences, and the attacks or superpowers when those change.
+- A Healthy / Injured switch on the character page. It appears only when the injured side differs. Changed stats are outlined in orange, and the Attacks and Superpowers headings say "Injured" when they show the injured versions.
+
+### Fixed
+- Abilities whose type icon is drawn, not printed as a glyph, are no longer skipped. Green Goblin's injured side now lists his Oscorp Weaponry leadership.
+- Hidden leftovers in the stat card PDFs no longer leak into the data:
+  - placeholder "Xxx" text in Karnak's Pinpoint Weakness
+  - duplicate text layers, which made Karnak's Martial Artist appear twice and garbled
+  - a duplicate of The Blob's "Ha, Ha, Ha, That Tickles!"
+  - stray costs on Crystal's passive superpowers
+
+### Changed
+- README: the roster count is now 248, and the summary mentions attacks and the healthy/injured switch.
+
 ## [2.9.0] - 2026-12-08
 
 ### Changed
