@@ -2540,7 +2540,7 @@ const characters = [
       health: 3,
       speed: 'M',
       height: 2,
-      points: 3,
+      points: 2,
     },
     defence: {
       physical: 2,
@@ -3674,7 +3674,7 @@ const characters = [
       health: 5,
       speed: 'M',
       height: 2,
-      points: 4,
+      points: 3,
     },
     defence: {
       physical: 2,
@@ -3828,7 +3828,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -4004,7 +4004,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 5,
     },
     defence: {
       physical: null,
@@ -4061,7 +4061,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -4092,7 +4092,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -4118,7 +4118,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -4144,7 +4144,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -4175,7 +4175,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -4206,7 +4206,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -4232,7 +4232,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -4289,7 +4289,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -4315,7 +4315,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -4341,7 +4341,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -4367,7 +4367,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -4393,7 +4393,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 6,
     },
     defence: {
       physical: null,
@@ -4419,7 +4419,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -4445,7 +4445,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -4471,7 +4471,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -4497,7 +4497,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -4523,7 +4523,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 6,
     },
     defence: {
       physical: null,
@@ -4549,7 +4549,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 5,
     },
     defence: {
       physical: null,
@@ -4580,7 +4580,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -4611,7 +4611,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 6,
     },
     defence: {
       physical: null,
@@ -4642,7 +4642,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 5,
     },
     defence: {
       physical: null,
@@ -4673,7 +4673,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 7,
     },
     defence: {
       physical: null,
@@ -4699,7 +4699,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -4730,7 +4730,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -4761,7 +4761,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -4792,7 +4792,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -4823,7 +4823,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -4849,7 +4849,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -4875,7 +4875,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -4901,7 +4901,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -4927,7 +4927,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -4953,7 +4953,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -4979,7 +4979,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -5005,7 +5005,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 6,
     },
     defence: {
       physical: null,
@@ -5031,7 +5031,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -5062,7 +5062,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -5093,7 +5093,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -5124,7 +5124,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -5155,7 +5155,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 5,
     },
     defence: {
       physical: null,
@@ -5181,7 +5181,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -5207,7 +5207,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -5238,7 +5238,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 5,
     },
     defence: {
       physical: null,
@@ -5382,7 +5382,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -5413,7 +5413,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 5,
     },
     defence: {
       physical: null,
@@ -5439,7 +5439,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -5465,7 +5465,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -5496,7 +5496,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -5522,7 +5522,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -5548,7 +5548,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -5574,7 +5574,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -5605,7 +5605,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -5631,7 +5631,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 5,
     },
     defence: {
       physical: null,
@@ -5657,7 +5657,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -5683,7 +5683,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -5709,7 +5709,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -5740,7 +5740,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -5771,7 +5771,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 5,
     },
     defence: {
       physical: null,
@@ -5802,7 +5802,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 7,
     },
     defence: {
       physical: null,
@@ -5828,7 +5828,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -5854,7 +5854,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -5885,7 +5885,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 5,
     },
     defence: {
       physical: null,
@@ -5916,7 +5916,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -5947,7 +5947,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -5978,7 +5978,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -6009,7 +6009,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -6040,7 +6040,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 6,
     },
     defence: {
       physical: null,
@@ -6071,7 +6071,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -6102,7 +6102,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -6133,7 +6133,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -6164,7 +6164,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -6195,7 +6195,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -6226,7 +6226,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -6257,7 +6257,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -6288,7 +6288,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -6319,7 +6319,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -6350,7 +6350,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -6381,7 +6381,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 5,
     },
     defence: {
       physical: null,
@@ -6412,7 +6412,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 5,
     },
     defence: {
       physical: null,
@@ -6438,7 +6438,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 5,
     },
     defence: {
       physical: null,
@@ -6469,7 +6469,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -6500,7 +6500,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 6,
     },
     defence: {
       physical: null,
@@ -6531,7 +6531,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -6562,7 +6562,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -6593,7 +6593,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -6624,7 +6624,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -6655,7 +6655,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -6686,7 +6686,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -6717,7 +6717,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -6748,7 +6748,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -6779,7 +6779,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 5,
     },
     defence: {
       physical: null,
@@ -6810,7 +6810,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -6841,7 +6841,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 2,
     },
     defence: {
       physical: null,
@@ -6872,7 +6872,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -6903,7 +6903,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -6934,7 +6934,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 5,
     },
     defence: {
       physical: null,
@@ -6965,7 +6965,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -6996,7 +6996,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -7027,7 +7027,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -7058,7 +7058,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 7,
     },
     defence: {
       physical: null,
@@ -7089,7 +7089,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -7120,7 +7120,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -7151,7 +7151,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 5,
     },
     defence: {
       physical: null,
@@ -7182,7 +7182,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 5,
     },
     defence: {
       physical: null,
@@ -7213,7 +7213,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -7244,7 +7244,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -7275,7 +7275,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 3,
     },
     defence: {
       physical: null,
@@ -7306,7 +7306,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -7337,7 +7337,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 5,
     },
     defence: {
       physical: null,
@@ -7368,7 +7368,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -7399,7 +7399,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -7425,7 +7425,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -7451,7 +7451,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 5,
     },
     defence: {
       physical: null,
@@ -7477,7 +7477,7 @@ const characters = [
       health: null,
       speed: null,
       height: null,
-      points: null,
+      points: 4,
     },
     defence: {
       physical: null,
@@ -7493,6 +7493,471 @@ const characters = [
     painted: 'no',
     owned: 'no',
     expansion: 'CPE04',
+    dataStatus: 'stub',
+  },
+  {
+    index: 'gladiator',
+    name: 'Gladiator',
+    alias: 'Kallark',
+    statistics: {
+      health: null,
+      speed: null,
+      height: null,
+      points: 6,
+    },
+    defence: {
+      physical: null,
+      energy: null,
+      mystic: null,
+    },
+
+    affiliation: ['Unaffiliated'],
+    attacks: [],
+    superpowers: [],
+    baseType: 'TBD',
+    image: 'https://cdn.shopify.com/s/files/1/0694/1402/7563/files/CA13-image2_2000.jpg?v=1736436386&width=1000',
+    imageFocus: {
+      x: 48,
+      y: 55,
+      zoom: 1.18,
+    },
+    painted: 'no',
+    owned: 'no',
+    expansion: 'CA13',
+    dataStatus: 'stub',
+  },
+  {
+    index: 'onslaught',
+    name: 'Onslaught',
+    alias: 'Max Eisenhardt, Charles Xavier',
+    statistics: {
+      health: null,
+      speed: null,
+      height: null,
+      points: 8,
+    },
+    defence: {
+      physical: null,
+      energy: null,
+      mystic: null,
+    },
+
+    affiliation: ["Onslaught's Grip"],
+    attacks: [],
+    superpowers: [],
+    baseType: 'TBD',
+    image: 'https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MCP07-image3_2000.jpg?v=1783966354&width=1000',
+    imageFocus: {
+      x: 50,
+      y: 50,
+      zoom: 1.25,
+    },
+    painted: 'no',
+    owned: 'no',
+    expansion: 'MCP07',
+    dataStatus: 'stub',
+  },
+  {
+    index: 'mirage',
+    name: 'Mirage',
+    alias: 'Danielle "Dani" Moonstar',
+    statistics: {
+      health: null,
+      speed: null,
+      height: null,
+      points: 3,
+    },
+    defence: {
+      physical: null,
+      energy: null,
+      mystic: null,
+    },
+
+    affiliation: ['New Mutants', 'S.H.I.E.L.D.', 'X-Force'],
+    attacks: [],
+    superpowers: [],
+    baseType: 'TBD',
+    image: 'https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MCP08-image3_2000.jpg?v=1786114194&width=1000',
+    imageFocus: {
+      x: 42.5,
+      y: 24,
+      zoom: 2.13,
+    },
+    painted: 'no',
+    owned: 'no',
+    expansion: 'MCP08',
+    dataStatus: 'stub',
+  },
+  {
+    index: 'havok',
+    name: 'Havok',
+    alias: 'Alexander Summers',
+    statistics: {
+      health: null,
+      speed: null,
+      height: null,
+      points: 4,
+    },
+    defence: {
+      physical: null,
+      energy: null,
+      mystic: null,
+    },
+
+    affiliation: ['Uncanny X-Men', 'X-Factor'],
+    attacks: [],
+    superpowers: [],
+    baseType: 'TBD',
+    image: 'https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MCP08-image3_2000.jpg?v=1786114194&width=1000',
+    imageFocus: {
+      x: 73.5,
+      y: 60,
+      zoom: 2.02,
+    },
+    painted: 'no',
+    owned: 'no',
+    expansion: 'MCP08',
+    dataStatus: 'stub',
+  },
+  {
+    index: 'jubilee',
+    name: 'Jubilee',
+    alias: 'Jubilation Lee',
+    statistics: {
+      health: null,
+      speed: null,
+      height: null,
+      points: 2,
+    },
+    defence: {
+      physical: null,
+      energy: null,
+      mystic: null,
+    },
+
+    affiliation: ['Uncanny X-Men'],
+    attacks: [],
+    superpowers: [],
+    baseType: 'TBD',
+    image: 'https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MCP08-image3_2000.jpg?v=1786114194&width=1000',
+    imageFocus: {
+      x: 26,
+      y: 72,
+      zoom: 1.93,
+    },
+    painted: 'no',
+    owned: 'no',
+    expansion: 'MCP08',
+    dataStatus: 'stub',
+  },
+  {
+    index: 'multiple-man',
+    name: 'Multiple Man',
+    alias: 'Jamie Madrox',
+    statistics: {
+      health: null,
+      speed: null,
+      height: null,
+      points: 4,
+    },
+    defence: {
+      physical: null,
+      energy: null,
+      mystic: null,
+    },
+
+    affiliation: ['Uncanny X-Men', 'X-Factor'],
+    attacks: [],
+    superpowers: [],
+    baseType: 'TBD',
+    image: 'https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MCP08-image4_2000.jpg?v=1786114194&width=1000',
+    imageFocus: {
+      x: 30.5,
+      y: 63,
+      zoom: 1.93,
+    },
+    painted: 'no',
+    owned: 'no',
+    expansion: 'MCP08',
+    dataStatus: 'stub',
+  },
+  {
+    index: 'the-leader',
+    name: 'The Leader',
+    alias: 'Samuel Sterns',
+    statistics: {
+      health: null,
+      speed: null,
+      height: null,
+      points: 3,
+    },
+    defence: {
+      physical: null,
+      energy: null,
+      mystic: null,
+    },
+
+    affiliation: ['Cabal', 'Criminal Syndicate', 'Intelligencia'],
+    attacks: [],
+    superpowers: [],
+    baseType: 'TBD',
+    image: 'https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MCP17-image4_2000.jpg?v=1788275863&width=1000',
+    imageFocus: {
+      x: 33.5,
+      y: 41.5,
+      zoom: 1.49,
+    },
+    painted: 'no',
+    owned: 'no',
+    expansion: 'MCP17',
+    dataStatus: 'stub',
+  },
+  {
+    index: 'red-hulk',
+    name: 'Red Hulk',
+    alias: 'Thaddeus Ross',
+    statistics: {
+      health: null,
+      speed: null,
+      height: null,
+      points: 5,
+    },
+    defence: {
+      physical: null,
+      energy: null,
+      mystic: null,
+    },
+
+    affiliation: ['Thunderbolts'],
+    attacks: [],
+    superpowers: [],
+    baseType: 'TBD',
+    image: 'https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MCP17-image3_2000.jpg?v=1788275863&width=1000',
+    imageFocus: {
+      x: 52.5,
+      y: 50,
+      zoom: 1.25,
+    },
+    painted: 'no',
+    owned: 'no',
+    expansion: 'MCP17',
+    dataStatus: 'stub',
+  },
+  {
+    index: 'sensational-she-hulk',
+    name: 'Sensational She-Hulk',
+    alias: 'Jennifer Walters',
+    statistics: {
+      health: null,
+      speed: null,
+      height: null,
+      points: 4,
+    },
+    defence: {
+      physical: null,
+      energy: null,
+      mystic: null,
+    },
+
+    affiliation: ['Avengers', 'Defenders'],
+    attacks: [],
+    superpowers: [],
+    baseType: 'TBD',
+    image: 'https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MCP17-image4_2000.jpg?v=1788275863&width=1000',
+    imageFocus: {
+      x: 65.5,
+      y: 65,
+      zoom: 1.77,
+    },
+    painted: 'no',
+    owned: 'no',
+    expansion: 'MCP17',
+    dataStatus: 'stub',
+  },
+  {
+    index: 'blackheart',
+    name: 'Blackheart, Son of Mephisto',
+    alias: 'Blackheart',
+    statistics: {
+      health: null,
+      speed: null,
+      height: null,
+      points: 5,
+    },
+    defence: {
+      physical: null,
+      energy: null,
+      mystic: null,
+    },
+
+    affiliation: ['Legion of the Lost'],
+    attacks: [],
+    superpowers: [],
+    baseType: 'TBD',
+    image: 'https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MCP24-image3_2000.jpg?v=1790777175&width=1000',
+    imageFocus: {
+      x: 31.8,
+      y: 44,
+      zoom: 1.57,
+    },
+    painted: 'no',
+    owned: 'no',
+    expansion: 'MCP24',
+    dataStatus: 'stub',
+  },
+  {
+    index: 'jack-olantern',
+    name: "Jack O'Lantern",
+    alias: '',
+    statistics: {
+      health: null,
+      speed: null,
+      height: null,
+      points: 3,
+    },
+    defence: {
+      physical: null,
+      energy: null,
+      mystic: null,
+    },
+
+    affiliation: ['Criminal Syndicate'],
+    attacks: [],
+    superpowers: [],
+    baseType: 'TBD',
+    image: 'https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MCP24-image3_2000.jpg?v=1790777175&width=1000',
+    imageFocus: {
+      x: 66,
+      y: 27,
+      zoom: 2.13,
+    },
+    painted: 'no',
+    owned: 'no',
+    expansion: 'MCP24',
+    dataStatus: 'stub',
+  },
+  {
+    index: 'the-orb',
+    name: 'The Orb',
+    alias: '',
+    statistics: {
+      health: null,
+      speed: null,
+      height: null,
+      points: 3,
+    },
+    defence: {
+      physical: null,
+      energy: null,
+      mystic: null,
+    },
+
+    affiliation: ['Cabal', 'Criminal Syndicate'],
+    attacks: [],
+    superpowers: [],
+    baseType: 'TBD',
+    image: 'https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MCP24-image3_2000.jpg?v=1790777175&width=1000',
+    imageFocus: {
+      x: 66.5,
+      y: 71,
+      zoom: 1.81,
+    },
+    painted: 'no',
+    owned: 'no',
+    expansion: 'MCP24',
+    dataStatus: 'stub',
+  },
+  {
+    index: 'hulkling',
+    name: 'Hulkling',
+    alias: '',
+    statistics: {
+      health: null,
+      speed: null,
+      height: null,
+      points: null,
+    },
+    defence: {
+      physical: null,
+      energy: null,
+      mystic: null,
+    },
+
+    affiliation: ['Young Avengers'],
+    attacks: [],
+    superpowers: [],
+    baseType: 'TBD',
+    image: 'https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MCP25-image3_2000.jpg?v=1793210032&width=1000',
+    imageFocus: {
+      x: 44.1,
+      y: 48.5,
+      zoom: 1.13,
+    },
+    painted: 'no',
+    owned: 'no',
+    expansion: 'MCP25',
+    dataStatus: 'stub',
+  },
+  {
+    index: 'speed',
+    name: 'Speed',
+    alias: '',
+    statistics: {
+      health: null,
+      speed: null,
+      height: null,
+      points: null,
+    },
+    defence: {
+      physical: null,
+      energy: null,
+      mystic: null,
+    },
+
+    affiliation: ['Young Avengers'],
+    attacks: [],
+    superpowers: [],
+    baseType: 'TBD',
+    image: 'https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MCP25-image3_2000.jpg?v=1793210032&width=1000',
+    imageFocus: {
+      x: 80,
+      y: 22.5,
+      zoom: 2.58,
+    },
+    painted: 'no',
+    owned: 'no',
+    expansion: 'MCP25',
+    dataStatus: 'stub',
+  },
+  {
+    index: 'wiccan',
+    name: 'Wiccan',
+    alias: '',
+    statistics: {
+      health: null,
+      speed: null,
+      height: null,
+      points: null,
+    },
+    defence: {
+      physical: null,
+      energy: null,
+      mystic: null,
+    },
+
+    affiliation: ['Young Avengers'],
+    attacks: [],
+    superpowers: [],
+    baseType: 'TBD',
+    image: 'https://cdn.shopify.com/s/files/1/0694/1402/7563/files/MCP25-image3_2000.jpg?v=1793210032&width=1000',
+    imageFocus: {
+      x: 70,
+      y: 71.5,
+      zoom: 1.81,
+    },
+    painted: 'no',
+    owned: 'no',
+    expansion: 'MCP25',
     dataStatus: 'stub',
   },
 ]

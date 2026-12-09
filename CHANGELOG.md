@@ -8,6 +8,53 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [2.7.2] - 2026-12-08
+
+### Changed
+- Moved Jack O'Lantern's figure a little to the right in his tile.
+
+## [2.7.1] - 2026-12-08
+
+### Fixed
+- Re-centred the photos for the 15 characters added in 2.7.0, most visibly Jack O'Lantern, Sensational She-Hulk, Red Hulk and Speed. Each crop is now worked out from the figure's measured outline in the photo instead of estimated by eye.
+
+## [2.7.0] - 2026-12-08
+
+### Added
+- 15 characters that were missing from the roster, bringing it to 248:
+  - Gladiator (CA13, War of Kings)
+  - Onslaught (MCP07)
+  - Mirage, Havok, Jubilee and Multiple Man (MCP08)
+  - The Leader, Red Hulk and Sensational She-Hulk (MCP17)
+  - Blackheart, Son of Mephisto, Jack O'Lantern and The Orb (MCP24)
+  - Hulkling, Speed and Wiccan (MCP25)
+- Each new character has photos from the Asmodee US web store and affiliations from AMG's Affiliation List. Threat values come from AMG's stat cards and Panel to Play articles.
+
+### Notes
+- Hulkling, Speed and Wiccan have no threat yet, because AMG hasn't published their stat cards.
+- America, Kate Bishop (Hawkeye) and Patriot are on AMG's Affiliation List but haven't been released, so they aren't added yet.
+- The rest of the new characters' stats are still to come, so they show "Stats pending".
+
+## [2.6.1] - 2026-12-08
+
+### Added
+- Threat values for Bastion (4), Nimrod (5) and Omega Sentinel (4), from the MCP09 stat cards on AMG's website. Also Prime Sentinels (3), from the Operation: Zero Tolerance (CA23) stat cards.
+
+### Notes
+- Hydra Troopers and Hand Ninjas are grunts. Grunt cards have no threat, because grunts come with the characters who bring them, so these two still show a dash.
+
+## [2.6.0] - 2026-12-08
+
+### Added
+- Threat values for 111 more characters, taken from Atomic Mass Games' August 2026 updated character cards. 227 of the 233 characters now show a threat on their tile and in the list view.
+
+### Changed
+- Bob, Agent of Hydra's threat is now 2 (was 3) and Clea's is now 3 (was 4), matching AMG's August 2026 cards.
+
+### Notes
+- Only threat was added. The rest of these characters' stats are still to come, so they keep the "Stats pending" tag.
+- Six characters still have no threat because they aren't in the August 2026 cards. These are the grunts (Hydra Troopers, Hand Ninjas and Prime Sentinels) and the MCP09 pack (Bastion, Nimrod and Omega Sentinel).
+
 ## [2.5.0] - 2026-12-08
 
 ### Changed
