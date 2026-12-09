@@ -1,9 +1,9 @@
-import { useState, useEffect, useMemo } from "react";
-import { useSearchParams, useLocation } from "react-router-dom";
+import { useState, useMemo } from "react";
+import { useSearchParams, useLocation } from "react-router";
 import { Container } from "react-bootstrap";
 import Character from "../components/Character";
 import RosterList from "../components/RosterList";
-import axios from "axios";
+import { useCharacters } from "../data";
 import { isYes, compareExpansion, shownAffiliations } from "../utils";
 import type { Character as CharacterData } from "../../../shared/types";
 
@@ -79,9 +79,7 @@ const oneOf = <K extends string>(
 
 const HomeScreen = () => {
   const [view, setView] = useState<View>(savedView);
-  const [characters, setCharacters] = useState<CharacterData[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const characters = useCharacters();
   const [params, setParams] = useSearchParams();
   const location = useLocation();
 
@@ -89,22 +87,6 @@ const HomeScreen = () => {
   const affiliation = params.get("affiliation") || "";
   const collection = oneOf(params.get("collection"), COLLECTION_FILTERS, "all");
   const sort = oneOf(params.get("sort"), SORTS, "expansion");
-
-  useEffect(() => {
-    const fetchCharacters = async () => {
-      try {
-        const { data } = await axios.get<CharacterData[]>("/api/characters");
-        setCharacters(data);
-      } catch {
-        setError(
-          "Could not load characters. Is the backend running on port 5000?",
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchCharacters();
-  }, []);
 
   const chooseView = (next: View) => {
     setView(next);
@@ -224,76 +206,67 @@ const HomeScreen = () => {
         </div>
       </form>
 
-      {loading ? (
-        <div className="loading">Assembling the roster…</div>
-      ) : error ? (
-        <div className="empty-state panel">
-          <h2>Signal lost</h2>
-          <p>{error}</p>
-        </div>
-      ) : (
-        <>
-          <div className="result-bar" aria-live="polite">
-            <span>
-              Showing <strong>{results.length}</strong> of{" "}
-              <strong>{characters.length}</strong> characters
-            </span>
-            <div className="result-bar__actions">
-              {filtered && (
-                <button
-                  type="button"
-                  className="btn-clear"
-                  onClick={() => setParams({}, { replace: true })}
-                >
-                  Clear filters
-                </button>
-              )}
-              <div
-                className="view-toggle"
-                role="group"
-                aria-label="Roster layout"
+      <>
+        <div className="result-bar" aria-live="polite">
+          <span>
+            Showing <strong>{results.length}</strong> of{" "}
+            <strong>{characters.length}</strong> characters
+          </span>
+          <div className="result-bar__actions">
+            {filtered && (
+              <button
+                type="button"
+                className="btn-clear"
+                onClick={() => setParams({}, { replace: true })}
               >
-                {VIEWS.map((v) => (
-                  <button
-                    key={v.key}
-                    type="button"
-                    className="view-toggle__btn"
-                    aria-pressed={view === v.key}
-                    onClick={() => chooseView(v.key)}
-                  >
-                    {v.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {!results.length ? (
-            <div className="empty-state panel">
-              <h2>No heroes (or villains) found</h2>
-              <p>Try a different search or clear the filters.</p>
-            </div>
-          ) : view === "list" ? (
-            <div className="panel roster-list-wrap">
-              <RosterList
-                characters={results}
-                from={from}
-                onAffiliation={(a) => setParam("affiliation", a)}
-              />
-            </div>
-          ) : (
-            <div className="roster-grid">
-              {results.map((character) => (
-                <Character
-                  key={character.index}
-                  character={character}
-                  from={from}
-                />
+                Clear filters
+              </button>
+            )}
+            <div
+              className="view-toggle"
+              role="group"
+              aria-label="Roster layout"
+            >
+              {VIEWS.map((v) => (
+                <button
+                  key={v.key}
+                  type="button"
+                  className="view-toggle__btn"
+                  aria-pressed={view === v.key}
+                  onClick={() => chooseView(v.key)}
+                >
+                  {v.label}
+                </button>
               ))}
             </div>
-          )}
-        </>
-      )}
+          </div>
+        </div>
+
+        {!results.length ? (
+          <div className="empty-state panel">
+            <h2>No heroes (or villains) found</h2>
+            <p>Try a different search or clear the filters.</p>
+          </div>
+        ) : view === "list" ? (
+          <div className="panel roster-list-wrap">
+            <RosterList
+              characters={results}
+              from={from}
+              onAffiliation={(a) => setParam("affiliation", a)}
+            />
+          </div>
+        ) : (
+          <div className="roster-grid">
+            {results.map((character) => (
+              <Character
+                key={character.index}
+                character={character}
+                from={from}
+              />
+            ))}
+          </div>
+        )}
+      </>
     </Container>
   );
 };

@@ -8,6 +8,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.2.0] - 2026-12-08
+
+### Changed
+- Upgraded React Router from 6.30 to 7.18. The `react-router-dom` package is replaced by `react-router`.
+- Routes now use React Router's data mode (`createBrowserRouter`). A shared loader in `frontend/src/data.ts` fetches the character list once per visit, and every screen reads from it.
+  - Before, the roster and character pages each downloaded all 248 characters again whenever you moved between them.
+  - Loading and error screens are now handled in one place for the whole app, and keep the header and footer.
+- The browser's back and forward buttons now return to where you were on the page, for example your place in a long roster. New pages still start at the top.
+- The production JavaScript bundle is about 105 kB gzipped, up from about 88 kB, because React Router's data features add code.
+
+### Removed
+- `axios`. The loader uses the browser's built-in `fetch`.
+
 ## [3.1.0] - 2026-12-08
 
 ### Changed

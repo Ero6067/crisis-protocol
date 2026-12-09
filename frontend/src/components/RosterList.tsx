@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { isYes, shownAffiliations } from "../utils";
 import type { Character } from "../../../shared/types";
 

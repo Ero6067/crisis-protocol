@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import CharacterArt from "./CharacterArt";
 import { show, isYes, isStub, shownAffiliations } from "../utils";
 import type { Character as CharacterData } from "../../../shared/types";

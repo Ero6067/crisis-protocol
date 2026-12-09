@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
-import { Link, useParams, useLocation } from "react-router-dom";
+import { Link, useParams, useLocation } from "react-router";
 import { Container } from "react-bootstrap";
-import axios from "axios";
+import { useCharacters } from "../data";
 import CharacterArt from "../components/CharacterArt";
 import {
   show,
@@ -37,33 +37,17 @@ interface LocationState {
 const CharacterScreen = () => {
   const { id } = useParams<"id">();
   const location = useLocation();
-  const [characters, setCharacters] = useState<Character[] | null>(null);
-  const [error, setError] = useState("");
+  const characters = useCharacters();
   // Which side of the stat card to show; only characters with an `injured` block can switch.
   const [side, setSide] = useState<Side>("healthy");
 
+  // Each character opens on the healthy side.
   useEffect(() => {
-    const fetchCharacters = async () => {
-      try {
-        const { data } = await axios.get<Character[]>("/api/characters");
-        setCharacters(data);
-      } catch {
-        setError(
-          "Could not load characters. Is the backend running on port 5000?",
-        );
-      }
-    };
-    fetchCharacters();
-  }, []);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
     setSide("healthy");
   }, [id]);
 
   // Prev / next follow release order, like flipping through the binder.
   const { character, prev, next } = useMemo<Neighbours>(() => {
-    if (!characters) return {};
     const ordered = [...characters].sort((a, b) =>
       compareExpansion(a.expansion, b.expansion),
     );
@@ -76,19 +60,6 @@ const CharacterScreen = () => {
   }, [characters, id]);
 
   const backTo = (location.state as LocationState | null)?.from || "/";
-
-  if (error) {
-    return (
-      <Container>
-        <div className="empty-state panel" style={{ marginTop: "2rem" }}>
-          <h2>Signal lost</h2>
-          <p>{error}</p>
-        </div>
-      </Container>
-    );
-  }
-
-  if (!characters) return <div className="loading">Loading dossier…</div>;
 
   if (!character) {
     return (
