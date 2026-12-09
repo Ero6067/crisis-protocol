@@ -1,6 +1,6 @@
 {
   "name": "crisis-protocol",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "description": "MERN Marvel Crisis Protocol List Builder",
   "main": "server.js",
   "type": "module",

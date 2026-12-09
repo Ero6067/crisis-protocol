@@ -5,7 +5,7 @@ const characters = [
     name: 'Baron Zemo',
     alias: 'Helmut Zemo',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'L',
       height: 2,
       points: 3,
@@ -13,7 +13,7 @@ const characters = [
     defence: {
       physical: 3,
       energy: 3,
-      mystic: 2,
+      mystic: 4,
     },
 
     affiliation: ['Cabal', 'Hydra'],
@@ -25,7 +25,8 @@ const characters = [
         cost: 0,
         type: 'Physical',
         desc: [
-          'After this attack is resolved, this character gains power equal to the damage dealt',
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
         ],
         special: [
           {
@@ -33,7 +34,7 @@ const characters = [
             skullcost: '',
             critcost: '',
             keyword: 'Bleed',
-            url: '/api/condition/bleed',
+            text: 'Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
           },
         ],
       },
@@ -44,7 +45,8 @@ const characters = [
         cost: 2,
         type: 'Physical',
         desc: [
-          'After this attack is resolved, this character may advance [Medium]',
+          'After this attack is resolved, this character may Advance Medium.',
+          '[Wildcard] Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
         ],
         special: [
           {
@@ -52,7 +54,7 @@ const characters = [
             skullcost: '',
             critcost: '',
             keyword: 'Bleed',
-            text: 'Bleed: After this attack is resolved, the target character gains the Bleed special condition',
+            text: 'Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
           },
         ],
       },
@@ -62,24 +64,25 @@ const characters = [
         name: 'Charge',
         type: 'Active',
         cost: 2,
-        text: 'Action: This Character immediately makes a move action followed by an attack action. This superpower can be used only once per turn',
+        text: 'Action: This character immediately makes a move action followed by an attack action. This superpower can be used only once per Turn.',
       },
       {
         name: 'Counter-Strike',
-        type: 'Active',
+        type: 'Reactive',
         cost: 2,
-        text: 'After an attack against this character is resolved, it may use this superpower. If the attacker is within [range 3], roll four dice. Deal 1 damage to the attacker for each [Crit] and [Wildcard] rolled.',
+        text: 'After an attack against this character is resolved, it may use this superpower. If the attacker is within Range 3, roll 4 dice. Deal 1 damage to the attacker for each [Crit] and each [Wildcard] rolled.',
       },
       {
         name: 'Master Swordsman',
         type: 'Reactive',
-        cost: 2,
-        text: "When it is the target of a [Physical] attack or targets a character with a [Physical] attack, this character may use this superpower. If the enemy character is within [range 2], this character may reroll any number of its attack or defence dice.",
+        cost: 3,
+        text: 'When it is the target of a Physical attack or targets a character with a Physical attack, this character may use this superpower. If the enemy character is within Range 2, this character may reroll any number of its attack or defense dice. This superpower can be used only once per Turn.',
       },
       {
-        name: 'Strategic Genius',
-        type: 'Passive',
-        text: 'This character and allied characters with [range 2] may reroll one die in their attack or defence rolls.',
+        name: 'Tactical Insight',
+        type: 'Reactive',
+        cost: 1,
+        text: 'While this character or another allied character within Range 2 is attacking or defending, during the Modify Dice step, this character may use this superpower. That allied character may reroll 1 die in their roll. This superpower can be used only once per Turn.',
       },
     ],
     baseType: '35mm',
@@ -113,7 +116,8 @@ const characters = [
         cost: 0,
         type: 'Energy',
         desc: [
-          'After this attack is resolved, this character gains power equal to the damage dealt',
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          "[Wildcard] Widow's Sting: After this attack is resolved, the defender loses 1 power.",
         ],
         special: [
           {
@@ -121,7 +125,7 @@ const characters = [
             skullcost: '',
             critcost: '',
             keyword: "Widow's Sting",
-            text: 'Bleed: After this attack is resolved, the target character loses 1 [Power]',
+            text: "Widow's Sting: After this attack is resolved, the defender loses 1 power.",
           },
         ],
       },
@@ -131,6 +135,7 @@ const characters = [
         damage: 4,
         cost: 0,
         type: 'Physical',
+        desc: [],
       },
       {
         name: 'Mixed Technique',
@@ -139,7 +144,8 @@ const characters = [
         cost: 2,
         type: 'Physical',
         desc: [
-          'If this attack deals damage, after this attack is resolved, the character gains the Stagger special condition',
+          'After this attack is resolved, if it dealt damage, the defender gains the Stagger special condition.',
+          '[Wildcard] Elusive: After this attack is resolved, this character may Advance Short.',
         ],
         special: [
           {
@@ -147,7 +153,7 @@ const characters = [
             skullcost: '',
             critcost: '',
             keyword: 'Elusive',
-            text: 'Elusive: After this attack is resolved, this character may advance [Small]',
+            text: 'Elusive: After this attack is resolved, this character may Advance Short.',
           },
         ],
       },
@@ -155,19 +161,18 @@ const characters = [
     superpowers: [
       {
         name: 'Counter-Strike',
-        type: 'Active',
+        type: 'Reactive',
         cost: 2,
-        text: 'After an attack against this character is resolved, it may use this superpower. If the attacker is within [range 3], roll four dice. Deal 1 damage to the attacker for each [Crit] and [Wildcard] rolled.',
+        text: 'After an attack against this character is resolved, it may use this superpower. If the attacker is within Range 3, roll 4 dice. Deal 1 damage to the attacker for each [Crit] and [Wildcard] result rolled.',
       },
       {
         name: 'Martial Artist',
         type: 'Passive',
-        text: "When this character is defending against a [Physical] or [Energy] attack targeting it from within [Range 2], this character adds blanks in it's defence roll to it's total successes",
+        text: 'When this character is defending against a Physical or Energy attack, if the attacker is within Range 2, this character adds Blanks in its defense roll to its total successes.',
       },
       {
         name: 'Stealth',
         type: 'Passive',
-        text: 'Characters must be within [Range 3] of this character to target it with attacks',
       },
     ],
     baseType: '35mm',
@@ -181,7 +186,7 @@ const characters = [
     name: 'Captain America',
     alias: 'Steve Rogers',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'M',
       height: 2,
       points: 4,
@@ -201,7 +206,8 @@ const characters = [
         cost: 0,
         type: 'Physical',
         desc: [
-          'After this attack is resolved, this character gains power equal to the damage dealt',
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Push: Before damage is dealt, if the defender is Size 3 or less, this character may Push it Away Short.',
         ],
         special: [
           {
@@ -209,7 +215,7 @@ const characters = [
             skullcost: '',
             critcost: '',
             keyword: 'Push',
-            text: 'Push: If target character is Size 3 or less, before damage is dealt, it may be pushed away from this character [Small]',
+            text: 'Push: Before damage is dealt, if the defender is Size 3 or less, this character may Push it Away Short.',
           },
         ],
       },
@@ -221,7 +227,8 @@ const characters = [
         type: 'Physical',
         desc: [
           'After this attack is resolved, this character gains 1 power.',
-          'This attack ignores LOS, and the defending character does not benefit from Cover',
+          'This attack ignores LOS, and the defender does not benefit from Cover.',
+          '[Wildcard] Ricochet: After this attack is resolved, this character may make an additional Shield Throw attack. This additional attack must target another character within Range 3 of the original defender and may be any distance from this character. This additional attack does not have the Ricochet special rule.',
         ],
         special: [
           {
@@ -229,7 +236,7 @@ const characters = [
             skullcost: '',
             critcost: '',
             keyword: 'Ricochet',
-            text: 'Ricochet: After this attack is resolved, this character may make an additional Shield Throw attack. This attack must target another character within [Range 3] of the original target character and may be any distance from this character. This additional attack does not have the Ricochet special rule',
+            text: 'Ricochet: After this attack is resolved, this character may make an additional Shield Throw attack. This additional attack must target another character within Range 3 of the original defender and may be any distance from this character. This additional attack does not have the Ricochet special rule.',
           },
         ],
       },
@@ -240,25 +247,27 @@ const characters = [
         cost: 2,
         type: 'Physical',
         desc: [
-          'If the target character is Size 3 or less, after this attack is resolved, it may be thrown Small.',
+          'After this attack is resolved, if the defender is Size 3 or less, this character may Throw it Short.',
         ],
       },
     ],
     superpowers: [
       {
-        name: 'A Day Unlike Any Other',
+        name: 'A Day Unlike Any Other (Affiliation: Avengers)',
         type: 'Leadership',
-        text: 'Each turn you may reduce the power cost of the first superpower used by each allied character by 1, to a minimum of 1.',
+        text: 'The first time each Turn that each allied character spends power to use a superpower, after the power is spent, that allied character gains 1 power.',
       },
       {
         name: 'Bodyguard',
         type: 'Reactive',
-        text: 'When another allied character within Rang 2 is targeted by an attack, this character may use this superpower. This character becomes the target of the attack regardless of range or LOS.',
+        cost: 2,
+        text: 'When another allied character within Range 2 is targeted by an attack, this character may use this superpower. This character becomes the target of the attack regardless of Range and LOS.',
       },
       {
         name: 'Vibranium Shield',
         type: 'Reactive',
-        text: "When this character is targeted by a Physical or Energy attack, it may use this superpower. Add two dice to this character's defence roll against that attack.",
+        cost: 2,
+        text: "When this character is targeted by a Physical or Energy attack, it may use this superpower. Add 2 dice to this character's defense roll.",
       },
     ],
     baseType: '35mm',
@@ -273,7 +282,7 @@ const characters = [
     name: 'Captain Marvel',
     alias: 'Carol Danvers',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 2,
       points: 4,
@@ -285,8 +294,71 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'A-Force'],
-    attacks: [],
-    superpowers: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+        ],
+      },
+      {
+        name: 'Energy Blast',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          'This character may reroll any number of attack dice for this attack.',
+        ],
+      },
+      {
+        name: 'Rocket Punch',
+        range: 3,
+        damage: 7,
+        cost: 3,
+        type: 'Energy',
+        desc: [
+          '[Wildcard] Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stagger',
+            text: 'Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+          },
+        ],
+      },
+    ],
+    superpowers: [
+      {
+        name: 'Binary Form',
+        type: 'Active',
+        cost: 4,
+        text: "Until the start of this character's next Activation, it adds 2 dice to its attack and defense rolls.",
+      },
+      {
+        name: "Danvers' Special",
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature or an enemy character, both of Size 4 or less and within Range 2, and Throw it Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Energy Absorption',
+        type: 'Passive',
+        text: "When this character is defending against an Energy attack, for each [Wildcard] in the defense roll, it may change 1 of the attacker's [Crit],[Wildcard], or [Hit] results to a Blank. This character gains 1 power for each die changed in this way.",
+      },
+      {
+        name: 'Flight, Immunity [Incinerate, Poison]',
+        type: 'Passive',
+      },
+    ],
     baseType: '35mm',
     image: 'images/home/CP01_CapMarvel.jpg',
     painted: 'no',
@@ -299,7 +371,7 @@ const characters = [
     alias: 'Brock Rumlow',
     statistics: {
       health: 6,
-      speed: 'S',
+      speed: 'M',
       height: 2,
       points: 3,
     },
@@ -310,13 +382,56 @@ const characters = [
     },
 
     affiliation: ['Cabal', 'Criminal Syndicate', 'Hydra', 'Intelligencia'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+        ],
+      },
+      {
+        name: 'Overpower',
+        range: 3,
+        damage: 5,
+        cost: 2,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, place this character within Range 1 of the target.',
+          '[Wildcard] Throw: If the target character is Size 2 or less, before damage is dealt, this character may Throw it Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Throw',
+            text: 'Throw: If the target character is Size 2 or less, before damage is dealt, this character may Throw it Short.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Overpower',
-      'Haymaker',
-      'Inured to Pain',
-      'Aggressive',
+      {
+        name: 'Haymaker',
+        type: 'Active',
+        cost: 4,
+        text: 'The next Strike or Overpower attack made by this character this turn adds three dice to its attack roll.',
+      },
+      {
+        name: 'Inured to Pain',
+        type: 'Reactive',
+        cost: 1,
+        text: 'If this character would suffer damage, it may use this superpower. Reduce the amount of damage suffered by 1.',
+      },
+      {
+        name: 'Aggressive',
+        type: 'Passive',
+        text: 'After an attack targeting this character is resolved, if this character suffered damage, it may Advance Short Toward the attacking character.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP01_Crossbones.jpg',
@@ -329,7 +444,7 @@ const characters = [
     name: 'Doctor Octopus',
     alias: 'Otto Octavius',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'M',
       height: 2,
       points: 3,
@@ -341,13 +456,64 @@ const characters = [
     },
 
     affiliation: ['Spider-Foes'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Flurry of Arms: When making this attack, each [Wildcard] in the attack roll counts as 2 successes.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Flurry of Arms',
+            text: 'Flurry of Arms: When making this attack, each [Wildcard] in the attack roll counts as 2 successes.',
+          },
+        ],
+      },
+      {
+        name: 'Arm Lasers',
+        range: 4,
+        damage: 6,
+        cost: 3,
+        type: 'Energy',
+        desc: [
+          'This attack ignores LOS, and the defender does not benefit from Cover.',
+          "[Wildcard] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Arm Lasers',
-      "Ock's Clutches",
-      'Scientific Hubris',
-      'Wall Crawler',
+      {
+        name: "Ock's Clutches",
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature or an enemy character, both of Size 2 or less and within Range 3, and Throw it Short. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Scientific Hubris',
+        type: 'Passive',
+        text: 'When this character rolls dice, after the effect is resolved, if the roll contained 1 or more [Crit] results, this character gains 1 power.',
+      },
+      {
+        name: 'Wall Crawler',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP01_DocOct.jpg',
@@ -372,13 +538,64 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'Mighty Avengers', 'S.H.I.E.L.D.'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Repulsor Blast',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Push: Before damage is dealt, Push the defender Away Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Push',
+            text: 'Push: Before damage is dealt, Push the defender Away Short.',
+          },
+        ],
+      },
+      {
+        name: 'Homing Rockets',
+        range: 5,
+        damage: 5,
+        cost: 2,
+        type: 'Physical',
+        desc: [
+          'This attack ignores LOS, and the defender does not benefit from Cover.',
+          '[Wildcard] Explosive: Before damage is dealt, other enemy characters within Range 2 of the defender suffer 1 damage.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Explosive',
+            text: 'Explosive: Before damage is dealt, other enemy characters within Range 2 of the defender suffer 1 damage.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Repulsor Blast',
-      'Homing Rockets',
-      'Friday AI',
-      'Invincible Iron Man',
-      'Flight',
+      {
+        name: 'Friday Ai',
+        type: 'Active',
+        cost: 2,
+        text: 'During the next attack action made by this character this Turn, add 2 dice to its attack rolls.',
+      },
+      {
+        name: 'Invincible Iron Man',
+        type: 'Passive',
+        text: 'When this character would suffer damage, reduce the amount suffered by 1, to a minimum of 1.',
+      },
+      {
+        name: 'Flight',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP01_IronMan.jpg',
@@ -391,7 +608,7 @@ const characters = [
     name: 'Red Skull',
     alias: 'Johann Schmidt',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 2,
       points: 4,
@@ -403,15 +620,91 @@ const characters = [
     },
 
     affiliation: ['Cabal', 'Hydra'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Push: Before power is dealt, this character may Push the defender Away Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Push',
+            text: 'Push: Before power is dealt, this character may Push the defender Away Short.',
+          },
+        ],
+      },
+      {
+        name: 'Cosmic Blast',
+        range: 4,
+        damage: 5,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          '[Wildcard] Sap Power: Before power is dealt, the defender loses 1 power for each [Wildcard] in the attack roll, and this character gains that amount of power.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Sap Power',
+            text: 'Sap Power: Before power is dealt, the defender loses 1 power for each [Wildcard] in the attack roll, and this character gains that amount of power.',
+          },
+        ],
+      },
+      {
+        name: 'Unleash the Cube',
+        range: 4,
+        damage: 7,
+        cost: 4,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, if it dealt damage, this character may Throw the defender Short.',
+          '[Wildcard] Reality Warp: After this attack is resolved, the defender and each other character within Range 1 of it gain the Stun special condition. This character is not affected by Reality Warp.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Reality Warp',
+            text: 'Reality Warp: After this attack is resolved, the defender and each other character within Range 1 of it gain the Stun special condition. This character is not affected by Reality Warp.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Cosmic Blast',
-      'Unleashed The Cube',
-      'Master of Evil',
-      'Cosmic Cube',
-      'Master of the Cube',
-      'Hail Hydra',
+      {
+        name: 'Master of Evil (Affiliation: Cabal)',
+        type: 'Leadership',
+        text: 'Each time an allied character damages an enemy character with an attack, after the attack is resolved, the attacker gains 1 power.',
+      },
+      {
+        name: 'Cosmic Cube',
+        type: 'Active',
+        cost: 0,
+        text: 'Action: This character gains 3 power. Roll five dice. If the roll contains any [Failure] results, this character suffers 2 damage. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Master of the Cube',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose this character or another allied character within Range 4. Place the chosen character within Range 2 of its current position. A character can be Placed by this superpower only once per Turn.',
+      },
+      {
+        name: 'Hail Hydra',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When this character is targeted by an attack, it may use this superpower. Choose another allied character within Range 2 to become the new target of the attack regardless of Range or LOS.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP01_RedSkull.jpg',
@@ -424,7 +717,7 @@ const characters = [
     name: 'Ultron',
     alias: 'Ultron',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 3,
       points: 4,
@@ -436,16 +729,79 @@ const characters = [
     },
 
     affiliation: ['Cabal'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 6,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+        ],
+      },
+      {
+        name: 'Energy Blast',
+        range: 4,
+        damage: 5,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Incinerate: After this attack is resolved, the defender gains the Incinerate special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Incinerate',
+            text: 'Incinerate: After this attack is resolved, the defender gains the Incinerate special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Metallic Fury',
+        range: 3,
+        damage: 7,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          "Before choosing a target, this character may choose whether this attack's type is Physical or Energy.",
+          '[Wildcard] Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Bleed',
+            text: 'Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Energy Blast',
-      'Metallic Fury',
-      'Kinetic Field Generator',
-      'All Will Be Metal',
-      'Analyze and Annihilation',
-      'Flight',
-      'Immunity [Bleed, Poison]',
+      {
+        name: 'Kinetic Field Generator',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature of Size 4 or less within Range 3 and Throw it Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'All Will Be Metal',
+        type: 'Passive',
+        text: 'When defending against Mystic attacks, count each [Wildcard] result in the defense roll as 2 successes.',
+      },
+      {
+        name: 'Analyze and Annihilate',
+        type: 'Passive',
+        text: 'While attacking, this character may reroll 1 of its attack dice for each [Crit] in the opposing defense roll.',
+      },
+      {
+        name: 'Flight, Immunity [Bleed, Poison]',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP01_Ultron.jpg',
@@ -458,7 +814,7 @@ const characters = [
     name: 'Spider-Man',
     alias: 'Peter Parker',
     statistics: {
-      health: 5,
+      health: 7,
       speed: 'L',
       height: 2,
       points: 4,
@@ -470,15 +826,70 @@ const characters = [
     },
 
     affiliation: ['Web Warriors', 'Defenders'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+        ],
+      },
+      {
+        name: 'Impact Webbing',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Wildcard] Push: Before damage is dealt, if the defender is Size 2 or less, this character may Push it Away Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Push',
+            text: 'Push: Before damage is dealt, if the defender is Size 2 or less, this character may Push it Away Short.',
+          },
+        ],
+      },
+      {
+        name: 'Taser Webs',
+        range: 3,
+        damage: 6,
+        cost: 2,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, if it dealt damage, the defender gains the Stun special condition.',
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Impact Webbing',
-      'Taser Webs',
-      'Web Line',
-      'Web-A-Pult',
-      'Spider-Sense',
-      'Wall Crawler',
+      {
+        name: 'Web Line',
+        type: 'Active',
+        cost: 2,
+        text: 'Push an enemy character within Range 4 Toward this character Short. A character can be Pushed by this superpower only once per Turn.',
+      },
+      {
+        name: 'Web-A-Pult',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature or an enemy character, both of Size 2 or less and within Range 3, and Throw it Short. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Spider-Sense',
+        type: 'Passive',
+        text: 'When this character is defending against a Physical or Energy attack or making a dodge roll, it may reroll up to 2 of its defense or dodge dice.',
+      },
+      {
+        name: 'Wall Crawler',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP01_Spiderman.jpg',
@@ -503,17 +914,89 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'Defenders'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 7,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Push: Before damage is dealt, this character may Push the defender Away Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Push',
+            text: 'Push: Before damage is dealt, this character may Push the defender Away Short.',
+          },
+        ],
+      },
+      {
+        name: 'Thunder Clap',
+        range: 'B3',
+        damage: 5,
+        cost: 3,
+        type: 'Energy',
+        desc: [],
+      },
+      {
+        name: 'Hulk Smash!',
+        range: 2,
+        damage: 8,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          'Before damage is dealt, this character may Throw the defender Short.',
+          '[Wildcard] Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stagger',
+            text: 'Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Thunder Clap',
-      'Hulk Smash!',
-      'Gamma Leap',
-      'Strongest One There Is',
-      'Hulk Not Punk Banner',
-      'Inner Rage',
-      "You Won't Like Me When I Am Angry",
-      'Immunity [Poison, Stun]',
+      {
+        name: 'Gamma Leap',
+        type: 'Active',
+        cost: 4,
+        text: 'Place this character within Range 2 of its current location. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Strongest One There Is',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose an interactive terrain feature of Size 4 or less within Range 2 and Throw it Long. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Hulk Not Puny Banner',
+        type: 'Reactive',
+        cost: 4,
+        text: 'While this character is defending against a Physical or Energy attack, during the Modify Dice step, it may use this superpower. This character may reroll any number of its defense dice, including [Failure] results.',
+      },
+      {
+        name: 'Inner Rage',
+        type: 'Passive',
+        text: 'During the Power Phase, this character gains 2 additional power.',
+      },
+      {
+        name: "You Won't Like Me When I'm Angry",
+        type: 'Passive',
+        text: "Add 1 die to this character's attack rolls for every 4 damage it has. Additionally, if this character would flip its Stat Card to the Injured side, it is KO'd instead.",
+      },
+      {
+        name: 'Immunity [Poison, Stun], Peerless',
+        type: 'Passive',
+      },
     ],
     baseType: '65mm',
     image: 'images/home/CP04_Hulk.jpg',
@@ -538,14 +1021,72 @@ const characters = [
     },
 
     affiliation: ['Cabal', 'Criminal Syndicate', 'Intelligencia'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Psionic Blast',
+        range: 4,
+        damage: 6,
+        cost: 0,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Sap Power: Before damage is dealt, the defender loses 1 power for each [Wildcard] in the attack roll, and this character gains that amount of power.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Sap Power',
+            text: 'Sap Power: Before damage is dealt, the defender loses 1 power for each [Wildcard] in the attack roll, and this character gains that amount of power.',
+          },
+        ],
+      },
+      {
+        name: 'Doomsday Chair',
+        range: 4,
+        damage: 7,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'Whirling Blades: After this attack is resolved, this character may make an additional Doomsday Chair attack without paying the power cost. The additional attack must target another character within Range 2 of the original defender and does not have the Whirling Blades special rule.',
+          '[Wildcard] Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Bleed',
+            text: 'Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Sword Strike',
-      'Steel Rush',
-      'Charge',
-      'Counter-Strike',
-      'Master Swordsman',
-      'Strategic Genius',
+      {
+        name: 'Bow to the Will of M.O.D.O.K.!',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose an enemy character within Range 3. Advance the chosen character Short. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Imbecile! All the World is a Weapon to M.O.D.O.K.!',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose an interactive terrain feature of Size 3 or less within Range 3 and Throw it Long. This superpower can be used only once per Turn.',
+      },
+      {
+        name: "Pea-Brain! M.O.D.O.K.'s Genius is Infinite!",
+        type: 'Reactive',
+        cost: 'X',
+        text: 'While this character is attacking or defending, during the Modify Dice step of the attack, it may spend any amount of power to use this superpower. For each power spent, this character may reroll 1 of its attack or defense dice. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Psionic Force Field',
+        type: 'Passive',
+        text: 'When defending against an attack, this character changes [Wildcard] results in the attack roll to Blanks.',
+      },
     ],
     baseType: '65mm',
     image: 'images/home/CP05_Modok.jpg',
@@ -570,14 +1111,62 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'Wakanda'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'Before damage is dealt, if the defender is Size 3 or less, Push it Away Short.',
+        ],
+      },
+      {
+        name: 'Kinetic Burst',
+        range: 2,
+        damage: 6,
+        cost: 3,
+        type: 'Energy',
+        desc: [
+          'When making this attack, during the Pay power Cost step of the attack, this character may spend up to 3 additional power. Add 1 die to this attack for each power spent in this way.',
+          '[Wildcard] Explosive Force: After this attack is resolved, Push each other character within Range 2 Away from this character Short. Pushed characters suffer 1 damage.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Explosive Force',
+            text: 'Explosive Force: After this attack is resolved, Push each other character within Range 2 Away from this character Short. Pushed characters suffer 1 damage.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Kinetic Burst',
-      'King of Wakanda',
-      'Mantle of the Black Panther',
-      'Pounce',
-      'Vibranium Armor',
+      {
+        name: 'King of Wakanda (Affiliation: Wakanda)',
+        type: 'Leadership',
+        text: 'While an allied character is attacking, defending, or dodging, during the Modify Dice step, it may spend 1 power. If it does, it may reroll 1 of its dice.',
+      },
+      {
+        name: 'Mantle of the Black Panther',
+        type: 'Active',
+        cost: 2,
+        text: 'When making attacks this turn, this character may reroll any number of its attack dice.',
+      },
+      {
+        name: 'Pounce',
+        type: 'Active',
+        cost: 2,
+        text: 'Throw this character Short. It does not suffer damage if it collides with another character or terrain feature. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Vibranium Armor',
+        type: 'Passive',
+        text: 'When defending against Physical or Energy attacks, this character adds Blanks in its defense roll to its total successes.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP07_BlackPanther.jpg',
@@ -590,7 +1179,7 @@ const characters = [
     name: 'Killmonger',
     alias: "N'Jadaka",
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 2,
       points: 4,
@@ -602,14 +1191,71 @@ const characters = [
     },
 
     affiliation: ['Cabal', 'Criminal Syndicate', 'Wakanda', 'Intelligencia'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Vibranium Weapons',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          "[Wildcard] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+      {
+        name: 'Black Ops Strike',
+        range: 3,
+        damage: 7,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, if it dealt damage, Place this character within Range 1 of the defender.',
+          '[Wildcard] Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stagger',
+            text: 'Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Vibranium Weapons',
-      'Black Ops Strike',
-      'Charge',
-      'Special Forces',
-      'Focused on the Kill',
-      'Kill Count',
+      {
+        name: 'Charge',
+        type: 'Active',
+        cost: 2,
+        text: 'Action: This character immediately makes a move action followed by an attack action. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Special Forces',
+        type: 'Reactive',
+        cost: 1,
+        text: 'While this character is attacking, during the Calculate Success step of the attack, it may use this superpower. This character counts [Block] results as successes instead of [Hit] results.',
+      },
+      {
+        name: 'Focused on the Kill',
+        type: 'Passive',
+        text: 'If this character makes an attack against a character it has already made an attack against this Turn, add 2 dice to the attack roll.',
+      },
+      {
+        name: 'Kill Count',
+        type: 'Passive',
+        text: "When this character Dazes or KO's an enemy character, it gains a Kill Count token. While this character is attacking, it may reroll 1 die in its attack roll for each Kill Count token it has.",
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP07_Killmonger.jpg',
@@ -634,13 +1280,70 @@ const characters = [
     },
 
     affiliation: ['A-Force', 'Wakanda'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+        ],
+      },
+      {
+        name: 'Vibranium Spear Blast',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Energy',
+        desc: [],
+      },
+      {
+        name: 'Vibranium Spear Thrust',
+        range: 2,
+        damage: 5,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          "[Wildcard] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          '[Wildcard] Flurry: After this attack is resolved, this character may make a Strike attack.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Flurry',
+            text: 'Flurry: After this attack is resolved, this character may make a Strike attack.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Vibranium Spear Blast',
-      'Bodyguard',
-      'General of the Dora Milaje',
-      'Martial Artist',
+      {
+        name: 'Bodyguard',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When another allied character within Range 2 of this character is targeted by an attack, this character may use this superpower. This character becomes the target of the attack regardless of Range and LOS.',
+      },
+      {
+        name: 'General of the Dora Milaje',
+        type: 'Passive',
+        text: 'This character may reroll 1 die in its defense rolls.',
+      },
+      {
+        name: 'Martial Artist',
+        type: 'Passive',
+        text: 'When this character is defending against a Physical or Energy attack, if the attacker is within Range 2, this character adds Blanks in its defense roll to its total successes.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP08_Okoye.jpg',
@@ -653,7 +1356,7 @@ const characters = [
     name: 'Shuri',
     alias: 'Shuri',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'M',
       height: 2,
       points: 3,
@@ -665,13 +1368,58 @@ const characters = [
     },
 
     affiliation: ['A-Force', 'Wakanda'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Panther Gauntlets',
+        range: 5,
+        damage: 6,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          'If this attack would deal 1 or more damage, it deals 1 damage instead.',
+          'After this attack is resolved, if the defender is Size 3 or less, Push it Away Short.',
+        ],
+      },
+      {
+        name: 'Sonic Crush',
+        range: 2,
+        damage: 7,
+        cost: 4,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, the defender gains the Stun special condition.',
+          '[Wildcard] Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stagger',
+            text: 'Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Panther Gauntlets',
-      'Sonic Crush',
-      'Super Genius',
-      'Upgrades',
-      'Head of Wakandan R&D',
+      {
+        name: 'Super Genius',
+        type: 'Reactive',
+        cost: 1,
+        text: 'When this character is attacking, it may use this superpower during the Calculate Success step of the attack. If it does, it counts [Block] results as successes instead of [Hit] results.',
+      },
+      {
+        name: 'Upgrades',
+        type: 'Reactive',
+        cost: 'X',
+        text: 'While another allied character within Range 4 is attacking or defending, during the Modify Dice step of the attack, this character may spend up to 3 power to use this superpower. For each power spent, the allied attacking or defending character may reroll 1 of their attack or defense dice.',
+      },
+      {
+        name: 'Head of Wakanda R&D',
+        type: 'Passive',
+        text: 'Whenever this character rolls dice, after the effect is resolved, it gains 1 power if it rolled at least one [Failure].',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP08_Shuri.jpg',
@@ -684,8 +1432,8 @@ const characters = [
     name: 'Venom',
     alias: 'Eddie Brock',
     statistics: {
-      health: 7,
-      speed: 'M',
+      health: 8,
+      speed: 'S',
       height: 3,
       points: 4,
     },
@@ -696,14 +1444,57 @@ const characters = [
     },
 
     affiliation: ['Spider-Foes', 'Web Warriors'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Symbiote Tendrils',
+        range: 3,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'After this attack is resolved, the defender gains the Bleed special condition.',
+        ],
+      },
+      {
+        name: 'We Are Venom',
+        range: 3,
+        damage: 7,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character removes 1 damage from itself for each 1 damage inflicted.',
+        ],
+      },
+    ],
     superpowers: [
-      'Symbiote Tendrils',
-      'We Are Venom',
-      'Klyntar Rage',
-      'So Many Snacks',
-      'Symbiote Instincts',
-      'Wall Crawler',
+      {
+        name: 'Klyntar Rage',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature or an enemy character, both of Size 3 or less and within Range 2, and Throw it Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Web Snare',
+        type: 'Active',
+        cost: 2,
+        text: 'Push an enemy character within Range 4 Toward this character Medium. A character can be Pushed by this superpower only once per Turn.',
+      },
+      {
+        name: 'So Many Snacks',
+        type: 'Reactive',
+        cost: 2,
+        text: 'After an attack against this character is resolved, it may use this superpower. If the attacker is within Range 3, this character may make an attack against the attacker. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Symbiotic Instincts',
+        type: 'Passive',
+        text: 'When this character is attacking, the defender cannot modify their defense dice.',
+      },
+      {
+        name: 'Wall Crawler',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP09_Venom.jpg',
@@ -728,16 +1519,59 @@ const characters = [
     },
 
     affiliation: ['Web Warriors'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Webline Kick',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Throw: Before damage is dealt, if the defender is Size 3 or less, this character may Throw it Away Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Throw',
+            text: 'Throw: Before damage is dealt, if the defender is Size 3 or less, this character may Throw it Away Short.',
+          },
+        ],
+      },
+      {
+        name: 'Venom Blast',
+        range: 2,
+        damage: 7,
+        cost: 3,
+        type: 'Energy',
+        desc: [
+          'After the attack is resolved, the defender drops all objective tokens they are holding.',
+        ],
+      },
+    ],
     superpowers: [
-      'Webline Kick',
-      'Venom Blast',
-      'Great Responsibility',
-      'Web Swing',
-      'Spider-Sense',
-      'Strongest Avenger',
-      'Stealth',
-      'Wall Crawler',
+      {
+        name: 'Great Responsibility (Affiliation: Web Warriors)',
+        type: 'Leadership',
+        text: 'Allied characters may re-roll 1 defense die. Additionally, they may modify and reroll [Failure] results while they are holding or Contesting an objective token.',
+      },
+      {
+        name: 'Web Swing',
+        type: 'Active',
+        cost: 2,
+        text: 'Place this character within Range 3 of its current position. The next time it makes a Web Line Kick attack this Turn, add 2 dice to that attack roll. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Spider-Sense',
+        type: 'Passive',
+        text: 'When this character is defending against a Physical or Energy attack or making a dodge roll, it may reroll up to 2 of its defense or dodge dice.',
+      },
+      {
+        name: 'Stealth, Wall Crawler',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP10_Spiderman.jpg',
@@ -750,7 +1584,7 @@ const characters = [
     name: 'Ghost-Spider',
     alias: 'Gwen Stacy (Earth-65)',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'L',
       height: 2,
       points: 3,
@@ -762,14 +1596,67 @@ const characters = [
     },
 
     affiliation: ['Web Warriors'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Spider Technique',
+        range: 2,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'If this character has already attacked the defender during its Activation this Turn, add 3 dice to this attack roll.',
+          'After this attack is resolved, if this character has Advanced or been Placed during its Activation this Turn, it may Advance Long.',
+        ],
+      },
+      {
+        name: 'Impact Webbing',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Wildcard] Push: Before damage is dealt, If the defender is Size 2 or less, this character may Push it Away Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Push',
+            text: 'Push: Before damage is dealt, If the defender is Size 2 or less, this character may Push it Away Short.',
+          },
+        ],
+      },
+      {
+        name: 'Freestyle Beatdown',
+        range: 2,
+        damage: 6,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, If it dealt damage and the defender is Size 3 or less, this character may Throw it Away Short.',
+        ],
+      },
+    ],
     superpowers: [
-      'Spider-Technique',
-      'Impact Webbing',
-      'Freestyle Beatdown',
-      'Web Line',
-      'Life Saver',
-      'Wall Crawler',
+      {
+        name: 'Web Line',
+        type: 'Active',
+        cost: 2,
+        text: 'Push an enemy character within Range 4 and in LOS Toward this character Short. A character can be Pushed by this superpower only once per Turn.',
+      },
+      {
+        name: 'Life Saver',
+        type: 'Reactive',
+        cost: 2,
+        text: "When an enemy character targets another allied character with an attack, if the defender is within LOS and Range 4, this character may use this superpower. Push the defender Toward this character Short. If, at the end of the Push, the defender is outside of the attack's Range or the attacker's LOS, the attack ends. If it is the attacker's Activation and the attack did not target multiple characters, it may make another action. This superpower can be used only once per Turn.",
+      },
+      {
+        name: 'Wall Crawler',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP10_GhostSpider.jpg',
@@ -782,7 +1669,7 @@ const characters = [
     name: 'Thor',
     alias: 'Thor Odinson',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 2,
       points: 5,
@@ -790,20 +1677,79 @@ const characters = [
     defence: {
       physical: 4,
       energy: 4,
-      mystic: 3,
+      mystic: 4,
     },
 
     affiliation: ['Asgard', 'Avengers'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 6,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Throw: Before damage is dealt, if the defender is Size 4 or less, this character may Throw it Away Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Throw',
+            text: 'Throw: Before damage is dealt, if the defender is Size 4 or less, this character may Throw it Away Short.',
+          },
+        ],
+      },
+      {
+        name: 'Hammer Throw',
+        range: 5,
+        damage: 5,
+        cost: 1,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, the defender gains the Shock special condition.',
+        ],
+      },
+      {
+        name: 'God of Thunder',
+        range: 'A2',
+        damage: 7,
+        cost: 4,
+        type: 'Energy',
+        desc: [
+          'After each attack is resolved, the defender gains the Shock special condition.',
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Hammer Throw',
-      'God of Thunder',
-      'Prince of Asgard',
-      'For Asgard!',
-      'Strongest Avenger',
-      'Asgardian',
-      'Flight',
+      {
+        name: 'Prince of Asgard (Affiliation: Asgard)',
+        type: 'Leadership',
+        text: 'At the start of each of your Turns, 1 allied character may spend 1 power. If it does, remove 1 damage or 1 special condition from that character. Each allied character may use this Leadership only once per Round.',
+      },
+      {
+        name: 'For Asgard!',
+        type: 'Active',
+        cost: 3,
+        text: 'Action: This character immediately makes a move action followed by a Strike attack. After this attack is resolved, If it dealt damage, the defender gains the Stagger special condition. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Strongest Avenger',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature or an enemy character, both of Size 4 or less and within Range 2, and Throw it Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Asgardian',
+        type: 'Passive',
+        text: 'During the Power Phase, this character gains 1 additional power.',
+      },
+      {
+        name: 'Flight, Immunity [Shock, Stun]',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP11_Thor.jpg',
@@ -828,14 +1774,62 @@ const characters = [
     },
 
     affiliation: ['Asgard', 'A-Force', 'Defenders'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+        ],
+      },
+      {
+        name: 'Dragon Fang',
+        range: 2,
+        damage: 7,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, the defender gains the Bleed special condition.',
+          '[Crit] [Wildcard] Flurry: After this attack is resolved, this character may make a Strike attack.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '1',
+            keyword: 'Flurry',
+            text: 'Flurry: After this attack is resolved, this character may make a Strike attack.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Dragon Fang',
-      'Asgardian Might',
-      'Charge',
-      'Warrior of Legend',
-      'Asgardian',
+      {
+        name: 'Asgardian Might',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature or an enemy character, both of Size 2 or less and within Range 2, and Throw it Short. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Charge',
+        type: 'Active',
+        cost: 2,
+        text: 'Action: This character immediately makes a move action followed by an attack action. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Warrior of Legend',
+        type: 'Active',
+        cost: 2,
+        text: 'During the next attack made by this character this turn, it may change one die to a [Hit] for each [Crit] or [Wildcard] in its attack roll.',
+      },
+      {
+        name: 'Asgardian',
+        type: 'Passive',
+        text: 'During the Power Phase, this character gains 1 additional power.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP11_Valkyrie.jpg',
@@ -848,7 +1842,7 @@ const characters = [
     name: 'Hela, Queen of Hel',
     alias: 'Hela',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 2,
       points: 4,
@@ -860,14 +1854,81 @@ const characters = [
     },
 
     affiliation: ['Asgard'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Hel-Forged Blade',
+        range: 3,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Bleed',
+            text: 'Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Claim Soul',
+        range: 4,
+        damage: 6,
+        cost: 1,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, If it dealt damage, this character gains 1 Captured Soul token.',
+        ],
+      },
+      {
+        name: 'Rain of Hel',
+        range: 3,
+        damage: 7,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'If the defender has the Bleed special condition, it does not count [Wildcard] results as successes when defending against this attack.',
+          '[Wildcard] Explosive: Before damage is dealt, other enemy characters within Range 2 of the defender suffer 1 damage.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Explosive',
+            text: 'Explosive: Before damage is dealt, other enemy characters within Range 2 of the defender suffer 1 damage.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Hel Forged Blade',
-      'Claim Soul',
-      'Rain of Hel',
-      'Army of Hel',
-      'Asgardian',
-      'Goddess of Death',
+      {
+        name: 'Army of Hel',
+        type: 'Active',
+        cost: 0,
+        text: 'Spend 1 or more Captured Soul tokens. During the next Hel-Forged Blade or Rain of Hel attack made by this character this Turn, add 1 die to its attack roll for each Captured Soul token that was spent. If a Captured Soul token was spent, after the attack is resolved, the defender gains the Bleed special condition. This superpower can be used only once per Turn.',
+      },
+      {
+        name: "Death's Embrace",
+        type: 'Active',
+        cost: 2,
+        text: 'Choose an enemy character within Range 3. Advance this character Toward the chosen character Short. Then, if this character is within Range 1 of the chosen character, roll 4 dice. For each [Crit] and [Wildcard] in the result, the chosen character suffers 1 damage. For each damage suffered this way, this character may remove 1 damage from itself. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Asgardian',
+        type: 'Passive',
+        text: 'During the Power Phase, this character gains 1 additional power.',
+      },
+      {
+        name: 'Goddess of Death',
+        type: 'Passive',
+        text: "When another character is Dazed or KO'd, this character gains 1 Captured Soul token. This character may have a maximum of 3 Captured Soul tokens at any time.",
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP12_Hela.jpg',
@@ -880,7 +1941,7 @@ const characters = [
     name: 'Loki, God of Mischief',
     alias: 'Loki Laufeyson',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'M',
       height: 2,
       points: 4,
@@ -892,16 +1953,74 @@ const characters = [
     },
 
     affiliation: ['Asgard', 'Cabal'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+        ],
+      },
+      {
+        name: 'Frost Blast',
+        range: 'B3',
+        damage: 4,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After each attack is resolved, if it dealt damage, the defender gains the Slow special condition.',
+        ],
+      },
+      {
+        name: 'Illusions',
+        range: 4,
+        damage: 6,
+        cost: 3,
+        type: 'Mystic',
+        desc: [
+          '[Wildcard] [Wildcard] Mesmerize: After this attack is resolved, this character may advance the defender its Speed. After the Advance is resolved, all other characters within Range 2 of the defender suffer 1 damage.',
+        ],
+        special: [
+          {
+            wildcardcost: '2',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Mesmerize',
+            text: 'Mesmerize: After this attack is resolved, this character may advance the defender its Speed. After the Advance is resolved, all other characters within Range 2 of the defender suffer 1 damage.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Frost Blast',
-      'Illusions',
-      'I am a GOD!',
-      'Trickster',
-      'Asgardian',
-      'God of Mischief',
-      'Gem Bearer [Mind, Space]',
+      {
+        name: 'Iam a God!',
+        type: 'Reactive',
+        cost: 2,
+        text: 'Before rolling attack or defense dice, this character may use this superpower. During this attack, this character adds Blanks in its attack or defense roll to its total successes.',
+      },
+      {
+        name: 'Trickster',
+        type: 'Reactive',
+        cost: 3,
+        text: "When this character is targeted by an attack, it may use this superpower. This character makes a Short Advance. If at the end of the Advance this character is outside of the attack's Range or the attacker's LOS, the attack ends. If it is the attacker's Activation and the attack did not target multiple characters, the attacker may make another action. This superpower can be used only once per Turn.",
+      },
+      {
+        name: 'Asgardian',
+        type: 'Passive',
+        text: 'During the Power Phase, this character gains 1 additional power.',
+      },
+      {
+        name: 'God of Mischief',
+        type: 'Passive',
+        text: 'While within Range 4 of this character, enemy characters must spend 1 power before using an Active or Reactive superpower.',
+      },
+      {
+        name: 'Gem Bearer [Mind, Space]',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP12_Loki.jpg',
@@ -914,7 +2033,7 @@ const characters = [
     name: 'Vision',
     alias: 'Victor Shade',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 2,
       points: 4,
@@ -926,16 +2045,66 @@ const characters = [
     },
 
     affiliation: ['Avengers'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Solar Energy Beam',
+        range: 'B4',
+        damage: 5,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After each attack is resolved, this character gains 1 power.',
+          '[Wildcard] Sap Power: Before damage is dealt, the defender loses 1 power for each [Wildcard] in the attack roll, and this character gains that amount of power.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Sap Power',
+            text: 'Sap Power: Before damage is dealt, the defender loses 1 power for each [Wildcard] in the attack roll, and this character gains that amount of power.',
+          },
+        ],
+      },
+      {
+        name: 'Synthezoid Avenger',
+        range: 3,
+        damage: 7,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          'The defender does not add [Crit] results in its defense roll to its total successes and cannot add additional dice to their defense roll as a result of [Crit] results.',
+        ],
+      },
+    ],
     superpowers: [
-      'Solar Energy Beam',
-      'Synthezoid Avenger',
-      'Calculated Trajectory',
-      'Synthesis',
-      'Rapid Phase',
-      'Phasing',
-      'Flight',
-      'Immunity [Bleed, Poison]',
+      {
+        name: 'Calculated Trajectory',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose an interactive terrain feature or an enemy character, both of Size 3 or less and within Range 2, and Throw it Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Synthesis',
+        type: 'Active',
+        cost: 0,
+        text: 'Action: This character gains 2 power.',
+      },
+      {
+        name: 'Rapid Phase',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When this character is targeted by an enemy attack, this character may use this superpower. Remove the current Phasing Type then choose a new Phasing type.',
+      },
+      {
+        name: 'Phasing',
+        type: 'Passive',
+        text: 'During the Power Phase, this character chooses a Phasing type: Enhanced Density: This character rolls 3 additional dice when defending against Physical attacks and cannot be Pushed until the start of the next Power Phase. Phased: This character rolls 3 additional dice when defending against Energy attacks and does not suffer collision damage until the start of the next Power Phase.',
+      },
+      {
+        name: 'Flight, Immunity [Bleed, Poison]',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP13_Vision.jpg',
@@ -948,7 +2117,7 @@ const characters = [
     name: 'Winter Soldier',
     alias: 'James "Bucky" Barnes',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'M',
       height: 2,
       points: 3,
@@ -960,13 +2129,69 @@ const characters = [
     },
 
     affiliation: ['S.H.I.E.L.D.'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Assault Rifle',
+        range: 5,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          '[Wildcard] Rapid Fire: After this attack is resolved, this character may make 1 additional Assault Rifle attack. The additional attack must target the original defender and does not have the Rapid Fire special rule.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Bleed',
+            text: 'Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          },
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Rapid Fire',
+            text: 'Rapid Fire: After this attack is resolved, this character may make 1 additional Assault Rifle attack. The additional attack must target the original defender and does not have the Rapid Fire special rule.',
+          },
+        ],
+      },
+      {
+        name: 'Red Fury',
+        range: 2,
+        damage: 7,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, if the defender is Size 3 or less, Push it Away from this character Short. Then, if the defender was Pushed, immediately make an Assault Rifle attack targeting it.',
+        ],
+      },
+    ],
     superpowers: [
-      'Assault Rifle',
-      'Red Fury',
-      'Hydra Tactics',
-      'Got Your Back',
-      'Spetsnaz Training',
+      {
+        name: 'Hydra Tactics',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose another allied character within Range 2 of this character. Place this character within Range 1 of the chosen character.',
+      },
+      {
+        name: 'Got Your Back',
+        type: 'Reactive',
+        cost: 3,
+        text: "If an allied character is Dazed or KO'd by an enemy effect, after the effect is resolved, this character may use this superpower. This character makes an Assault Rifle attack against the enemy character that caused the effect.",
+      },
+      {
+        name: 'Rogue Agent',
+        type: 'Passive',
+        text: 'One character with Rogue Agent counts as an affiliated character during Squad building.',
+      },
+      {
+        name: 'Spetsnaz Training',
+        type: 'Passive',
+        text: 'This character may reroll 1 die when either attacking or being attacked by a character that is within Range 1.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP13_WinterSoldier.jpg',
@@ -979,7 +2204,7 @@ const characters = [
     name: 'Corvus Glaive',
     alias: 'Corvus Glaive',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 2,
       points: 4,
@@ -991,15 +2216,90 @@ const characters = [
     },
 
     affiliation: ['Black Order'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          "[Wildcard] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+      {
+        name: 'Atom Splitter',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Hit] Pursuit: After this attack is resolved, this character may Advance Toward the defender Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pursuit',
+            text: 'Pursuit: After this attack is resolved, this character may Advance Toward the defender Short.',
+          },
+        ],
+      },
+      {
+        name: 'Death Blow',
+        range: 3,
+        damage: 7,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character may Advance Medium.',
+          '[Wildcard] [Block] Flurry: After this attack is resolved, this character may make a Strike attack.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Flurry',
+            text: 'Flurry: After this attack is resolved, this character may make a Strike attack.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Atom Splitter',
-      'Death Blow',
-      "Glaive's Edge",
-      'Husband of Proxima Midnight',
-      'Glaive of Immortality',
-      'Gem Bearer [Reality, Time]',
+      {
+        name: "Glaive's Edge",
+        type: 'Active',
+        cost: 3,
+        text: 'Action: Place this character within Range 1 of its current position. Then this character may make a Strike or Death Blow attack. During that attack, this character adds Blanks in its attack roll to its total successes.',
+      },
+      {
+        name: 'Husband of Proxima Midnight',
+        type: 'Reactive',
+        cost: 1,
+        text: "At the end of this character's Activation, if it is within Range 3 of an allied Proxima Midnight, this character may use this superpower. If the allied Proxima Midnight does not have an activated token, she may Activate before your Turn ends.",
+      },
+      {
+        name: 'Glaive of Immortality',
+        type: 'Passive',
+        text: 'When this character would suffer damage from an enemy effect, reduce the amount suffered by 1, to a minimum of 1.',
+      },
+      {
+        name: 'Gem Bearer [Reality, Time]',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP15_CorvusGlaive.jpg',
@@ -1012,7 +2312,7 @@ const characters = [
     name: 'Proxima Midnight',
     alias: 'Proxima Midnight',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'L',
       height: 2,
       points: 3,
@@ -1024,14 +2324,76 @@ const characters = [
     },
 
     affiliation: ['Black Order'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          "[Wildcard] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+      {
+        name: 'Spear Throw',
+        range: 3,
+        damage: 5,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, Place this character within Range 1 of the defender.',
+          '[Wildcard] Poison: After this attack is resolved, the defender gains the Poison special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Poison',
+            text: 'Poison: After this attack is resolved, the defender gains the Poison special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Quantum Starburst',
+        range: 4,
+        damage: 7,
+        cost: 4,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, if it dealt damage, the defender gains the Bleed, Poison, and Stun special conditions.',
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Spear Throw',
-      'Quantum Starburst',
-      'Martial Prowess',
-      'Wife of Corvus Glaive',
-      'Invulnerability',
+      {
+        name: 'Martial Prowess',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When this character is targeted by an attack within Range 2, it may use this superpower. Instead of rolling dice equal to its Defense, it rolls five defense dice. If this character suffers no damage from the attack, after the attack is resolved, the attacker suffers 2 damage.',
+      },
+      {
+        name: 'Wife of Corvus Glaive',
+        type: 'Reactive',
+        cost: 1,
+        text: "At the end of this character's activation, if it is within Range 3 of an allied Corvus Glaive, this character may use this superpower. If the allied Corvus Glaive does not have an activated token, he may Activate before your Turn ends.",
+      },
+      {
+        name: 'Invulnerability',
+        type: 'Passive',
+        text: 'When this character would suffer damage from an enemy effect, reduce the amount suffered by 1, to a minimum of 1.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP15_ProximaMidnight.jpg',
@@ -1044,7 +2406,7 @@ const characters = [
     name: 'Gamora',
     alias: 'Gamora',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'L',
       height: 2,
       points: 4,
@@ -1056,14 +2418,61 @@ const characters = [
     },
 
     affiliation: ['A-Force', 'Guardians of the Galaxy'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'God Slayer',
+        range: 2,
+        damage: 6,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'After this attack is resolved, if it dealt damage, the defender gains the Bleed special condition.',
+        ],
+      },
+      {
+        name: 'Cosmic Assassin',
+        range: 3,
+        damage: 6,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          "[Wildcard] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          'Rapid Strike: After this attack is resolved, this character may make an additional Cosmic Assassin attack without paying the power cost. The additional attack must target another character within Range 2 of the original target character and may be any distance from this character. This additional attack does not have the Rapid Strike special rule.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'God Slayer',
-      'Cosmic Assassin',
-      'Assassin Leap',
-      'Martial Prowess',
-      'Deadliest Woman in the Galaxy',
-      'Stealth',
+      {
+        name: 'Assassin Leap',
+        type: 'Active',
+        cost: 2,
+        text: 'Throw this character Short. This character does not suffer damage if it collides with another character or terrain feature. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Martial Prowess',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When this character is targeted by an attack within Range 2, it may use this superpower. Instead of rolling dice equal to its Defense, it rolls 5 defense dice. If this character suffers no damage from the attack, after the attack is resolved, the attacker suffers 2 damage.',
+      },
+      {
+        name: 'Deadliest Woman in the Galaxy',
+        type: 'Passive',
+        text: 'When this character makes an attack, it may change 1 die result to a [Hit] for each [Wildcard] in the attack roll.',
+      },
+      {
+        name: 'Stealth',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP16_Gamora.jpg',
@@ -1077,7 +2486,7 @@ const characters = [
     alias: 'Nebula',
     statistics: {
       health: 4,
-      speed: 'M',
+      speed: 'L',
       height: 2,
       points: 2,
     },
@@ -1088,14 +2497,73 @@ const characters = [
     },
 
     affiliation: ['Guardians of the Galaxy', 'Black Order'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Shock: After this attack is resolved, the defender gains the Shock special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Shock',
+            text: 'Shock: After this attack is resolved, the defender gains the Shock special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Blaster Pistol',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+        ],
+      },
+      {
+        name: 'Shock Sword Assault',
+        range: 3,
+        damage: 6,
+        cost: 3,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, Place this character within Range 1 of the defender.',
+          '[Wildcard] Stun: After this attack is resolved, the defender gains the Stun special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stun',
+            text: 'Stun: After this attack is resolved, the defender gains the Stun special condition.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Blaster Pistol',
-      'Show Sword Assault',
-      'Assassin',
-      'Cybernetic Enhancements',
-      'Immunity [Bleed, Poison, Stun]',
+      {
+        name: 'Assassin',
+        type: 'Passive',
+        text: 'This character cannot Contest, Interact with, or hold objective tokens. Additionally, this character may reroll any number of its attack dice when attacking a character that is holding or Contesting an objective token.',
+      },
+      {
+        name: 'Cybernetic Enhancements',
+        type: 'Passive',
+        text: "This character may reroll 1 die in its defense rolls. Additionally, at the start of this character's Activation, it may remove 1 damage from itself.",
+      },
+      {
+        name: 'Immunity [Bleed, Poison, Stun]',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP16_Nebula.jpg',
@@ -1120,14 +2588,60 @@ const characters = [
     },
 
     affiliation: ['Guardians of the Galaxy'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Plasma Rifle',
+        range: 5,
+        damage: 5,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+        ],
+      },
+      {
+        name: 'Hadron Enforcer',
+        range: 5,
+        damage: 7,
+        cost: 4,
+        type: 'Energy',
+        desc: [
+          '[Wildcard] Vortex: Before damage is dealt, other enemy characters within Range 2 of the defender suffer 1 damage and are Pushed Toward the defender Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Vortex',
+            text: 'Vortex: Before damage is dealt, other enemy characters within Range 2 of the defender suffer 1 damage and are Pushed Toward the defender Short.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Plasma Rifle',
-      'Hadron Enforcer',
-      'Booby Traps',
-      'Personal Bodyguards',
-      'Nimble',
-      'Small Stature',
+      {
+        name: 'Booby Traps',
+        type: 'Reactive',
+        cost: 3,
+        text: 'When an enemy character ends a movement within Range 3 of this character, this character may use this superpower. Roll 4 dice. The enemy character suffers 1 damage for each [Crit] and [Wildcard] result rolled.',
+      },
+      {
+        name: 'Personal Bodyguard',
+        type: 'Reactive',
+        cost: 0,
+        text: 'When this character is the target of an attack and an allied Groot is within Range 2 of this character, this character may use this superpower. The allied Groot becomes the target of the attack regardless of Range and LOS.',
+      },
+      {
+        name: 'Nimble',
+        type: 'Passive',
+        text: 'This character does not suffer damage from collisions.',
+      },
+      {
+        name: 'Small Stature',
+        type: 'Passive',
+        text: 'This character always benefits from Cover.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP17_Rocket.jpg',
@@ -1152,8 +2666,43 @@ const characters = [
     },
 
     affiliation: ['Guardians of the Galaxy'],
-    attacks: [],
-    superpowers: ['Strike', 'I Am Groot!', 'Living Plant', 'Tangling Vines'],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 3,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+        ],
+      },
+      {
+        name: 'I Am Groot!',
+        range: 2,
+        damage: 8,
+        cost: 5,
+        type: 'Physical',
+        desc: [
+          'Before damage is dealt, this character may Throw the defender Medium.',
+          'After this attack is resolved, the defender gains the Stagger special condition.',
+        ],
+      },
+    ],
+    superpowers: [
+      {
+        name: 'Living Plant',
+        type: 'Active',
+        cost: 2,
+        text: 'Remove up to 3 damage from this character. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Tangling Vines',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose an enemy character within Range 3. The chosen character gains the Root special condition.',
+      },
+    ],
     baseType: '50mm',
     image: 'images/home/CP17_Groot.jpg',
     painted: 'no',
@@ -1177,15 +2726,58 @@ const characters = [
     },
 
     affiliation: ['Guardians of the Galaxy'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Element Gun',
+        range: 4,
+        damage: 5,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+        ],
+      },
+      {
+        name: 'Full Auto',
+        range: 4,
+        damage: 7,
+        cost: 3,
+        type: 'Energy',
+        desc: [
+          '[Wildcard] Elemental Blast: After this attack is resolved, for each [Wildcard] in the attack roll, the defender gains 1 of the following special conditions: Bleed, Shock, Slow, or Stun.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Elemental Blast',
+            text: 'Elemental Blast: After this attack is resolved, for each [Wildcard] in the attack roll, the defender gains 1 of the following special conditions: Bleed, Shock, Slow, or Stun.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Elemental Gun',
-      'Full Auto',
-      'Winging It',
-      'Hit And Run',
-      'Plucky Attitude',
-      'Flight',
-      'Gem Bearer [Power]',
+      {
+        name: 'Winging It (Affiliation: Guardians of the Galaxy)',
+        type: 'Leadership',
+        text: 'During the Power Phase, choose up to 3 allied characters. Each chosen character gains 1 Winging It token. While a character with a Winging It token is attacking, defending, or dodging, it may spend a Winging It token during the Modify Dice step to reroll up to 2 of its dice. At the end of the Round, remove all Winging It tokens from characters.',
+      },
+      {
+        name: 'Hit and Run',
+        type: 'Active',
+        cost: 2,
+        text: 'Action: This character immediately makes an attack action followed by a move action. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Plucky Attitude',
+        type: 'Passive',
+        text: 'When attacking, if this character rolled no [Hit], it may reroll all of its current attack dice. When defending, if this character rolled no [Block], it may reroll all of its current defense dice.',
+      },
+      {
+        name: 'Flight, Gem Bearer [Power]',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP18_Starlord.jpg',
@@ -1198,7 +2790,7 @@ const characters = [
     name: 'Black Dwarf',
     alias: 'Black Dwarf',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'S',
       height: 4,
       points: 4,
@@ -1210,14 +2802,61 @@ const characters = [
     },
 
     affiliation: ['Black Order'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Axe Strike',
+        range: 2,
+        damage: 6,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+        ],
+      },
+      {
+        name: 'Brutal End',
+        range: 3,
+        damage: 8,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          '[Wildcard] Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stagger',
+            text: 'Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Axe Strike',
-      'Brutal End',
-      'Black Fury',
-      'Enforced Oblivion',
-      'Intimidating Presence',
-      'Invulnerable Skin',
+      {
+        name: 'Black Fury',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature or an enemy character, both of Size 4 or less and within Range 2, and Throw it Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Enforced Oblivion',
+        type: 'Active',
+        cost: 2,
+        text: 'Action: This character makes a Move action. The next attack it makes this activation adds 2 dice to its attack roll.',
+      },
+      {
+        name: 'Intimidating Presence',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When an enemy character within Range 2 of this character targets another allied character with an attack, this character may use this superpower. This character becomes the target of the attack regardless of Range and LOS.',
+      },
+      {
+        name: 'Invulnerable Skin',
+        type: 'Passive',
+        text: 'When this character would suffer damage from an enemy effect, reduce the amount suffered by 1 to a minimum of 1.',
+      },
     ],
     baseType: '65mm',
     image: 'images/home/CP19_BlackDwarf.png',
@@ -1230,7 +2869,7 @@ const characters = [
     name: 'Ebony Maw',
     alias: 'Ebony Maw',
     statistics: {
-      health: 7,
+      health: 8,
       speed: 'M',
       height: 2,
       points: 5,
@@ -1242,16 +2881,75 @@ const characters = [
     },
 
     affiliation: ['Black Order'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Black Tongue',
+        range: 4,
+        damage: 6,
+        cost: 0,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Wildcard] Sinister Influence: After this attack is resolved, this character may Advance the defender Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Sinister Influence',
+            text: 'Sinister Influence: After this attack is resolved, this character may Advance the defender Short.',
+          },
+        ],
+      },
+      {
+        name: 'Herald of Doom',
+        range: 4,
+        damage: 8,
+        cost: 4,
+        type: 'Mystic',
+        desc: [
+          'The defender does not gain power for damage dealt by this attack.',
+          '[Wildcard] Throw: After this attack is resolved, if the defender is Size 2 or less, this character may Throw it Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Throw',
+            text: 'Throw: After this attack is resolved, if the defender is Size 2 or less, this character may Throw it Short.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Black Tongue',
-      'Herald of Doom',
-      'Telekinetic Powerhouse',
-      'Telekinetic Deflection',
-      'Mind over Matter',
-      'Incredible Psychic Potential',
-      'Flight',
-      'Gem Bearer [Mind, Space]',
+      {
+        name: 'Telekinetic Powerhouse',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature of Size 4 or less within Range 3 and Throw it Long. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Telekinetic Deflection',
+        type: 'Reactive',
+        cost: 2,
+        text: 'If this character would suffer a collision, it may use this superpower. This character does not suffer damage from this collision.',
+      },
+      {
+        name: 'Mind Over Matter',
+        type: 'Passive',
+        text: "When an enemy character targets this character with an attack, this character may use its Mystic Defense regardless of the attack's type, unless the attacking character pays 2 power.",
+      },
+      {
+        name: 'Incredible Psychic Potential',
+        type: 'Passive',
+        text: 'During the Power Phase, this character gains 2 additional power.',
+      },
+      {
+        name: 'Flight, Gem Bearer [Mind, Space]',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP19_EbonyMaw.png',
@@ -1276,14 +2974,87 @@ const characters = [
     },
 
     affiliation: ['Guardians of the Galaxy'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Blades',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'If the defender has the Bleed special condition, this character may reroll 2 attack dice during this attack.',
+          '[Wildcard] Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Bleed',
+            text: 'Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Headbutt',
+        range: 2,
+        damage: 4,
+        cost: 2,
+        type: 'Physical',
+        desc: [
+          '[Wildcard] Stun: After this attack is resolved, the defender gains the Stun special condition.',
+          'After this attack is resolved, if the defender is Size 3 or less, this character may Push it Away Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stun',
+            text: 'Stun: After this attack is resolved, the defender gains the Stun special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Titan Killer',
+        range: 2,
+        damage: 3,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'Add 1 die to this attack roll for every damage on this character.',
+          '[Wildcard] Throw: Before damage is dealt, if the defender is Size 4 or less, this character may Throw it Away Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Throw',
+            text: 'Throw: Before damage is dealt, if the defender is Size 4 or less, this character may Throw it Away Short.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Blades',
-      'Headbutt',
-      'Titan Killer',
-      'The Destroyer',
-      'Driven By Vengeance',
-      'I Can Take It',
+      {
+        name: 'The Destroyer',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature or an enemy character, both of Size 3 or less and within Range 2, and Throw it Short. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Driven by Vengeance',
+        type: 'Reactive',
+        cost: 0,
+        text: 'When this character is damaged by an enemy attack, this character may use this superpower. Place a Vengeance token on or move an existing Vengeance token to the enemy character that caused the effect. While this character is attacking a character that has a Vengeance token, this character rolls 3 additional attack dice. After this attack is resolved, the Vengeance token is removed. This character may have only 1 Vengeance token in play at a time.',
+      },
+      {
+        name: 'I Can Take It',
+        type: 'Passive',
+        text: 'When this character would suffer 1 or more damage from an enemy effect, reduce the amount suffered by 1, to a minimum of 1.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP20_Drax.png',
@@ -1296,7 +3067,7 @@ const characters = [
     name: 'Ronan the Accuser',
     alias: 'Ronan the Accuser',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 3,
       points: 4,
@@ -1308,15 +3079,85 @@ const characters = [
     },
 
     affiliation: ['Inhumans', 'Guardians of the Galaxy'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Throw: Before damage is dealt, if the defender is Size 4 or less, this character may Throw it Away Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Throw',
+            text: 'Throw: Before damage is dealt, if the defender is Size 4 or less, this character may Throw it Away Short.',
+          },
+        ],
+      },
+      {
+        name: 'Universal Weapon',
+        range: 4,
+        damage: 5,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          '[Wildcard] Push: Before damage is dealt, if the defender is Size 4 or less, this character may Push it Away Short.',
+          'After this attack is resolved, if damage was dealt, the defender gains the Shock special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Push',
+            text: 'Push: Before damage is dealt, if the defender is Size 4 or less, this character may Push it Away Short.',
+          },
+        ],
+      },
+      {
+        name: 'Kree Justice',
+        range: 2,
+        damage: 8,
+        cost: 4,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, if damage was dealt, the defender gains the Stun and Stagger special conditions.',
+          '[Wildcard] Explosive: Before damage is dealt, other enemy characters within Range 2 of the defender suffer 1 damage.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Explosive',
+            text: 'Explosive: Before damage is dealt, other enemy characters within Range 2 of the defender suffer 1 damage.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Universal Weapon',
-      'Kree Justice',
-      'Judgment',
-      'The Accuser',
-      'Gem Bearer [Power]',
-      'Immunity [Poison]',
+      {
+        name: 'Judgment',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When this character or an allied character within Range 3 of this character is damaged by an enemy effect, after the effect is resolved, this character may use this superpower. The character that caused the effect gains the Judgment special condition.',
+      },
+      {
+        name: 'The Accuser',
+        type: 'Reactive',
+        cost: 0,
+        text: "If an enemy effect would cause this character to be Dazed or KO'd, it may use this superpower. It is not Dazed or KO'd. After the effect is resolved, this character Advances Short, makes one attack targeting the enemy character that caused the effect, and is then Dazed or KO'd.",
+      },
+      {
+        name: 'Gem Bearer [Power], Immunity [Poison]',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP20_Ronan.png',
@@ -1329,7 +3170,7 @@ const characters = [
     name: 'Green Goblin',
     alias: 'Norman Osborn',
     statistics: {
-      health: 7,
+      health: 8,
       speed: 'M',
       height: 3,
       points: 4,
@@ -1341,15 +3182,67 @@ const characters = [
     },
 
     affiliation: ['Criminal Syndicate', 'Spider-Foes'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Pumpkin Bombs',
+        range: 4,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          "Before choosing a target, this character chooses whether this attack's type is Physical or Energy.",
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Bag of Tricks: Before damage is dealt, the defender gains 1 of the following special conditions: Bleed, Incinerate, or Poison.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Bag of Tricks',
+            text: 'Bag of Tricks: Before damage is dealt, the defender gains 1 of the following special conditions: Bleed, Incinerate, or Poison.',
+          },
+        ],
+      },
+      {
+        name: 'Night of the Goblin',
+        range: 3,
+        damage: 7,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          "Before choosing a target, this character chooses whether this attack's type is Physical or Energy.",
+          'After this attack is resolved, if it dealt damage, the defender gains the Poison and Incinerate special conditions.',
+        ],
+      },
+    ],
     superpowers: [
-      'Pumpkin Bombs',
-      'Night of the Goblin',
-      'Osborn Weaponry',
-      'Hit and Run',
-      'Trick or Treat',
-      'Arch Nemesis (Peter Parker)',
-      'Flight',
+      {
+        name: 'Oscorp Weaponry (Affiliation: Spider-Foes)',
+        type: 'Leadership',
+        text: "Once per Turn, while an allied character is attacking, during the Modify Opponent's Dice step, it may reroll 1 opposing defense die.",
+      },
+      {
+        name: 'Hit and Run',
+        type: 'Active',
+        cost: 2,
+        text: 'Action: This character immediately makes an attack action followed by a move action. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Trick or Treat',
+        type: 'Reactive',
+        cost: 3,
+        text: 'When an enemy character ends an Advance or is Placed within Range 4 of this character, this character may use this superpower. Choose an interactive terrain feature of Size 3 or less within Range 2 of that enemy character. Destroy the chosen terrain feature. That enemy character suffers a collision as if the chosen terrain feature had collided with it.',
+      },
+      {
+        name: 'Archnemesis (Peter Parker)',
+        type: 'Passive',
+        text: "When attacking Peter Parker, this character may modify or reroll [Failure] results and may reroll any number of attack dice. At the start of this character's Activation, if there is a non-Dazed enemy Peter Parker within Range 3 of this character, this character's first action must be an attack action targeting that Peter Parker, if possible.",
+      },
+      {
+        name: 'Flight',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP21_GreenGoblin.png',
@@ -1362,7 +3255,7 @@ const characters = [
     name: 'Doctor Strange',
     alias: 'Stephen Vincent Strange',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 2,
       points: 5,
@@ -1374,17 +3267,81 @@ const characters = [
     },
 
     affiliation: ['Convocation', 'Defenders', 'Midnight Sons'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Bolts of Bedevilment',
+        range: 4,
+        damage: 5,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'After this attack is resolved, if it dealt damage, this character may Push the defender Short.',
+          "[Block] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+        ],
+        special: [
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+      {
+        name: 'Crimson Bands of Cyttorak',
+        range: 3,
+        damage: 6,
+        cost: 4,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, the defender gains the Stagger special condition.',
+          '[Crit] [Wildcard] [Hit] Mystic Binding: After this attack is resolved, instead of inflicting the Stagger special condition, if the defender does not have an Activated token, this character may give it an Activated token.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '1',
+            keyword: 'Mystic Binding',
+            text: 'Mystic Binding: After this attack is resolved, instead of inflicting the Stagger special condition, if the defender does not have an Activated token, this character may give it an Activated token.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Bolts of Bedevilment',
-      'Crimson Bands of Cyttorak',
-      'Mystic Empowerment',
-      "Oshtur's Refuge",
-      "Hoggoth's Hoary Wisdom",
-      'Eye of Agamotto',
-      'Shield of the Seraphim',
-      'Flight',
-      'Gem Bearer [Soul, Time]',
+      {
+        name: 'Judgment of the Vishanti (Affiliation: Defenders)',
+        type: 'Leadership',
+        text: 'Once per Turn, after an attack made by an allied character is resolved, if that attack dealt damage or if the defender has a Threat of 5 or more, the attacking character may use this Leadership ability. If they do, the defender gains the Hex special condition.',
+      },
+      {
+        name: "Oshtur's Refuge",
+        type: 'Active',
+        cost: 3,
+        text: 'Remove up to 3 damage from this character or an allied character within Range 3. This superpower can be used only once per Turn.',
+      },
+      {
+        name: "Hoggoth's Hoary Wisdom",
+        type: 'Reactive',
+        cost: 2,
+        text: 'When this character or an allied character within Range 3 is targeted by an attack or would make a dodge roll, this character may use this superpower. This character adds 2 dice to the defense or dodge roll.',
+      },
+      {
+        name: 'Eye of Agamotto',
+        type: 'Passive',
+        text: 'This character can modify and reroll [Failure] results. When this character is attacking, defending, or dodging, it may reroll all of its dice.',
+      },
+      {
+        name: 'Shield of the Seraphim',
+        type: 'Passive',
+        text: 'Whenever this character rolls dice, after the effect is resolved, it gains 1 power if it rolled at least 1 [Block].',
+      },
+      {
+        name: 'Flight, Gem Bearer [Soul, Time]',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP23_DoctorStrange.png',
@@ -1403,19 +3360,48 @@ const characters = [
       points: 2,
     },
     defence: {
-      physical: 2,
+      physical: 3,
       energy: 3,
       mystic: 3,
     },
 
     affiliation: ['Convocation', 'Defenders', 'Midnight Sons'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Faithful Assistant',
-      'Meditate',
-      "The Vishanti's Blessing",
-      'Servant to the Sorcerer Supreme',
+      {
+        name: 'Faithful Assistant',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose another allied character within Range 3 of this character. It gains 1 power. A character can be affected by this superpower only once per Round.',
+      },
+      {
+        name: 'Meditate',
+        type: 'Active',
+        cost: 0,
+        text: 'Action: This character gains 1 power.',
+      },
+      {
+        name: "The Vishanti's Blessing",
+        type: 'Active',
+        cost: 1,
+        text: 'Action: This character or an allied character within Range 3 of this character removes up to 2 damage or 1 special condition. A character can be affected by this superpower only once per Round.',
+      },
+      {
+        name: 'Servant to the Sorcerer Supreme',
+        type: 'Passive',
+        text: 'While within Range 3 of an allied Stephen Vincent Strange, this character adds 1 die to its defense rolls.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP23_Wong.png',
@@ -1428,7 +3414,7 @@ const characters = [
     name: 'Black Widow, Agent of S.H.I.E.L.D.',
     alias: 'Natasha Romanoff',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'M',
       height: 2,
       points: 3,
@@ -1440,14 +3426,67 @@ const characters = [
     },
 
     affiliation: ['A-Force', 'Avengers', 'S.H.I.E.L.D.'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Automatic Pistol',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          'Rapid Fire: After this attack is resolved, this character may make an additional Automatic Pistol attack. This additional attack must target the original defender. The additional attack does not have the Rapid Fire special rule.',
+        ],
+      },
+      {
+        name: 'Tear Gas',
+        range: 'A2',
+        damage: 4,
+        cost: 2,
+        type: 'Physical',
+        desc: [
+          'The defender does not gain power for damage dealt by this attack.',
+          'After each attack is resolved, the defender gains the Poison special condition.',
+        ],
+      },
+      {
+        name: "Widow's Kiss",
+        range: 2,
+        damage: 6,
+        cost: 3,
+        type: 'Energy',
+        desc: [
+          'Add 1 die to this attack roll for each special condition the defender has.',
+          '[Wildcard] Push: Before damage is dealt, this character may Push the defender Away Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Push',
+            text: 'Push: Before damage is dealt, this character may Push the defender Away Short.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Automatic Pistol',
-      'Tear Gas',
-      "Widow's Kiss",
-      'Interrogate',
-      'Parting Shot',
-      'Stealth',
+      {
+        name: 'Interrogate',
+        type: 'Reactive',
+        cost: 3,
+        text: 'At the start of the Cleanup Phase, if this character is within Range 2 of 1 or more Dazed enemy characters, it may use this superpower. Its controlling player increases the amount of VPs they score from Crisis Cards during this Cleanup Phase by 1.',
+      },
+      {
+        name: 'Parting Shot',
+        type: 'Reactive',
+        cost: 2,
+        text: 'After an attack targeting this character is resolved, it may use this superpower. The attacking character suffers 1 damage. This character may Advance Away from the attacking character Short.',
+      },
+      {
+        name: 'Stealth',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP24_BlackWidow.png',
@@ -1467,13 +3506,54 @@ const characters = [
     },
     defence: {
       physical: 4,
-      energy: 3,
-      mystic: 3,
+      energy: 2,
+      mystic: 2,
     },
 
     affiliation: ['Avengers', 'Defenders', 'S.H.I.E.L.D.'],
-    attacks: [],
-    superpowers: ['Arrow Shot', 'Hook Arrow', 'Trick Shot', 'Fast Draw'],
+    attacks: [
+      {
+        name: 'Arrow Shot',
+        range: 5,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          "Before choosing a target, this character chooses whether this attack's type is Physical or Energy.",
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Full Quiver: After this attack is resolved, the defender gains 1 of the following special conditions: Bleed, Poison, Shock, or Slow.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Full Quiver',
+            text: 'Full Quiver: After this attack is resolved, the defender gains 1 of the following special conditions: Bleed, Poison, Shock, or Slow.',
+          },
+        ],
+      },
+    ],
+    superpowers: [
+      {
+        name: 'Hook Arrow',
+        type: 'Active',
+        cost: 2,
+        text: 'Place this character within Range 3 of its current position. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Trick Shot',
+        type: 'Active',
+        cost: 1,
+        text: 'The next Arrow Shot attack this character makes ignores LOS, and the defender does not benefit from Cover.',
+      },
+      {
+        name: 'Fast Draw',
+        type: 'Reactive',
+        cost: 1,
+        text: 'When this character is targeted by an attack, if the attacker is not within Range 3 of this character, this character may use this superpower. This character immediately makes an Arrow Shot attack targeting the attacking character.',
+      },
+    ],
     baseType: '35mm',
     image: 'images/home/CP24_Hawkeye.png',
     painted: 'no',
@@ -1497,16 +3577,75 @@ const characters = [
     },
 
     affiliation: ['Black Order'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 6,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] [Hit] Throw: Before damage is dealt, this character may Throw the defender Away Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Throw',
+            text: 'Throw: Before damage is dealt, this character may Throw the defender Away Short.',
+          },
+        ],
+      },
+      {
+        name: 'Cosmic Blast',
+        range: 3,
+        damage: 5,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'When creating the dice pool for this attack, this character may spend up to 3 power. Add 1 die to this attack roll for each power spent in this way.',
+          "[Wildcard] Titan's Will: After this attack is resolved, Push the defender Away Short. The Pushed character gains the Slow special condition.",
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: "Titan's Will",
+            text: "Titan's Will: After this attack is resolved, Push the defender Away Short. The Pushed character gains the Slow special condition.",
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Cosmic Blast',
-      "Death's Agenda",
-      'Cosmic Portal',
-      "Death's Decree",
-      'Being of Immeasurable Power',
-      'Gem Bearer [Mind, Power, Reality, Soul, Space, Time]',
-      'Immunity [Stun]',
+      {
+        name: "Death's Agenda (Affiliation: Black Order)",
+        type: 'Leadership',
+        text: "When an enemy non-Grunt character is KO'd, this character's controlling player scores 1 VP. Additionally, this character may use the Active or Reactive superpowers of Infinity Gems without paying the power Cost.",
+      },
+      {
+        name: 'Cosmic Portal',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose another allied character within Range 4 of this character. Place the chosen character within Range 2 of its current position. This superpower can be used only once per Turn.',
+      },
+      {
+        name: "Death's Decree",
+        type: 'Reactive',
+        cost: 2,
+        text: 'When another allied character within Range 4 of this character makes an attack, during the Create Attack Dice Pool step, this character may use this superpower. If the attacker is Healthy, it adds 2 dice to its attack roll. If the attacker is Injured, it adds 4 dice to its attack roll. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Being of Immeasurable Power',
+        type: 'Passive',
+        text: 'When this character would suffer 1 or more damage from an enemy effect, reduce the amount of damage suffered by 1. Additionally, this character may have 2 Infinity Gems rather than the normally allowed 1.',
+      },
+      {
+        name: 'Gem Bearer [Mind, Power, Reality, Soul, Space, Time], Immunity [Stun], Peerless',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP25_Thanos.png',
@@ -1519,7 +3658,7 @@ const characters = [
     name: 'Wasp (Normal)',
     alias: 'Janet Van Dyne',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'M',
       height: 2,
       points: 3,
@@ -1531,13 +3670,42 @@ const characters = [
     },
 
     affiliation: ['A-Force', 'Avengers'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Size-Changing Smack Down',
+        range: 3,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'After this attack is resolved, this character may transform into Wasp (Tiny). If it transforms, it drops all Civilian objective tokens it is holding before transforming.',
+        ],
+      },
+    ],
     superpowers: [
-      'Size-Changing Smack Down',
-      'Change Size',
-      'Pym Discs',
-      'Pym Particle Control',
-      'Flight',
+      {
+        name: 'Change Size',
+        type: 'Active',
+        cost: 1,
+        text: 'This character drops all Civilian objective tokens it is holding, then transforms into Wasp (Tiny). The Change Size superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Pym Discs',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature of Size 3 or less within Range 2 and Throw it Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Pym Particle Control',
+        type: 'Reactive',
+        cost: 1,
+        text: 'When this character is targeted by an enemy attack or would suffer a collision, it may use this superpower. This character drops all Civilian objective tokens it is holding then transforms into Wasp (Tiny) before the attack or collision continues.',
+      },
+      {
+        name: 'Flight',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP26_Wasp.png',
@@ -1550,7 +3718,7 @@ const characters = [
     name: 'Wasp (Tiny)',
     alias: 'Janet Van Dyne',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'L',
       height: 1,
       points: 3,
@@ -1562,14 +3730,46 @@ const characters = [
     },
 
     affiliation: ['A-Force', 'Avengers'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Stinger Blast',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'The defender does not gain power for damage dealt by this attack.',
+        ],
+      },
+      {
+        name: "Wasp's Fury",
+        range: 3,
+        damage: 6,
+        cost: 2,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character may Advance Medium.',
+          'After this attack is resolved, this character transforms into Wasp (Normal).',
+        ],
+      },
+    ],
     superpowers: [
-      'Stinger Blast',
-      "Wasp's Fury",
-      'Change Size',
-      'Tiny Superhero',
-      'Stealth',
-      'Flight',
+      {
+        name: 'Change Size',
+        type: 'Active',
+        cost: 1,
+        text: 'This character transforms into Wasp (Normal). The Change Size superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Tiny Superhero',
+        type: 'Passive',
+        text: 'This character may reroll any number of its defense or dodge dice. Additionally, this character cannot hold Civilian objective tokens.',
+      },
+      {
+        name: 'Flight, Stealth',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP26_Wasp.png',
@@ -1582,7 +3782,7 @@ const characters = [
     name: 'Ant-Man (Normal)',
     alias: 'Scott Lang',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'M',
       height: 2,
       points: 3,
@@ -1594,12 +3794,42 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'Mighty Avengers'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Pym Particle Punch',
+        range: 2,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'After this attack is resolved, this character may transform into Ant-Man (Tiny). If it transforms, it drops all Civilian objective tokens it is holding before transforming.',
+        ],
+      },
+      {
+        name: 'Bullet Ant Barrage',
+        range: 'B3',
+        damage: 7,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          'After each attack is resolved, if it dealt damage, the defender gains the Poison and Stun special conditions.',
+        ],
+      },
+    ],
     superpowers: [
-      'Pym Particle Punch',
-      'Bullet Ant Barrage',
-      'Change Size',
-      'Pym Particle Control',
+      {
+        name: 'Change Size',
+        type: 'Active',
+        cost: 1,
+        text: 'This character drops all Civilian objective tokens it is holding, then transforms into Ant-Man (Tiny). The Change Size superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Pym Particle Control',
+        type: 'Reactive',
+        cost: 1,
+        text: 'When this character is targeted by an enemy attack or would suffer a collision, it may use this superpower. This character drops all Civilian objective tokens it is holding, then transforms into Ant-Man (Tiny) before the attack or collision continues.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP26_AntMan.png',
@@ -1612,7 +3842,7 @@ const characters = [
     name: 'Ant-Man (Tiny)',
     alias: 'Scott Lang',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'S',
       height: 1,
       points: 3,
@@ -1624,13 +3854,41 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'Mighty Avengers'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Ant-Sized Uppercut',
+        range: 1,
+        damage: 6,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'After this attack is resolved, this character transforms into Ant-Man (Normal).',
+        ],
+      },
+    ],
     superpowers: [
-      'Ant-Sized Uppercut',
-      'Change Size',
-      'Hitch A Ride',
-      'Stealth',
-      'Tiny Superhero',
+      {
+        name: 'Change Size',
+        type: 'Active',
+        cost: 1,
+        text: 'This character transforms into Ant-Man (Normal). The Change Size superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Hitch a Ride',
+        type: 'Active',
+        cost: 0,
+        text: 'This character drops all objective tokens it is holding. Then, Place this character within Range 3 of its current position. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Tiny Superhero',
+        type: 'Passive',
+        text: 'This character may reroll any number of its defense or dodge dice. Additionally, this character cannot hold Civilian objective tokens.',
+      },
+      {
+        name: 'Stealth',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP26_AntMan.png',
@@ -1655,15 +3913,71 @@ const characters = [
     },
 
     affiliation: ['Defenders', 'Midnight Sons', 'Thunderbolts'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Chains of Damnation',
+        range: 3,
+        damage: 6,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Hex: After this attack is resolved, the defender gains the Hex special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Hex',
+            text: 'Hex: After this attack is resolved, the defender gains the Hex special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Flames of Hell',
+        range: 'B3',
+        damage: 5,
+        cost: 2,
+        type: 'Energy',
+        desc: [
+          'If this attack deals damage, after this attack is resolved, the defender gains the Incinerate special condition.',
+        ],
+      },
+      {
+        name: 'Penance Stare',
+        range: 3,
+        damage: 5,
+        cost: 5,
+        type: 'Mystic',
+        desc: [
+          'Add dice to the attack roll equal to the amount of power the defender has, to a maximum of 5.',
+          'Instead of gaining power for the damage dealt by this attack, the defender loses 1 power for each damage dealt.',
+        ],
+      },
+    ],
     superpowers: [
-      'Chains of Damnation',
-      'Flames of Hell',
-      'Penance Stare',
-      'Hell on Wheels',
-      "Wicked's Judgement",
-      'Spirit of Vengeance',
-      'Immunity [Bleed, Hex, Incinerate, Poison]',
+      {
+        name: 'Hell on Wheels',
+        type: 'Active',
+        cost: 3,
+        text: 'Advance this character Long. This superpower can be used only once per Turn.',
+      },
+      {
+        name: "Wicked's Judgment",
+        type: 'Reactive',
+        cost: 2,
+        text: 'After an attack made by a character within Range 3 of this character is resolved, if that attack targeted another allied character, this character may use this superpower. The attacking character suffers 1 damage for each [Crit] in its attack roll.',
+      },
+      {
+        name: 'Spirit of Vengeance',
+        type: 'Passive',
+        text: 'After an attack targeting another allied character is resolved, if it dealt damage, this character gains 1 power.',
+      },
+      {
+        name: 'Immunity [Bleed, Hex, Incinerate, Poison]',
+        type: 'Passive',
+      },
     ],
     baseType: '65mm',
     image: 'images/home/CP27_GhostRider.png',
@@ -1676,7 +3990,7 @@ const characters = [
     name: 'Enchantress',
     alias: 'Amora',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 2,
       points: 4,
@@ -1688,16 +4002,96 @@ const characters = [
     },
 
     affiliation: ['Asgard', 'Cabal'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Spurned Affection',
+        range: 'B3',
+        damage: 5,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After each attack is resolved, this character gains 1 power.',
+          '[Wildcard] Sap Power: Before damage is dealt, the defender loses 1 power for each [Wildcard] in the attack roll, and this character gains that amount of power.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Sap Power',
+            text: 'Sap Power: Before damage is dealt, the defender loses 1 power for each [Wildcard] in the attack roll, and this character gains that amount of power.',
+          },
+        ],
+      },
+      {
+        name: 'Enthrall',
+        range: 3,
+        damage: 7,
+        cost: 3,
+        type: 'Mystic',
+        desc: [
+          '[Wildcard] Slow: After this attack is resolved, the defender gains the Slow special condition.',
+          '[Wildcard] [Wildcard] Stun: After this attack is resolved, the defender gains the Stun special condition.',
+          '[Wildcard] [Wildcard] [Wildcard] Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Slow',
+            text: 'Slow: After this attack is resolved, the defender gains the Slow special condition.',
+          },
+          {
+            wildcardcost: '2',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stun',
+            text: 'Stun: After this attack is resolved, the defender gains the Stun special condition.',
+          },
+          {
+            wildcardcost: '3',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stagger',
+            text: 'Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Spurned Affection',
-      'Enthrall',
-      "Amora's Kiss",
-      'Hel Hath No Fury...',
-      "Siren's Call",
-      'Asgardian',
-      'Enchanting',
-      'Flight',
+      {
+        name: "Amora's Kiss",
+        type: 'Active',
+        cost: 3,
+        text: 'Action: Choose an enemy character within Range 1 of this character. Move 1 objective token the chosen character is holding to this character. This character is now holding that token. This character cannot hold more tokens than the Crisis specifies.',
+      },
+      {
+        name: 'Hel Hath No Fury. . .',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature of Size 2 or less within Range 3 and Throw it Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: "Siren's Call",
+        type: 'Active',
+        cost: 2,
+        text: 'Choose an enemy character within Range 3 and Advance that character Short. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Asgardian',
+        type: 'Passive',
+        text: 'During the Power Phase, this character gains 1 additional power.',
+      },
+      {
+        name: 'Enchanting',
+        type: 'Passive',
+        text: "When an enemy character targets this character with an attack, it may use its Mystic Defense regardless of the attack's type unless the attacking character pays 2 power.",
+      },
+      {
+        name: 'Flight',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP28_Enchantress.png',
@@ -1710,7 +4104,7 @@ const characters = [
     name: 'Angela',
     alias: 'Aldrif Odinsdottir',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'L',
       height: 2,
       points: 5,
@@ -1722,16 +4116,76 @@ const characters = [
     },
 
     affiliation: ['A-Force', 'Asgard', 'Guardians of the Galaxy'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Xiphos,the Sword of the Stars',
+        range: 2,
+        damage: 6,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'After this attack is resolved, Place this character within Range 2 of the defender.',
+        ],
+      },
+      {
+        name: 'Blades of Ichor',
+        range: 4,
+        damage: 5,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'Pursuit: Before damage is dealt, this character may Advance Toward the defender Short.',
+        ],
+      },
+      {
+        name: "Heven's Wrath",
+        range: 3,
+        damage: 5,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          "Add dice to the attack roll equal to the defender's Threat.",
+          '[Crit] [Wildcard] [Hit] Cleave: After this attack is resolved, this character may make an attack that has a power cost of 0.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '1',
+            keyword: 'Cleave',
+            text: 'Cleave: After this attack is resolved, this character may make an attack that has a power cost of 0.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Xiphos, the Sword of the Stars',
-      'Blades of Ichor',
-      "Heaven's Wrath",
-      "Odinsdottir's Might",
-      'Angelic Assassin',
-      'Asgardian',
-      'Living Ribbons',
-      'Flight',
+      {
+        name: "Odinsdottir's Might",
+        type: 'Active',
+        cost: 2,
+        text: 'Choose an interactive terrain feature of Size 4 or less and within Range 2, and Throw it Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Angelic Assassin',
+        type: 'Reactive',
+        cost: 2,
+        text: "If this character Dazes or KO's an enemy character with an attack during its Activation, after that attack is resolved, this character may use this superpower. This character immediately Advances Short, then makes a Xiphos, the Sword of the Stars attack. This superpower can be used only once per Turn.",
+      },
+      {
+        name: 'Asgardian',
+        type: 'Passive',
+        text: 'During the Power Phase, this character gains 1 additional power.',
+      },
+      {
+        name: 'Living Ribbons',
+        type: 'Passive',
+        text: "While an enemy character is Advancing or Climbing, it cannot Place the Movement Tool overlapping this character's base. Enemy characters cannot reroll or modify attack dice when targeting this character with attacks.",
+      },
+      {
+        name: 'Flight',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP28_Angela.png',
@@ -1756,16 +4210,80 @@ const characters = [
     },
 
     affiliation: ['Cabal', 'Criminal Syndicate', 'Spider-Foes'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Headbutt',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Push: Before damage is dealt, if the defender is Size 3 or less, this character may Push it Away Short.',
+          '[Wildcard] Stun: After this attack is resolved, the defender gains the Stun special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Push',
+            text: 'Push: Before damage is dealt, if the defender is Size 3 or less, this character may Push it Away Short.',
+          },
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stun',
+            text: 'Stun: After this attack is resolved, the defender gains the Stun special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Cane Laser',
+        range: 'B3',
+        damage: 4,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'This attack ignores LOS, and the defender does not benefit from Cover.',
+        ],
+      },
+      {
+        name: 'Hail to the King',
+        range: 2,
+        damage: 7,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'Before damage is dealt, if the defender is Size 3 or less, this character may Throw it Short.',
+          'After this attack is resolved, the defender gains the Stagger special condition.',
+        ],
+      },
+    ],
     superpowers: [
-      'Headbutt',
-      'Cane Laser',
-      'Hail to the Kin',
-      'Illicit Network',
-      'Street-Level Negotiations',
-      'Intense Physical Conditioning',
-      'Solid Frame',
-      'Flight',
+      {
+        name: 'Illicit Network (Affiliation: Criminal Syndicate)',
+        type: 'Leadership',
+        text: "Once per Turn, at any time during an allied character's Activation, it may spend 2 power to use this Leadership Ability. Move 1 Asset or Civilian token being held by the active character to another allied character within Range 3. A character cannot hold more tokens than allowed by the Crisis due to this Leadership Ability. Additionally, each Healthy non-Grunt allied character Contesting a Secure objective token counts as 2 Healthy characters when determining who is Securing the objective token.",
+      },
+      {
+        name: 'Street-Level Negotiations',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose an interactive terrain feature or an enemy character, both of Size 3 or less and within Range 2, and Throw it Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Intense Physical Conditioning',
+        type: 'Reactive',
+        cost: 1,
+        text: 'If this character would suffer damage, it may use this superpower. Reduce the amount of damage suffered by 1.',
+      },
+      {
+        name: 'Solid Frame',
+        type: 'Passive',
+        text: 'This character does not suffer damage from collisions with other characters.',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP29_Kingpin.png',
@@ -1778,26 +4296,92 @@ const characters = [
     name: 'Daredevil',
     alias: 'Matt Murdock',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'L',
       height: 2,
       points: 4,
     },
     defence: {
-      physical: 3,
+      physical: 4,
       energy: 3,
       mystic: 3,
     },
 
     affiliation: ['Defenders', 'Web Warriors'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Stun: After this attack is resolved, the defender gains the Stun special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stun',
+            text: 'Stun: After this attack is resolved, the defender gains the Stun special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Baton Hook',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'This attack ignores LOS and the Stealth Passive superpower, and the defender does not benefit from Cover.',
+          '[Hit] Pull: After this attack is resolved, if the defender is Size 2 or less, This character may Push it Toward this character Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pull',
+            text: 'Pull: After this attack is resolved, if the defender is Size 2 or less, This character may Push it Toward this character Short.',
+          },
+        ],
+      },
+      {
+        name: "Devil's Deliverance",
+        range: 'A2',
+        damage: 6,
+        cost: 5,
+        type: 'Physical',
+        desc: [
+          'This attack adds 1 die to each of its attack rolls for each non-Dazed enemy character within Range 2 of this character when this attack was chosen.',
+          'After each attack is resolved, Push the defender Away Short.',
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Baton Hook',
-      "Devil's Deliverance",
-      'Man Without Fear',
-      'Radar Sense',
-      'Wall Crawler',
+      {
+        name: 'Marvel Knights (Affiliation: Defenders)',
+        type: 'Leadership',
+        text: 'Once per Turn, an allied character may reroll a number of its attack dice equal to the number of enemy characters within Range 2 of itself.',
+      },
+      {
+        name: 'Man Without Fear',
+        type: 'Reactive',
+        cost: 2,
+        text: 'After an attack targeting this character is resolved, this character may use this superpower. This character Advances Toward the attacker Short. Then, if the attacker is within Range 2, this character may make a Strike attack targeting it.',
+      },
+      {
+        name: 'Radar Sense',
+        type: 'Passive',
+        text: 'When defending against Physical or Energy attacks, this character adds Blanks in its defense roll to its total successes.',
+      },
+      {
+        name: 'Wall Crawler',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP30_DareDevil.png',
@@ -1822,13 +4406,60 @@ const characters = [
     },
 
     affiliation: ['Cabal', 'Criminal Syndicate', 'Intelligencia'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Throwing Knife',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          'The defender does not benefit from Cover.',
+          '[Wildcard] Bleed: After this attack is resolved, the target character gains the Bleed special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Bleed',
+            text: 'Bleed: After this attack is resolved, the target character gains the Bleed special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Pin Cushion',
+        range: 4,
+        damage: 5,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          'The defender does not benefit from Cover.',
+          'After this attack is resolved, the defender gains the Bleed special condition.',
+          'Rapid Fire: After this attack is resolved, this character may make an additional Pin Cushion attack without paying the power cost. The additional attack must target the original defender and does not have the Rapid Fire special rule.',
+        ],
+      },
+    ],
     superpowers: [
-      'Throwing Knife',
-      'Pin Cushion',
-      'Hit and Run',
-      'I Never Miss',
-      'Parting Shot',
+      {
+        name: 'Hit and Run',
+        type: 'Active',
+        cost: 2,
+        text: 'Action: This character immediately makes an attack action followed by a move action. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'I Never Miss',
+        type: 'Reactive',
+        cost: 1,
+        text: 'After an attack made by this character is resolved, if no damage was dealt as a result of that attack, this character may use this superpower. The defender suffers 1 damage.',
+      },
+      {
+        name: 'Parting Shot',
+        type: 'Reactive',
+        cost: 2,
+        text: 'After an attack targeting this character is resolved, this character may use this superpower. The attacking character suffers 1 damage. This character may Advance Away from the attacking character Short.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP30_Bullseye.png',
@@ -1853,15 +4484,82 @@ const characters = [
     },
 
     affiliation: ['Criminal Syndicate', 'Hydra', 'S.H.I.E.L.D.', 'Thunderbolts'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Sword Strike',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Bleed',
+            text: 'Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Shield Throw',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          'This attack ignores LOS, and the defender does not benefit from Cover.',
+          '[Wildcard] Ricochet: After this attack is resolved, this character may make an additional Shield Throw attack. This attack must target another character within Range 3 of the original defender, may be any distance from this character, and does not have the Ricochet special rule.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Ricochet',
+            text: 'Ricochet: After this attack is resolved, this character may make an additional Shield Throw attack. This attack must target another character within Range 3 of the original defender, may be any distance from this character, and does not have the Ricochet special rule.',
+          },
+        ],
+      },
+      {
+        name: 'Mnemonic Technique',
+        range: 2,
+        damage: 4,
+        cost: 2,
+        type: 'Physical',
+        desc: [
+          "Add dice to the attack roll equal to the defender's Physical Defense.",
+          'The defender cannot modify or reroll dice in the defense roll during this attack.',
+        ],
+      },
+    ],
     superpowers: [
-      'Sword Strike',
-      'Shield Throw',
-      'Mnemonic Technique',
-      'Photographic Reflexes',
-      'Intuitive Pattern Recognition',
-      'Martial Artist',
-      'Rogue Agent',
+      {
+        name: 'Photographic Reflexes',
+        type: 'Reactive',
+        cost: 2,
+        text: 'After an attack targeting this character is resolved, this character may use this superpower. If the attacker is within Range 3, roll 4 dice. Deal 1 damage to the attacker for each [Crit] and each [Wildcard] rolled. If the attacker has already targeted this character with an attack this turn, roll 6 dice instead of 4.',
+      },
+      {
+        name: 'Intuitive Pattern Recognition',
+        type: 'Passive',
+        text: 'If an enemy character targets this character with an attack and has already targeted this character with an attack this turn, add 2 dice to the defense roll.',
+      },
+      {
+        name: 'Martial Artist',
+        type: 'Passive',
+        text: 'When this character is defending against a Physical or Energy attack, if the attacker is within Range 2, this character adds Blanks in its defense roll to its total successes.',
+      },
+      {
+        name: 'Rogue Agent',
+        type: 'Passive',
+        text: 'One character with Rogue Agent counts as an affiliated character during Squad building.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP32_Taskmaster.png',
@@ -1886,14 +4584,63 @@ const characters = [
     },
 
     affiliation: ['Defenders', 'Thunderbolts'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Hip Fire',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          'Rapid Fire: After this attack is resolved, this character may make 1 additional Hip Fire attack. This additional attack must target the original defender and does not have the Rapid Fire special rule.',
+        ],
+      },
+      {
+        name: 'Aimed Shot',
+        range: 5,
+        damage: 7,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          "[Wildcard] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          'After this attack is resolved, if it dealt damage, the defender gains the Stun and Slow special conditions.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Hip Fire',
-      'Aimed Shot',
-      'No More Second Chances',
-      'Spec Ops Training',
-      'War Zone',
-      'The Fallen',
+      {
+        name: 'No More Second Chances',
+        type: 'Active',
+        cost: 0,
+        text: 'Remove up to 3 Punishment tokens from this character. During the next attack made by this character this Turn, add 1 die to its attack roll for each Punishment token removed. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Spec Ops Training',
+        type: 'Active',
+        cost: 2,
+        text: 'Advance this character Short. This superpower can be used only once per turn.',
+      },
+      {
+        name: 'War Zone',
+        type: 'Active',
+        cost: 3,
+        text: 'Action: Choose an interactive terrain feature of Size 3 or less within Range 4. Enemy characters within Range 1 of the chosen terrain feature suffer 2 damage. Then the chosen terrain feature is destroyed and removed from the battlefield. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'The Fallen',
+        type: 'Passive',
+        text: "When another allied character is Dazed or KO'd by an enemy effect, after the effect is resolved, this character gains a Punishment token. This character can have a maximum of 3 Punishment tokens at any time.",
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP32_Punisher.png',
@@ -1918,16 +4665,81 @@ const characters = [
     },
 
     affiliation: ['Dark Dimension'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Shadow Bolt',
+        range: 4,
+        damage: 6,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          '[Failure] Sap Power: Before damage is dealt, the defender loses 1 power for each [Failure] in the attack roll, and this character gains that amount of power.',
+          '[Failure] Hex: After this attack is resolved, the defender gains the Hex special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Sap Power',
+            text: 'Sap Power: Before damage is dealt, the defender loses 1 power for each [Failure] in the attack roll, and this character gains that amount of power.',
+          },
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Hex',
+            text: 'Hex: After this attack is resolved, the defender gains the Hex special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Incantation of Obliteration',
+        range: 3,
+        damage: 8,
+        cost: 5,
+        type: 'Mystic',
+        desc: [
+          '[Crit] [Wildcard] [Hit] [Failure] Dark Miasma: After this attack is resolved, this character may make an additional Incantation of Obliteration attack without paying the power cost. The additional attack must target a character within Range 2 of the defender that has not been targeted by Incantation of Obliteration this Round.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '1',
+            keyword: 'Dark Miasma',
+            text: 'Dark Miasma: After this attack is resolved, this character may make an additional Incantation of Obliteration attack without paying the power cost. The additional attack must target a character within Range 2 of the defender that has not been targeted by Incantation of Obliteration this Round.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Shadow Bolt',
-      'Incantation of Obliteration',
-      'Flames of the Faltine',
-      'Not of this Dimension',
-      'Feel the Power of Darkness',
-      'Master of the Realm of Darkness',
-      'Flight',
-      'Immunity [Bleed, Incinerate, Stagger]',
+      {
+        name: 'Flames of the Faltine (Affiliation: Dark Dimension)',
+        type: 'Leadership',
+        text: 'If Dormammu is included in a Squad, that Squad is affiliated with Dark Dimension and must use this Leadership. This character and each other character you control gains 1 additional power during the Power Phase. During the Cleanup Phase, if another allied character has 5 or more power, it suffers 1 damage.',
+      },
+      {
+        name: 'Not of This Dimension',
+        type: 'Active',
+        cost: 3,
+        text: 'Place this character within Range 2 of its current position. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Feel the Power of Darkness!',
+        type: 'Reactive',
+        cost: 2,
+        text: 'After an attack targeting this character is resolved, it may use this superpower. The attacking character gains the Hex special condition and is Pushed Away from this character Short. If the attacking character already had the Hex special condition, it gains the Incinerate special condition.',
+      },
+      {
+        name: 'Master of the Realm of Darkness',
+        type: 'Passive',
+        text: "When this character suffers damage from an enemy effect, it gains 1 power instead of power equal to the damage suffered. When another allied character is damaged by an enemy effect or by Flames of the Faltine, this character gains 1 power. Additionally, when attacking, at the end of the Modify Dice step, add 1 [Failure] result to this character's roll for each [Failure] in the defense roll. When attacking, this character adds [Failure] results in its roll to its total successes.",
+      },
+      {
+        name: 'Flight, Immunity [Bleed, Incinerate, Stagger], Peerless',
+        type: 'Passive',
+      },
     ],
     baseType: '65mm',
     image: 'images/home/CP33_Dormammu.png',
@@ -1940,7 +4752,7 @@ const characters = [
     name: 'Black Bolt',
     alias: 'Blackagar Boltagon',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'M',
       height: 2,
       points: 5,
@@ -1948,20 +4760,75 @@ const characters = [
     defence: {
       physical: 4,
       energy: 4,
-      mystic: 2,
+      mystic: 3,
     },
 
     affiliation: ['Inhumans'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Energy Bolt',
+        range: 4,
+        damage: 6,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          "[Wildcard] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+      {
+        name: 'Master Punch',
+        range: 3,
+        damage: 7,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, Place this character within Range 1 of the defender.',
+          'After this attack is resolved, if it dealt damage and the defender is Size 4 or less, this character may Throw it Short.',
+        ],
+      },
+    ],
     superpowers: [
-      'Energy Bolt',
-      'Master Punch',
-      'King of the Inhumans',
-      'Focus Power',
-      'Anti-Graviton Field',
-      'Inhuman',
-      'Flight',
-      'Immunity [Poison]',
+      {
+        name: 'King of the Inhumans (Affiliation: Inhumans)',
+        type: 'Leadership',
+        text: 'Once during each of your Turns, 1 allied character within Range 5 of an Activating character may spend 1 power at any time. If it does, the Activating character gains 1 power.',
+      },
+      {
+        name: 'Anti-Graviton Field',
+        type: 'Reactive',
+        cost: 2,
+        text: "When this character is targeted by an attack, it may use this superpower. Add 2 dice to this character's defense roll against that attack.",
+      },
+      {
+        name: 'A King Serves His People',
+        type: 'Reactive',
+        cost: 1,
+        text: 'When another allied character within Range 2 is targeted by an attack, this character may use this superpower. This character becomes the target of the attack regardless of Range and LOS.',
+      },
+      {
+        name: 'Focus Power',
+        type: 'Passive',
+        text: 'During the Power Phase, this character gains 1 additional power.',
+      },
+      {
+        name: 'Inhuman',
+        type: 'Passive',
+        text: 'This character may reroll 1 die in its attack and defense rolls.',
+      },
+      {
+        name: 'Flight, Immunity [Poison], Peerless',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP34_BlackBolt.png',
@@ -1974,7 +4841,7 @@ const characters = [
     name: 'Medusa',
     alias: 'Medusalith Amaquelin-Boltagon',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 2,
       points: 4,
@@ -1986,15 +4853,83 @@ const characters = [
     },
 
     affiliation: ['A-Force', 'Inhumans'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Braid Bash',
+        range: 3,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Push: Before damage is dealt, if the defender is Size 3 or less, this character may Push it Short.',
+          '[Crit] [Wildcard] Flurry: After this attack is resolved, this character may make a Braid Bash attack. This additional attack does not have the Flurry special rule.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Push',
+            text: 'Push: Before damage is dealt, if the defender is Size 3 or less, this character may Push it Short.',
+          },
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '1',
+            keyword: 'Flurry',
+            text: 'Flurry: After this attack is resolved, this character may make a Braid Bash attack. This additional attack does not have the Flurry special rule.',
+          },
+        ],
+      },
+      {
+        name: 'Split Ends',
+        range: 'A2',
+        damage: 7,
+        cost: 6,
+        type: 'Physical',
+        desc: [
+          'Before damage is dealt, if the defender is Size 3 or less, Place it within Range 1 of this character.',
+          '[Wildcard] Bleed: After each attack is resolved, the defender gains the Bleed special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Bleed',
+            text: 'Bleed: After each attack is resolved, the defender gains the Bleed special condition.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Braid Bash',
-      'Split Ends',
-      'Hair Flip',
-      'Royal Decree',
-      'Inhuman',
-      'Living Strands',
-      'Immunity [Poison]',
+      {
+        name: 'Hair Flip',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an enemy character of Size 3 or less within Range 3 and Throw it Short. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Royal Decree',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose another allied character within Range 2. Place this character within Range 1 of the chosen character or Place the chosen character within Range 1 of this character. A character can be Placed by this superpower only once per Turn.',
+      },
+      {
+        name: 'Inhuman',
+        type: 'Passive',
+        text: 'This character may reroll 1 die in its attack and defense rolls.',
+      },
+      {
+        name: 'Living Strands',
+        type: 'Passive',
+        text: "When Advancing or Climbing, enemy characters cannot Place the movement tool overlapping this character's base. Additionally, enemy characters cannot modify attack dice when targeting this character with attacks.",
+      },
+      {
+        name: 'Immunity [Poison]',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP34_Medusa.png',
@@ -2007,7 +4942,7 @@ const characters = [
     name: 'Crystal',
     alias: 'Crystal Amaquelin',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'L',
       height: 2,
       points: 3,
@@ -2019,17 +4954,112 @@ const characters = [
     },
 
     affiliation: ['A-Force', 'Inhumans'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Earth-Shaker',
+        range: 'A1',
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After each attack is resolved, this character gains 1 power.',
+          '[Wildcard] Stun: After each attack is resolved, the defender gains the Stun special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stun',
+            text: 'Stun: After each attack is resolved, the defender gains the Stun special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Hurricane Blast',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Wildcard] Push: Before damage is dealt, if the defender is Size 2 or less, this character may Push it Away Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Push',
+            text: 'Push: Before damage is dealt, if the defender is Size 2 or less, this character may Push it Away Short.',
+          },
+        ],
+      },
+      {
+        name: 'Hydrokinesis',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Wildcard] Slow: After this attack is resolved, the defender gains the Slow special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Slow',
+            text: 'Slow: After this attack is resolved, the defender gains the Slow special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Volcanic Surge',
+        range: 'B3',
+        damage: 4,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After each attack is resolved, this character gains 1 power.',
+          '[Wildcard] Incinerate: After each attack is resolved, the defender gains the Incinerate special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Incinerate',
+            text: 'Incinerate: After each attack is resolved, the defender gains the Incinerate special condition.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Earth-Shaker',
-      'Hurricane Blast',
-      'Hydrokinesis',
-      'Volcanic Surge',
-      'Elemental Onslaught',
-      'Elemental Empowerment',
-      'Inhuman',
-      'Flight',
-      'Immunity [Poison]',
+      {
+        name: 'Elemental Onslaught',
+        type: 'Reactive',
+        cost: 4,
+        text: 'After an attack made by this character during its Activation is resolved, it may use this superpower. This character makes an attack action and must choose an attack it has not used yet this Activation. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Elemental Empowerment',
+        type: 'Passive',
+        cost: 3,
+        text: 'Enemy characters making a Shake action while within Range 3 of this character may not remove the Incinerate, Slow, or Stun special conditions.',
+      },
+      {
+        name: 'Inhuman',
+        type: 'Passive',
+        cost: 3,
+        text: 'This character may reroll 1 die in its attack and defense rolls.',
+      },
+      {
+        name: 'Flight, Immunity [Poison]',
+        type: 'Passive',
+        cost: 3,
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP35_Crystal.png',
@@ -2054,15 +5084,61 @@ const characters = [
     },
 
     affiliation: ['Inhumans'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Bite',
+        range: 2,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Bleed',
+            text: 'Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Bite',
-      'DROP IT!',
-      'Inter-Dimensional Bloodhound',
-      'Teleport',
-      'Inhuman',
-      "Who's a Good Boy?",
-      'Immunity [Poison]',
+      {
+        name: 'Drop It!',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature of Size 3 or less within Range 2 and Throw it Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Inter-Dimensional Bloodhound',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an enemy character. Allied characters roll 1 additional attack die when targeting the chosen character with attacks this Round.',
+      },
+      {
+        name: 'Teleport',
+        type: 'Active',
+        cost: 2,
+        text: 'Action: Choose this character or another allied character within Range 3 and Place it within Range 3 of its current position. A character can be Placed by this superpower only once per Turn.',
+      },
+      {
+        name: 'Inhuman',
+        type: 'Passive',
+        text: 'This character may reroll 1 die in its attack and defense rolls.',
+      },
+      {
+        name: "Who's a Good Boy?",
+        type: 'Passive',
+        text: "At the start of each of this character's Activations, if there is another allied character within Range 2 of it, this character gains 3 power.",
+      },
+      {
+        name: 'Immunity [Poison]',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP35_Lockjaw.png',
@@ -2075,7 +5151,7 @@ const characters = [
     name: 'Amazing Spider-Man',
     alias: 'Peter Parker',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'L',
       height: 2,
       points: 5,
@@ -2087,15 +5163,75 @@ const characters = [
     },
 
     affiliation: ['Defenders', 'Web Warriors'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Spider Strike',
+        range: 3,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Crit] [Wildcard] Momentum: After this attack is resolved, choose another enemy character within Range 2 of the defender. Place this character within Range 1 of the chosen character. The chosen character suffers a collision as if this character were Thrown into them.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '1',
+            keyword: 'Momentum',
+            text: 'Momentum: After this attack is resolved, choose another enemy character within Range 2 of the defender. Place this character within Range 1 of the chosen character. The chosen character suffers a collision as if this character were Thrown into them.',
+          },
+        ],
+      },
+      {
+        name: 'Whatever a Spider Can',
+        range: 2,
+        damage: 8,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character may Advance Medium.',
+          '[Wildcard] Catch!: After this attack is resolved, you may choose an interactive terrain feature of Size 2 or less within Range 3 of this character and destroy it. The defender suffers a collision as if the terrain feature were Thrown into it.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Catch!',
+            text: 'Catch!: After this attack is resolved, you may choose an interactive terrain feature of Size 2 or less within Range 3 of this character and destroy it. The defender suffers a collision as if the terrain feature were Thrown into it.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Spider Strike',
-      'Whatever a Spider Can',
-      'Friendly Neighborhood Spider-Team',
-      'Web Swing',
-      'Witty Banter',
-      'Mastered Spider-Sense',
-      'Wall Crawler',
+      {
+        name: 'Friendly Neighborhood Spider-Team (Affiliation: Web Warriors)',
+        type: 'Leadership',
+        text: "Once per Turn, during an allied character's Activation, it may spend 1 power and choose an enemy character within Range 2. The chosen character gains the Slow special condition. If the chosen character already had the Slow special condition, Place it within Range 1 of its current position and remove the Slow special condition.",
+      },
+      {
+        name: 'Web Swing',
+        type: 'Active',
+        cost: 2,
+        text: 'Place this character within Range 3 of its current position. The next time it makes a Spider Strike this Turn, add 2 dice to the attack roll. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Witty Banter',
+        type: 'Reactive',
+        cost: 1,
+        text: "If an enemy character within Range 3 of this character is attacking an allied character, this character may use this superpower during the Modify Opponent's Dice step. This character may reroll 1 die in the attack roll.",
+      },
+      {
+        name: 'Mastered Spider-Sense',
+        type: 'Passive',
+        text: 'Whenever this character rolls dice, after the effect is resolved, it gains 1 power if it rolled at least 1 [Crit]. Additionally, this character may reroll any number of its defense or dodge dice.',
+      },
+      {
+        name: 'Wall Crawler',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP37_TheAmazingSpiderman.png',
@@ -2126,14 +5262,73 @@ const characters = [
       'Web Warriors',
       'Spider-Foes',
     ],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Cat Claws',
+        range: 2,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'After this attack is resolved, if it dealt damage, the defender gains the Bleed special condition.',
+          "[Wildcard] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+      {
+        name: 'Troublemaker',
+        range: 3,
+        damage: 6,
+        cost: 2,
+        type: 'Physical',
+        desc: [
+          'If this attack would deal 1 or more damage, it deals 1 damage instead.',
+          'After this attack is resolved, the defender gains the Stagger special condition.',
+          '[Wildcard] Elusive: After this attack is resolved, this character may Advance Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Elusive',
+            text: 'Elusive: After this attack is resolved, this character may Advance Short.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Cat Claws',
-      'Troublemaker',
-      'Grappling Hook',
-      'Master Cat Burglar',
-      'Bad Luck',
-      'Stealth',
+      {
+        name: 'Grappling Hook',
+        type: 'Active',
+        cost: 2,
+        text: 'Place this character within Range 2 of its current position. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Master Cat Burglar',
+        type: 'Active',
+        cost: 3,
+        text: 'Action: Choose an enemy character within Range 1 of this character. Move 1 Asset or Civilian token the chosen character is holding to this character. This character is now holding that token. This character may not hold more tokens than the Crisis specifies.',
+      },
+      {
+        name: 'Bad Luck',
+        type: 'Passive',
+        text: 'When targeting this character with attacks, enemy characters cannot modify their attack dice and they do not roll additional dice for [Crit] results in their attack rolls.',
+      },
+      {
+        name: 'Stealth',
+        type: 'Passive',
+        text: 'Characters must be within Range 3 of this character to target it with attacks.',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP37_BlackCat.png',
@@ -2158,15 +5353,69 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'Mighty Avengers'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Shield Throw',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          'This attack ignores LOS, and the defender does not benefit from Cover.',
+          'After this attack is resolved, if it dealt damage and the defender is Size 2 or less, this character may Push it Away Short.',
+          '[Wildcard] Ricochet: After this attack is resolved, this character may make an additional Shield Throw attack. This attack must target another character within Range 3 of the original defender and may be any distance from this character. This additional attack does not have the Ricochet special rule.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Ricochet',
+            text: 'Ricochet: After this attack is resolved, this character may make an additional Shield Throw attack. This attack must target another character within Range 3 of the original defender and may be any distance from this character. This additional attack does not have the Ricochet special rule.',
+          },
+        ],
+      },
+      {
+        name: 'Redwing Assault',
+        range: 3,
+        damage: 6,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, if it dealt damage and the defender is Size 3 or less, this character may Throw it Away Short.',
+          'After this attack is resolved, Place this character within Range 2 of its current position.',
+        ],
+      },
+    ],
     superpowers: [
-      'Shield Throw',
-      'Redwing Assault',
-      'All New, All Different (Affiliation: Avengers)',
-      'Charge',
-      'Air Lift',
-      'Vibranium Shield',
-      'Flight',
+      {
+        name: 'All New, All Different (Affiliation: Avengers)',
+        type: 'Leadership',
+        text: "When an allied non-Grunt character is Dazed or KO'd by an enemy effect, choose another non-Dazed allied character. After the effect is resolved, the chosen character removes 1 damage, removes 1 special condition, and may Advance Short. A character can be affected by this Leadership ability only once per Round.",
+      },
+      {
+        name: 'Charge',
+        type: 'Active',
+        cost: 2,
+        text: 'Action: This character immediately makes a move action followed by an attack action. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Air Lift',
+        type: 'Reactive',
+        cost: 2,
+        text: 'During its Activation, when this character begins a move action within Range 2 of another allied character of Size 2 or less, it may use this superpower. After this move action is resolved, Place that allied character within Range 2 of its current position. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Vibranium Shield',
+        type: 'Reactive',
+        cost: 2,
+        text: "When this character is targeted by a Physical or Energy attack, it may use this superpower. Add 2 dice to this character's defense roll against that attack.",
+      },
+      {
+        name: 'Flight',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP38_CaptainAmerica.png',
@@ -2191,13 +5440,65 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'S.H.I.E.L.D.'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Metal Storm',
+        range: 'B3',
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After each attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Bleed: After each attack is resolved, the defender gains the Bleed special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Bleed',
+            text: 'Bleed: After each attack is resolved, the defender gains the Bleed special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Rocket Pods',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'Barrage: After this attack is resolved, this character may make an additional Rocket Pods attack. This attack must target another character within Range 2 of the original defender and does not have the Barrage special rule.',
+        ],
+      },
+      {
+        name: 'Empty the Clip',
+        range: 3,
+        damage: 8,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          'When rolling additional dice for [Crit] results during this attack, roll 2 additional dice instead of 1 for each [Crit] in the attack roll.',
+          'After this attack is resolved, if the roll contains any [Crit] results, this character suffers 2 damage.',
+        ],
+      },
+    ],
     superpowers: [
-      'Metal Storm',
-      'Rocket Pods',
-      'Empty the Clip',
-      'Titanium Armor Plating',
-      'Flight',
+      {
+        name: 'Reload',
+        type: 'Active',
+        cost: 3,
+        text: 'Remove up to 2 damage from this character. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Titanium Armor Plating',
+        type: 'Passive',
+        text: 'When this character would suffer damage from an enemy effect, reduce the amount suffered by 1, to a minimum of 1.',
+      },
+      {
+        name: 'Flight',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP38_WarMachine.png',
@@ -2210,28 +5511,74 @@ const characters = [
     name: 'She-Hulk',
     alias: 'Jennifer Walters',
     statistics: {
-      health: 20,
+      health: 10,
       speed: 'M',
       height: 3,
       points: 6,
     },
     defence: {
-      physical: 3,
+      physical: 4,
       energy: 4,
       mystic: 3,
     },
 
     affiliation: ['A-Force', 'Avengers', 'Mighty Avengers', 'S.H.I.E.L.D.'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Sensational Uppercut',
+        range: 2,
+        damage: 7,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'After this attack is resolved, the defender gains the Slow special condition.',
+        ],
+      },
+      {
+        name: 'The Defense Rests',
+        range: 3,
+        damage: 10,
+        cost: 5,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, if it dealt damage, the defender gains the Slow and Stun special conditions. If the defender already had the Slow special condition, it gains the Stagger special condition.',
+        ],
+      },
+    ],
     superpowers: [
-      'Sensational Uppercut',
-      'The Defense Rests',
-      'Defenders of Arcadia (Affiliation: A-Force)',
-      'Clear the Court',
-      'Superior Weight Training',
-      'Legal Defense',
-      'Gamma Transfusion',
-      'Immunity [Poison]',
+      {
+        name: 'Defenders of Arcadia (Affiliation: A-Force)',
+        type: 'Leadership',
+        text: 'When an allied character is damaged by an enemy effect, another allied character may gain 1 power. A character cannot gain more than 1 power from this Leadership ability per Turn.',
+      },
+      {
+        name: 'Clear the Court',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature or an enemy character, both of Size 4 or less and within Range 2, and Throw it Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Superior Weight Training',
+        type: 'Active',
+        cost: 3,
+        text: 'During the next attack made by this character this Turn, add dice to the attack roll equal to the Size of the defender.',
+      },
+      {
+        name: 'Legal Defense',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When an allied character within Range 2 of this character is targeted by an attack, this character may use this superpower. This character becomes the target of the attack regardless of Range and LOS.',
+      },
+      {
+        name: 'Gamma Transfusion',
+        type: 'Passive',
+        text: 'During the Power Phase, this character gains 1 additional power. Additionally, after an attack targeting this character is resolved, if this character suffered damage, it may Advance Toward the attacker Short.',
+      },
+      {
+        name: 'Immunity [Poison]',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP39_SheHulk.png',
@@ -2244,7 +5591,7 @@ const characters = [
     name: 'Wolverine',
     alias: 'James Logan Howlett',
     statistics: {
-      health: 7,
+      health: 8,
       speed: 'M',
       height: 2,
       points: 4,
@@ -2256,14 +5603,63 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'Defenders', 'Uncanny X-Men', 'X-Force'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Adamantium Slash',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          "[Wildcard] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Bleed',
+            text: 'Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          },
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+      {
+        name: 'Berserker Barrage',
+        range: 3,
+        damage: 7,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'Before damage is dealt, Place this character within Range 1 of the defender.',
+          'After this attack is resolved, if it dealt damage and if the defender is Size 3 or less, this character may Throw it Short.',
+        ],
+      },
+    ],
     superpowers: [
-      'Adamantium Slash',
-      'Berserker Barrage',
-      'The Best At What I Do...',
-      'Adamantium Skeleton',
-      'Healing Factor [2]',
-      'Immunity [Stun]',
+      {
+        name: 'The Best at What I Do. . .',
+        type: 'Active',
+        cost: 2,
+        text: 'Action: This character immediately makes a move action followed by an attack action. When making this attack, each [Wildcard] in the attack roll counts as 2 successes. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Adamantium Skeleton',
+        type: 'Passive',
+        text: 'When determining if this character can be Thrown or Pushed by an effect or special rule, or when it is colliding with another character or terrain feature, this character counts as Size 3.',
+      },
+      {
+        name: 'Healing Factor [2], Immunity [Stun]',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP40_Wolverine.png',
@@ -2276,7 +5672,7 @@ const characters = [
     name: 'Sabretooth',
     alias: 'Victor Creed',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'L',
       height: 3,
       points: 4,
@@ -2288,14 +5684,77 @@ const characters = [
     },
 
     affiliation: ['Brotherhood of Mutants', 'Cabal', 'X-Force'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Claw Slash',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          "[Wildcard] Pierce: Change one of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Bleed',
+            text: 'Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          },
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change one of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+      {
+        name: 'Savage Predator',
+        range: 2,
+        damage: 7,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          '[Wildcard] [Hit] Finisher: After this attack is resolved, this character may make a Claw Slash attack. This character may reroll any number of attack dice during that attack.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Finisher',
+            text: 'Finisher: After this attack is resolved, this character may make a Claw Slash attack. This character may reroll any number of attack dice during that attack.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Claw Slash',
-      'Savage Predator',
-      'No Mercy',
-      'Untamed Force',
-      'Aggressive',
-      'Healing Factor [1]',
+      {
+        name: 'No Mercy',
+        type: 'Active',
+        cost: 3,
+        text: 'During the next attack this character makes this Turn, add 1 die to its attack roll for each damage the target character has, to a maximum of 3.',
+      },
+      {
+        name: 'Untamed Force',
+        type: 'Reactive',
+        cost: 2,
+        text: 'After an attack against this character is resolved, it may use this superpower. If the attacker is within Range 2, this character may make a Claw Slash attack targeting it. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Aggressive',
+        type: 'Passive',
+        text: 'After an attack targeting this character is resolved, if this character suffered damage, it may Advance Toward the attacker Short.',
+      },
+      {
+        name: 'Healing Factor [1]',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP40_Sabretooth.png',
@@ -2308,7 +5767,7 @@ const characters = [
     name: 'Cyclops',
     alias: 'Scott Summers',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 2,
       points: 4,
@@ -2320,14 +5779,79 @@ const characters = [
     },
 
     affiliation: ['Uncanny X-Men'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Optic Blast',
+        range: 4,
+        damage: 5,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Push: Before damage is dealt, if the defender is Size 3 or less, this character may Push it Away Short.',
+          '[Wildcard] [Hit] Speed of Sight: After this attack is resolved, this character may make an additional Optic Blast attack. This additional attack may not target the original target character and does not have the Speed of Sight special rule.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Push',
+            text: 'Push: Before damage is dealt, if the defender is Size 3 or less, this character may Push it Away Short.',
+          },
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Speed of Sight',
+            text: 'Speed of Sight: After this attack is resolved, this character may make an additional Optic Blast attack. This additional attack may not target the original target character and does not have the Speed of Sight special rule.',
+          },
+        ],
+      },
+      {
+        name: 'Optic Devastation',
+        range: 'B5',
+        damage: 7,
+        cost: 4,
+        type: 'Energy',
+        desc: [
+          '[Wildcard] Suppression: After each attack is resolved, the defender loses 1 power for each [Wildcard] in the attack roll.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Suppression',
+            text: 'Suppression: After each attack is resolved, the defender loses 1 power for each [Wildcard] in the attack roll.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Optic Blast',
-      'Optic Devastation',
-      'X-Men Blue (Affiliation: Uncanny X-Men)',
-      'Field Leader',
-      'Hit and Run',
-      'Quick Draw',
+      {
+        name: 'X-Men Blue (Affiliation: Uncanny X-Men)',
+        type: 'Leadership',
+        text: 'When an allied character deals damage to an enemy character with an attack, another allied character within Range 5 of the attacking character may gain 1 power after the attack is resolved. A character may gain only 1 power as a result of this Leadership ability per Turn.',
+      },
+      {
+        name: 'Field Leader',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose another allied character within Range 4. That character Advances Short. A character can be made to Advance by this superpower only once per Turn.',
+      },
+      {
+        name: 'Hit and Run',
+        type: 'Active',
+        cost: 2,
+        text: 'Action: This character immediately makes an attack action followed by a move action. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Quick Draw',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When this character is targeted by an attack and the attacker is not within Range 2 of this character, this character may use this superpower. Instead of rolling dice equal to its Defense, it rolls 5 defense dice. Then, if this character suffers no damage from the attack, after the attack is resolved, the attacker suffers 2 damage.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP41_Cyclops.png',
@@ -2340,7 +5864,7 @@ const characters = [
     name: 'Storm',
     alias: 'Ororo Munroe',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'M',
       height: 2,
       points: 3,
@@ -2352,17 +5876,77 @@ const characters = [
     },
 
     affiliation: ['A-Force', 'Uncanny X-Men', 'Wakanda', 'Hellfire Club'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Lightning Bolt',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Shock: After this attack is resolved, the defender gains the Shock special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Shock',
+            text: 'Shock: After this attack is resolved, the defender gains the Shock special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Ice Blizzard',
+        range: 'B3',
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After each attack is resolved, if it dealt damage, the defender gains the Stun special condition.',
+        ],
+      },
+      {
+        name: 'Hurricane',
+        range: 'A2',
+        damage: 6,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          'This attack ignores LOS, and the defender does not benefit from Cover.',
+          'After all attacks are resolved from this area attack, each enemy character with the Flight Passive superpower targeted by this attack suffers 1 damage.',
+          'Allied characters in Range of this attack do not suffer damage from this attack.',
+        ],
+      },
+    ],
     superpowers: [
-      'Lightning Bolt',
-      'Ice Blizzard',
-      'Hurricane',
-      'X-Men Gold (Affiliation: Uncanny X-Men)',
-      'Eye of the Storm',
-      'Tempest',
-      'Goddess of Storms',
-      'Flight',
-      'Immunity [Shock]',
+      {
+        name: 'X-Men Gold (Affiliation: Uncanny X-Men)',
+        type: 'Leadership',
+        text: "Once per Round, you may use this Leadership ability during an allied character's Activation if it is not holding an objective token. If you do, the active character may spend 1 power. If it does, choose another allied character within Range 2 of it. Place the active character within Range 1 of the chosen character. Additionally, when an enemy character targets an allied character with an attack, if the enemy character is not within Range 2 of it, the allied character may reroll 1 of its defense dice.",
+      },
+      {
+        name: 'Eye of the Storm',
+        type: 'Active',
+        cost: 2,
+        text: 'During the next attack action made by this character this Turn, add 2 dice to its attack rolls.',
+      },
+      {
+        name: 'Tempest',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature or an enemy character, both of Size 2 or less and within Range 3, and Throw it Short. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Goddess of Storms',
+        type: 'Passive',
+        text: 'Characters must be within Range 3 of this character to target it with attacks.',
+      },
+      {
+        name: 'Flight, Immunity [Shock]',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP41_Storm.png',
@@ -2375,25 +5959,69 @@ const characters = [
     name: 'Magneto',
     alias: 'Max Eisenhardt',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'S',
       height: 2,
       points: 6,
     },
     defence: {
-      physical: 3,
+      physical: 4,
       energy: 4,
       mystic: 6,
     },
 
     affiliation: ['Brotherhood of Mutants', 'Cabal', 'Hellfire Club'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Reverse Polarity',
+        range: 3,
+        damage: 6,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'If the defender is within Range 2 of this character during the Modify Dice step, this character may reroll any number of its attack dice; if it is not, after the attack is resolved, Push the defender Short.',
+        ],
+      },
+      {
+        name: 'Magnetic Crush',
+        range: 4,
+        damage: 7,
+        cost: 5,
+        type: 'Physical',
+        desc: [
+          'When creating the dice pool for this attack, this character destroys all interactive terrain features of Size 3 or less within Range 2 of the defender. Choose up to 1 terrain feature destroyed in this way. Add dice to the attack roll equal to Size of the chosen terrain feature. Add an additional die to the attack roll for each other terrain feature destroyed in this way.',
+          'Before damage is dealt, other enemy characters within Range 2 of the defender suffer 1 damage.',
+        ],
+      },
+    ],
     superpowers: [
-      'From the Ruins... (Affiliation: Brotherhood of Mutants)',
-      'Fatal Attraction',
-      'Force Projection',
-      'Master of Magnetism',
-      'Flight',
+      {
+        name: 'From the Ruins. . . (Affiliation: Brotherhood of Mutants)',
+        type: 'Leadership',
+        text: "When a terrain feature is destroyed, after the effect is resolved, choose a number of allied characters equal to or less than the terrain feature's Size. Each chosen character gains 1 power. A character may gain only 1 power as a result of this Leadership ability per Turn.",
+      },
+      {
+        name: 'Fatal Attraction',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose an interactive terrain feature of Size 4 or less within Range 3 and Throw it Long. Before using this superpower, this character must pay 1 power for each time it has already been used this Turn.',
+      },
+      {
+        name: 'Polarity Shielding',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When this character would be Advanced, Pushed, or Thrown, it may use this superpower. This character is not Advanced, Pushed, or Thrown.',
+      },
+      {
+        name: 'Master of Magnetism',
+        type: 'Passive',
+        text: 'During the Power Phase, if there are fewer than 2 allied Metal Construct terrain features in play, Place 1 allied Metal Construct terrain feature within Range 3 of this character. It is a Size 2 interactive terrain feature. Additionally, during the Power Phase, this character gains 1 power for each allied Metal Construct in play.',
+      },
+      {
+        name: 'Flight, Immunity [Shock], Peerless',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP42_Magneto.png',
@@ -2406,7 +6034,7 @@ const characters = [
     name: 'Toad',
     alias: 'Mortimer Toynbee',
     statistics: {
-      health: 5,
+      health: 4,
       speed: 'M',
       height: 2,
       points: 2,
@@ -2418,15 +6046,66 @@ const characters = [
     },
 
     affiliation: ['Brotherhood of Mutants'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Tongue Lash',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard]Poison: After this attack is resolved, the defender gains the Poison special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Poison',
+            text: 'Poison: After this attack is resolved, the defender gains the Poison special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Spit Acid',
+        range: 2,
+        damage: 5,
+        cost: 2,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, the defender gains the Incinerate special condition.',
+        ],
+      },
+    ],
     superpowers: [
-      'Tongue Lash',
-      'Spit Acid',
-      'Finders Keepers',
-      'Hop',
-      'Slippery',
-      'Prehensile Tongue',
-      'Wall Crawler',
+      {
+        name: 'Finders Keepers',
+        type: 'Active',
+        cost: 2,
+        text: 'Action: Choose an allied character within Range 2 of this character. Move 1 Asset or Civilian token the chosen character is holding to this character. This character is now holding that token. This character may not hold more tokens than the Crisis specifies.',
+      },
+      {
+        name: 'Hop',
+        type: 'Active',
+        cost: 2,
+        text: 'Place this character within Range 2 of its current position. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Slippery',
+        type: 'Reactive',
+        cost: 2,
+        text: 'After an attack targeting this character is resolved, if that attack dealt damage, this character may use this superpower. This character Advances Medium.',
+      },
+      {
+        name: 'Prehensile Tongue',
+        type: 'Passive',
+        text: 'This character may Interact with objective tokens within Range 2 of it instead of the normal Range 1.',
+      },
+      {
+        name: 'Wall Crawler',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP42_Toad.png',
@@ -2451,14 +6130,71 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'Inhumans', 'Uncanny X-Men'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Acrobatic Strike',
+        range: 3,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Ambush: After this attack is resolved, Place this character within Range 1 of the defender.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Ambush',
+            text: 'Ambush: After this attack is resolved, Place this character within Range 1 of the defender.',
+          },
+        ],
+      },
+      {
+        name: 'Animalistic Freestyle',
+        range: 2,
+        damage: 6,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, the defender gains the Bleed special condition.',
+          'After this attack is resolved, this character may Advance Medium.',
+          '[Wildcard] Float Like a . . .: Before damage is dealt, if the defender is Size 3 or less, Push it Away Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Float Like a . . .',
+            text: 'Float Like a . . .: Before damage is dealt, if the defender is Size 3 or less, Push it Away Short.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Acrobatic Strike',
-      'Animalistic Freestyle',
-      'Baser Instincts',
-      'Stars and Garters',
-      'Disconcerting, Yet Provocative!',
-      'Wall Crawler',
+      {
+        name: 'Baser Instincts',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose an interactive terrain feature or an enemy character, both of Size 2 or less and within Range 2, and Throw it Short. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Stars and Garters',
+        type: 'Reactive',
+        cost: 'X',
+        text: 'While this character is defending or dodging, during the Modify Dice step, it may spend up to 3 power to use this superpower. For each 1 power spent, this character may reroll 1 of its defense or dodge dice.',
+      },
+      {
+        name: 'Disconcerting, Yet Provocative!',
+        type: 'Passive',
+        text: 'Whenever this character rolls dice, after the effect is resolved, it gains 1 power if it rolled at least 1 [Failure].',
+      },
+      {
+        name: 'Wall Crawler',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP43_Beast.png',
@@ -2471,7 +6207,7 @@ const characters = [
     name: 'Mystique',
     alias: 'Raven Darkhölme',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'L',
       height: 2,
       points: 3,
@@ -2483,15 +6219,64 @@ const characters = [
     },
 
     affiliation: ['Brotherhood of Mutants', 'Cabal', 'Hellfire Club', 'X-Factor'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Pistol',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Hit] Rapid Fire: After this attack is resolved, this character may make 1 additional Pistol attack. The additional attack must target the original defender and does not have the Rapid Fire special rule.',
+        ],
+        special: [
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Rapid Fire',
+            text: 'Rapid Fire: After this attack is resolved, this character may make 1 additional Pistol attack. The additional attack must target the original defender and does not have the Rapid Fire special rule.',
+          },
+        ],
+      },
+      {
+        name: 'Espionage',
+        range: 2,
+        damage: 6,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'Before damage is dealt, the defender gains the Stun special condition.',
+        ],
+      },
+    ],
     superpowers: [
-      'Pistol',
-      'Espionage',
-      'Freedom Force (Affiliation: Brotherhood of Mutants)',
-      'Expert Sabotage',
-      'Martial Artist',
-      'Shapeshifter',
-      'Stealth',
+      {
+        name: 'Freedom Force (Affiliation: Brotherhood of Mutants)',
+        type: 'Leadership',
+        text: "Once per Turn, after an allied character Interacts with an Extract objective token, after all effects are resolved, the allied character gains 1 power. Additionally, allied characters may use the following Interact ability: Interact (Secure Objective Token): Place a token on that objective token. While that token is in play, this character's controlling player Secures that objective. Remove that token if an enemy character Contests that objective. Only 1 token at a time may be in play as a result of this Leadership ability.",
+      },
+      {
+        name: 'Expert Sabotage',
+        type: 'Active',
+        cost: 3,
+        text: 'Action: Choose an interactive terrain feature of Size 3 or less within Range 4 of this character. Enemy characters within Range 1 of the terrain feature suffer 2 damage. The terrain feature is destroyed and removed from the battlefield. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Martial Artist',
+        type: 'Passive',
+        text: 'When this character is defending against a Physical or Energy attack, if the attacker is within Range 2, this character adds Blanks in its defense roll to its total successes.',
+      },
+      {
+        name: 'Shapeshifter',
+        type: 'Passive',
+        text: "During this character's Activation, enemy characters cannot use Reactive superpowers or Reactive Team Tactic Cards.",
+      },
+      {
+        name: 'Stealth',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP43_Mystique.png',
@@ -2504,7 +6289,7 @@ const characters = [
     name: 'Deadpool',
     alias: 'Wade Wilson',
     statistics: {
-      health: 4,
+      health: 5,
       speed: 'M',
       height: 2,
       points: 3,
@@ -2516,15 +6301,85 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'X-Force', 'Thunderbolts', 'Weapon X'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Stab',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard][Wildcard]Stab, Stab: After this attack is resolved, this character may make another Stab attack. The additional attack must target the original defender and does not have the Stab, Stab special rule.',
+        ],
+        special: [
+          {
+            wildcardcost: '2',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stab, Stab',
+            text: 'Stab, Stab: After this attack is resolved, this character may make another Stab attack. The additional attack must target the original defender and does not have the Stab, Stab special rule.',
+          },
+        ],
+      },
+      {
+        name: 'Bang',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Wildcard] [Hit] Bang, Bang: After this attack is resolved, this character may make another Bang attack. The additional attack must target the original defender and does not have the Bang, Bang special rule.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Bang, Bang',
+            text: 'Bang, Bang: After this attack is resolved, this character may make another Bang attack. The additional attack must target the original defender and does not have the Bang, Bang special rule.',
+          },
+        ],
+      },
+      {
+        name: 'Duodenum Poke',
+        range: 2,
+        damage: 6,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, if it dealt damage, the defender gains the Bleed and Slow special conditions.',
+        ],
+      },
+    ],
     superpowers: [
-      'Stab',
-      'Bang',
-      'Deodenum Poke',
-      'Merc With a Mouth',
-      'I Know Karate',
-      'Unicorns, Rainbows, and Sugar Plums Dancing Through My Head',
-      'Healing Factor [2]',
+      {
+        name: 'Merc with a Mouth',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an enemy character within Range 3 of this character. It loses 2 power. A character may be affected by this superpower only once per Round.',
+      },
+      {
+        name: "You Can't Spell Legendary Without Leg Day",
+        type: 'Active',
+        cost: 2,
+        text: 'Place this character within Range 2 of its current position. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'I Know Karate',
+        type: 'Passive',
+        text: 'This character may reroll 1 die in its attack and defense rolls.',
+      },
+      {
+        name: 'Unicorns, Rainbows,and Sugar Plums Dancing Through My Head',
+        type: 'Passive',
+        text: 'This character cannot be Pushed or Advanced by the effects of Mystic attacks or enemy superpowers.',
+      },
+      {
+        name: 'Healing Factor [2]',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP45_Deadpool.png',
@@ -2549,13 +6404,49 @@ const characters = [
     },
 
     affiliation: ['Cabal', 'Hydra'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Hydra Pistol',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+        ],
+      },
+      {
+        name: 'Excessive Violence',
+        range: 4,
+        damage: 9,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'This character may only choose this attack if it has a Loaded token.',
+          'During the Pay power Cost step of this attack, this character loses all Loaded tokens it has.',
+          'Before damage is dealt, all other characters within Range 2 of the defender suffer 2 damage.',
+          'After this attack is resolved, Throw this character Away from the Defender Short. This Throw is resolved by the player controlling the defender. Then, if this character does not have a Dazed token, it suffers 3 damage.',
+        ],
+      },
+    ],
     superpowers: [
-      'Hydra Pistol',
-      'Excessive Violence',
-      'Hydra Tactics',
-      'Make It Spicy, Bob!',
-      'Muy Caliente',
+      {
+        name: 'Hydra Tactics',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose another allied character within Range 2. Place this character within Range 1 of the chosen character.',
+      },
+      {
+        name: 'Make It Spicy, Bob!',
+        type: 'Active',
+        cost: 8,
+        text: 'Action: This character gains a Loaded token.',
+      },
+      {
+        name: 'Muy Caliente',
+        type: 'Passive',
+        text: 'This character gains 1 Loaded token at the start of the Game.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP45_BobAgentofHydra.png',
@@ -2568,7 +6459,7 @@ const characters = [
     name: 'Mister Sinister',
     alias: 'Nathaniel Essex',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 3,
       points: 4,
@@ -2580,17 +6471,72 @@ const characters = [
     },
 
     affiliation: ['Cabal', 'Hellfire Club'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Genetic Splicing',
+        range: 'B4',
+        damage: 5,
+        cost: 0,
+        type: 'Mystic',
+        desc: [
+          'After all attacks generated by this attack have been resolved, this character gains 1 power and 1 Genetic Sample token.',
+        ],
+      },
+      {
+        name: 'Recombinant Disintegration',
+        range: 'A2',
+        damage: 6,
+        cost: 5,
+        type: 'Mystic',
+        desc: [
+          'When creating the dice pool for each attack, this character may remove 1 Genetic Sample token from itself. If it does, add 2 dice to that attack roll.',
+          '[Crit] [Wildcard] [Hit] Genetic Burst: After each attack is resolved, this character gains 1 Genetic Sample token and each enemy character within Range 2 of this character suffers 1 damage.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '1',
+            keyword: 'Genetic Burst',
+            text: 'Genetic Burst: After each attack is resolved, this character gains 1 Genetic Sample token and each enemy character within Range 2 of this character suffers 1 damage.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'Genetic Splicing',
-      'Recombinant Disintegration',
-      'Engineered Perfection',
-      'Genetic Negotiation',
-      'Such Fun Little Playthings',
-      'Molecular Regeneration',
-      'DNA Database',
-      'Flight',
+      {
+        name: 'Engineered Perfection',
+        type: 'Active',
+        cost: 0,
+        text: 'Remove any number of Genetic Sample tokens from this character. Remove 1 special condition from this character for each Genetic Sample token removed. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Genetic Negation',
+        type: 'Active',
+        cost: 1,
+        text: 'Choose an enemy character within Range 3 of this character and remove 1 Genetic Sample token from this character. If you do, the chosen character gains the Root special condition.',
+      },
+      {
+        name: 'Such Fun Little Playthings',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose an enemy character within Range 3. Advance it Short. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Molecular Regeneration',
+        type: 'Reactive',
+        cost: 0,
+        text: 'If this character would suffer damage, it may use this superpower. Remove any number of Genetic Sample tokens from this character. Reduce the amount of damage suffered by 1 for each Genetic Sample removed.',
+      },
+      {
+        name: 'Dna Database',
+        type: 'Passive',
+        text: 'This character starts the Game with 1 Genetic Sample token and may have a maximum of 3 Genetic Sample tokens at any time. Additionally, whenever this character rolls dice, after the effect is resolved, it gains 1 power if it rolled at least 1 [Crit] .',
+      },
+      {
+        name: 'Flight',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP46_MisterSinister.png',
@@ -2603,7 +6549,7 @@ const characters = [
     name: 'Cable',
     alias: 'Nathan Summers',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'S',
       height: 2,
       points: 5,
@@ -2615,16 +6561,72 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'Uncanny X-Men', 'X-Force', 'New Mutants'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Plasma Rifle',
+        range: 5,
+        damage: 5,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'If the defender is within Range 3, this character may reroll up to 2 dice in the attack roll.',
+          '[Wildcard] Incinerate: After this attack is resolved, the defender gains the Incinerate special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Incinerate',
+            text: 'Incinerate: After this attack is resolved, the defender gains the Incinerate special condition.',
+          },
+        ],
+      },
+      {
+        name: "Askani'son",
+        range: 'A2',
+        damage: 7,
+        cost: 5,
+        type: 'Mystic',
+        desc: [
+          'After each attack is resolved, if it dealt damage, remove 1 damage from this character.',
+        ],
+      },
+    ],
     superpowers: [
-      'Plasma Rifle',
-      "Askani'son",
-      'Wetworks (Affiliation: X-Force)',
-      'Body Slide by One',
-      'Omega Level Threat',
-      'Telekinetic Shield',
-      'Techno-Organic Virus Suppression',
-      'Immunity [Poison]',
+      {
+        name: 'Wetworks (Affiliation: X-Force)',
+        type: 'Leadership',
+        text: 'Each allied character may reroll 1 die in their attack rolls once per Turn, including [Failure] results. If they do and the enemy character is within Range 3, the enemy character does not benefit from Cover during the attack.',
+      },
+      {
+        name: 'Body Slide by One',
+        type: 'Active',
+        cost: 2,
+        text: 'Place this character within Range 2 of its current position. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Omega Level Threat',
+        type: 'Active',
+        cost: 'X',
+        text: 'This character may spend 1 to 4 power to use this superpower. Choose an interactive terrain feature within Range 3 with a Size equal to or less than the power spent to use this superpower. Throw the chosen terrain feature Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Telekinetic Shield',
+        type: 'Reactive',
+        cost: 2,
+        text: "When this character or an allied character within Range 3 of this character is targeted by an attack, this character may use this superpower. Add 2 dice to the target character's defense roll against that attack.",
+      },
+      {
+        name: 'Techno-Organic Virus Suppression',
+        type: 'Passive',
+        text: 'During the Power Phase, this character gains 1 additional power.',
+      },
+      {
+        name: 'Immunity [Poison]',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP47_Cable.png',
@@ -2649,13 +6651,81 @@ const characters = [
     },
 
     affiliation: ['A-Force', 'Uncanny X-Men', 'X-Force', 'Weapon X'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Automatic Pistols',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Hit] Rapid Fire: After this attack is resolved, this character may make one additional Automatic Pistol attack. The additional attack must target the original defender and does not have the Rapid Fire special rule.',
+        ],
+        special: [
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Rapid Fire',
+            text: 'Rapid Fire: After this attack is resolved, this character may make one additional Automatic Pistol attack. The additional attack must target the original defender and does not have the Rapid Fire special rule.',
+          },
+        ],
+      },
+      {
+        name: 'Grenade Bounce',
+        range: 4,
+        damage: 4,
+        cost: 1,
+        type: 'Energy',
+        desc: [
+          'This attack ignores LOS, and the defender does not benefit from Cover.',
+          'Incinerate: After this attack is resolved, the defender gains the Incinerate special condition.',
+          '[Wildcard] Explosive: Before damage is dealt, other enemy characters within Range 2 of the defender suffer 1 damage.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Explosive',
+            text: 'Explosive: Before damage is dealt, other enemy characters within Range 2 of the defender suffer 1 damage.',
+          },
+        ],
+      },
+      {
+        name: 'Lucky Shot',
+        range: 3,
+        damage: 6,
+        cost: 3,
+        type: 'Energy',
+        desc: [
+          'The defender does not gain power for damage dealt by this attack.',
+          '[Wildcard] Stun: After this attack is resolved, the defender gains the Stun special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stun',
+            text: 'Stun: After this attack is resolved, the defender gains the Stun special condition.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Automatic Pistols',
-      'Grenade Bounce',
-      'Lucky Shot',
-      'Probability Manipulation',
-      'Things Tend To Go My Way',
+      {
+        name: 'Probability Manipulation',
+        type: 'Active',
+        cost: 'X',
+        text: 'After this character rolls attack, defense, or dodge dice, before the Resolve Criticals step, it may spend any amount of power to use this superpower. For each 1 power spent, choose 1 [Failure] to treat as a [Crit] for the remainder of that attack or collision.',
+      },
+      {
+        name: 'Things Tend to Go My Way',
+        type: 'Passive',
+        text: 'When this character is attacking or defending, enemy characters do not roll additional dice for [Crit] results in their attack or defense rolls.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP47_Domino.png',
@@ -2680,15 +6750,92 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'Defenders', 'Midnight Sons'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Katana',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'After this attack is resolved, the defender gains the Bleed special condition.',
+          "[Wildcard] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+      {
+        name: 'Throwing Glaives',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Hit] Pursuit: Before damage is dealt, this character may Advance Toward the defender Short.',
+          '[Wildcard] Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pursuit',
+            text: 'Pursuit: Before damage is dealt, this character may Advance Toward the defender Short.',
+          },
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Bleed',
+            text: 'Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Night of the Dhampir',
+        range: 3,
+        damage: 7,
+        cost: 4,
+        type: 'Mystic',
+        desc: [
+          'If the defender has the Bleed special condition, this character may reroll any number of attack dice.',
+          'After this attack is resolved, the defender gains the Bleed special condition.',
+          'After this attack is resolved, this character may Advance Medium.',
+        ],
+      },
+    ],
     superpowers: [
-      'Katana',
-      'Throwing Glaive',
-      'Night of the Dhampir',
-      'Bump in the Night (Affiliation: Midnight Sons)',
-      'Half-Blood Physiology',
-      'Supernatural Sense',
-      'Vampiric Immortality',
+      {
+        name: 'Bump in the Night (Affiliation: Midnight Sons)',
+        type: 'Leadership',
+        text: "Once per Turn, at any time during an allied character's Activation, it may spend 1 power. If it does, Place that character within Range 1 of its current position.",
+      },
+      {
+        name: 'Half-Blood Physiology',
+        type: 'Active',
+        cost: 1,
+        text: 'This character immediately makes a Shake action.',
+      },
+      {
+        name: 'Supernatural Senses',
+        type: 'Reactive',
+        cost: 2,
+        text: 'While this character is defending against a Physical or Mystic attack, during the Modify Dice step of the attack, it may use this superpower. This character may reroll any number of its defense dice, including [Failure] results.',
+      },
+      {
+        name: 'Vampiric Immortality',
+        type: 'Passive',
+        text: "At the end of this character's Activation, it gains 1 power and removes 1 damage from itself for each other character within Range 2 of it that has the Bleed special condition.",
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP48_Blade.png',
@@ -2701,7 +6848,7 @@ const characters = [
     name: 'Moon Knight',
     alias: 'Marc Spector',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'M',
       height: 2,
       points: 3,
@@ -2713,15 +6860,76 @@ const characters = [
     },
 
     affiliation: ['Defenders', 'Midnight Sons', 'Web Warriors'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Bo Staff',
+        range: 2,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'This character may reroll any number of attack dice for this attack.',
+          '[Crit] [Wildcard] [Hit] Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '1',
+            keyword: 'Stagger',
+            text: 'Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Throwing Crescents',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Hit] Rapid Fire: After this attack is resolved, this character may make 1 additional Throwing Crescents attack. The additional attack must target the original defender and does not have the Rapid Fire special rule.',
+        ],
+        special: [
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Rapid Fire',
+            text: 'Rapid Fire: After this attack is resolved, this character may make 1 additional Throwing Crescents attack. The additional attack must target the original defender and does not have the Rapid Fire special rule.',
+          },
+        ],
+      },
+      {
+        name: 'Avatar of Khonshu',
+        range: 3,
+        damage: 7,
+        cost: 4,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, Place this character within Range 1 of the defender.',
+          'Push: Before damage is dealt, if the defender is Size 2 or less, this character may Push it Away Short.',
+        ],
+      },
+    ],
     superpowers: [
-      'Bo Staff',
-      'Throwing Crescents',
-      'Avatar of Khonshu',
-      'Chosen of Khonshu',
-      'Multiple Personalities ',
-      'Stealth',
-      'Wall Crawler',
+      {
+        name: 'Chosen of Khonshu',
+        type: 'Reactive',
+        cost: 2,
+        text: "When this character is targeted by a Mystic attack, it may use this superpower. Add 2 dice to this character's defense roll against that attack. This character cannot be Advanced, Pushed, or Placed by the effects of this attack.",
+      },
+      {
+        name: 'Multiple Personalities',
+        type: 'Passive',
+        text: "At the start of this character's Activation, roll 1 die. If the result is a [Crit], this character may make an additional action this Turn that must be a move action. If the result is a [Wildcard] or a [Hit], the next attack made this Activation adds 2 dice to its attack roll. If the result is a [Block] or a Blank, this character gains 1 power. If the result is a [Failure], there is no effect.",
+      },
+      {
+        name: 'Stealth, Wall Crawler',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP48_Moonknight.png',
@@ -2746,14 +6954,70 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'Defenders', 'Mighty Avengers', 'Thunderbolts'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Power Man Punch',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] [Wildcard] Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '2',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stagger',
+            text: 'Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Sweet Christmas',
+        range: 3,
+        damage: 7,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, the defender gains the Slow and Stun special conditions.',
+          '[Wildcard] Throw: After this attack is resolved, if the defender is Size 3 or less, it may be Thrown Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Throw',
+            text: 'Throw: After this attack is resolved, if the defender is Size 3 or less, it may be Thrown Short.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Power Man Punch',
-      'Sweet Christmas',
-      'Street Fighter',
-      'Too Dangerous to Ignore',
-      'Unbreakable Skin',
-      'Immunity [Bleed]',
+      {
+        name: 'Street Fighter',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose an interactive terrain feature of Size 2 or less within Range 2 and Throw it Short. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Too Dangerous to Ignore',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When an enemy character within Range 2 of this character targets another allied character with an attack, this character may use this superpower. This character becomes the target of the attack regardless of Range and LOS.',
+      },
+      {
+        name: 'Unbreakable Skin',
+        type: 'Passive',
+        text: 'When this character would suffer damage from an enemy effect, reduce the amount suffered by 1, to a minimum of 1.',
+      },
+      {
+        name: 'Immunity [Bleed]',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP49_LukeCage.png',
@@ -2778,14 +7042,61 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'Defenders', 'Midnight Sons', 'Thunderbolts'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Chi Strike',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Stun: After this attack is resolved, the defender gains the Stun special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stun',
+            text: 'Stun: After this attack is resolved, the defender gains the Stun special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Flying Kick',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          'After this attack is resolved, Place this character within Range 1 of the defender.',
+        ],
+      },
+      {
+        name: 'The Iron Fist',
+        range: 2,
+        damage: 9,
+        cost: 8,
+        type: 'Energy',
+        desc: [
+          'Before damage is dealt, other enemy characters within Range 3 of the defender suffer 1 damage.',
+          'Before damage is dealt, if the defender has an Activated token, it gains the Stagger special condition and Throw it Away Short. If the defender does not have an Activated token, it gains an Activated token.',
+        ],
+      },
+    ],
     superpowers: [
-      'Chi Strike',
-      'Flying Kick',
-      'The Iron Fist',
-      'Street Fighter',
-      'Immortal Weapon',
-      'Master Martial Artist',
+      {
+        name: 'Immortal Weapon',
+        type: 'Passive',
+        text: 'During the Power Phase, this character gains 1 additional power.',
+      },
+      {
+        name: 'Master Martial Artist',
+        type: 'Passive',
+        text: 'When this character is defending against a Physical or Energy attack, if the attacker is within Range 3, this character adds Blanks in its defense roll to its total successes.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP49_IronFist.png',
@@ -2799,7 +7110,7 @@ const characters = [
     alias: 'Quentin Beck',
     statistics: {
       health: 6,
-      speed: 'S',
+      speed: 'M',
       height: 2,
       points: 3,
     },
@@ -2810,15 +7121,65 @@ const characters = [
     },
 
     affiliation: ['Cabal', 'Criminal Syndicate', 'Spider-Foes'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Hypnosis Gas',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'After this attack is resolved, if it dealt damage, this character may Advance the defender Short.',
+        ],
+      },
+      {
+        name: 'Curtain Call',
+        range: 2,
+        damage: 6,
+        cost: 4,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, if it dealt damage and the defender is Size 2 or less, this character may Throw the defender Short.',
+          '[Wildcard] Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stagger',
+            text: 'Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Hypnosis Gas',
-      'Curtain Call',
-      'Tricks and Traps',
-      'Master of Illusions',
-      'Smoke and Mirrors',
-      'Stealth',
-      'Flight',
+      {
+        name: 'Tricks and Traps',
+        type: 'Reactive',
+        cost: 3,
+        text: 'When an enemy character ends a movement within Range 3 of this character, this character may use this superpower. Roll 4 dice. That enemy character suffers 1 damage for each [Crit] and [Wildcard] rolled. If this superpower deals at least 1 damage, this character may Advance Short.',
+      },
+      {
+        name: 'Master of Illusions',
+        type: 'Passive',
+        text: 'Whenever this character rolls dice, after the effect is resolved, it gains 1 power if it rolled at least 1 Blank. Additionally, this character uses its Mystic Defense when making a dodge roll.',
+      },
+      {
+        name: 'Smoke and Mirrors',
+        type: 'Passive',
+        text: "When an enemy character targets this character with an attack, this character may use its Mystic Defense regardless of the attack's type, unless the attacking character pays 2 power.",
+      },
+      {
+        name: 'Stealth',
+        type: 'Passive',
+        text: 'Characters must be within Range 3 of this character to target it with attacks.',
+      },
+      {
+        name: 'Flight',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP50_Mysterio.png',
@@ -2831,7 +7192,7 @@ const characters = [
     name: 'Carnage',
     alias: 'Cletus Kasady',
     statistics: {
-      health: 7,
+      health: 8,
       speed: 'M',
       height: 2,
       points: 4,
@@ -2843,15 +7204,66 @@ const characters = [
     },
 
     affiliation: ['Spider-Foes'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Symbiote Tendrils',
+        range: 3,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'After this attack is resolved, the defender gains the Bleed special condition.',
+        ],
+      },
+      {
+        name: 'Maximum Carnage',
+        range: 'A2',
+        damage: 7,
+        cost: 5,
+        type: 'Physical',
+        desc: [
+          'After each attack is resolved, the defender gains the Bleed special condition.',
+          '[Wildcard] [Hit] Rampage: After each attack is resolved, deal 1 damage to each other enemy character within Range 2 of this character.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Rampage',
+            text: 'Rampage: After each attack is resolved, deal 1 damage to each other enemy character within Range 2 of this character.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Symbiote Tendrils',
-      'Maximum Carnage',
-      'Sadistic Glee',
-      'Paint the Town Red',
-      'Arch Nemesis [Eddie Brock]',
-      'Symbiotic Serial Killer',
-      'Wall Crawler',
+      {
+        name: 'Sadistic Glee',
+        type: 'Active',
+        cost: 2,
+        text: 'During the next attack action made by this character this Turn, add 2 dice to each of its attack rolls. After each attack is resolved, if that attack roll contains any [Failure] results, this character suffers 1 damage. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Paint the Town Red',
+        type: 'Reactive',
+        cost: 3,
+        text: "If this character Dazes or KO's an enemy character with an attack during its Activation, after that attack is resolved, this character may use this superpower. This character removes all damage from itself, Advances Short, makes a Symbiote Tendrils attack, and adds 2 dice to that attack roll. This superpower can be used only once per Turn.",
+      },
+      {
+        name: 'Archnemesis [Eddie Brock]',
+        type: 'Passive',
+        text: "When attacking Eddie Brock, this character can modify or reroll [Failure] results and may reroll any number of attack dice. At the start of this character's Activation, if there is a non-Dazed enemy Eddie Brock within Range 3 of this character, this character's first action must be an attack action targeting that Eddie Brock, if possible.",
+      },
+      {
+        name: 'Symbiotic Serial Killer',
+        type: 'Passive',
+        text: 'When this character is attacking, the defender does not add dice to its defense roll for [Crit] results.',
+      },
+      {
+        name: 'Wall Crawler',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP50_Carnage.png',
@@ -2864,7 +7276,7 @@ const characters = [
     name: 'Hulkbuster',
     alias: 'Tony Stark',
     statistics: {
-      health: 13,
+      health: 14,
       speed: 'M',
       height: 4,
       points: 6,
@@ -2876,15 +7288,70 @@ const characters = [
     },
 
     affiliation: ['Avengers'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Heavy Repulsor Blast',
+        range: 3,
+        damage: 6,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'After this attack is resolved, if it did not deal damage, this character gains 1 power.',
+          'After this attack is resolved, Push the defender Away Short.',
+        ],
+      },
+      {
+        name: 'Meteor Punch',
+        range: 3,
+        damage: 8,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'The defender does not gain power for damage dealt by this attack.',
+          'After this attack is resolved, if it dealt damage and the defender is Size 4 or less, this character may Throw it Away Medium.',
+          '[Wildcard] Explosive: Before damage is dealt, other enemy characters within Range 2 of the defender suffer 1 damage.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Explosive',
+            text: 'Explosive: Before damage is dealt, other enemy characters within Range 2 of the defender suffer 1 damage.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Heavy Repulsor Blast',
-      'Meteor Punch',
-      'Hulkbusters (Affiliation: Avengers)',
-      'Hit and Run',
-      "Now I'm Mad",
-      'Built to Take It',
-      'Enhanced Support Systems [Iron Man (Hulkbuster)]',
+      {
+        name: 'Hit and Run',
+        type: 'Active',
+        cost: 2,
+        text: 'Action: This character immediately makes an attack action followed by a move action. This superpower can be used only once per Turn.',
+      },
+      {
+        name: "Now I'm Mad",
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature of Size 4 or less within Range 2 and Throw it Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Built to Take It',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When this character would be Pushed or Thrown, it may use this superpower. This character is not Pushed or Thrown.',
+      },
+      {
+        name: 'Hulk-Scale Armor',
+        type: 'Passive',
+        text: 'When this would suffer damage from an enemy effect, reduce the amount of damage suffered by 1, to a minimum of 1. Additionally, during the Power Phase, this character gains 1 additional power.',
+      },
+      {
+        name: 'Enhanced Support Systems [Iron Man (Hulkbuster)]',
+        type: 'Passive',
+        text: 'If this character would flip its Stat Card to the Injured side, Place Iron Man (Hulkbuster) within Range 2 of it, then remove this character from the battlefield. Iron Man (Hulkbuster) has no damage, power, special conditions, or effects and is now part of your Squad.',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP52_Hulkbuster.png',
@@ -2897,7 +7364,7 @@ const characters = [
     name: 'Iron Man (Hulkbuster)',
     alias: 'Tony Stark',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'M',
       height: 2,
       points: 6,
@@ -2909,14 +7376,56 @@ const characters = [
     },
 
     affiliation: ['Avengers'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Rapid Repulsor Blast',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          'After this attack is resolved, if the defender is Size 4 or less, Push it Away Short.',
+          '[Wildcard] Rapid Fire: After this attack is resolved, this character may make an additional Rapid Repulsor Blast attack. The additional attack must target the original defender and does not have the Rapid Fire special rule.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Rapid Fire',
+            text: 'Rapid Fire: After this attack is resolved, this character may make an additional Rapid Repulsor Blast attack. The additional attack must target the original defender and does not have the Rapid Fire special rule.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Rapid Repulsor Blast',
-      'Hulkbusters (Affiliation: Avengers)',
-      'Always Have a Backup',
-      'New Plan',
-      'Secondary Support Suit',
-      'Flight',
+      {
+        name: 'Always Have a Backup',
+        type: 'Active',
+        cost: 10,
+        text: 'Place a Hulkbuster character within Range 1 of this character. It has no damage, power, special conditions, or effects. That Hulkbuster gains an Activated token. It is now part of your Squad. Remove this character from the Game.',
+      },
+      {
+        name: 'New Plan',
+        type: 'Reactive',
+        cost: 2,
+        text: 'After an attack targeting this character is resolved, if this character was damaged by that attack, it may use this superpower. This character Advances Medium.',
+      },
+      {
+        name: 'Agile Armor',
+        type: 'Passive',
+        text: 'When this character is defending against a Physical or Energy attack or making a dodge roll, it may reroll up to 2 of its defense or dodge dice.',
+      },
+      {
+        name: 'Secondary Support Suit',
+        type: 'Passive',
+        text: "When this character would be Dazed, it is KO'd instead.",
+      },
+      {
+        name: 'Flight, Reserve',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP52_Hulkbuster.png',
@@ -2929,7 +7438,7 @@ const characters = [
     name: 'Jean Grey',
     alias: 'Jean Grey',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 2,
       points: 5,
@@ -2941,15 +7450,84 @@ const characters = [
     },
 
     affiliation: ['Uncanny X-Men'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Psionic Bolt',
+        range: 4,
+        damage: 5,
+        cost: 0,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Sap Power: Before damage is dealt, the defender loses 1 power for each [Wildcard] in the attack roll, and this character gains that amount of power.',
+          "[Failure] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Sap Power',
+            text: 'Sap Power: Before damage is dealt, the defender loses 1 power for each [Wildcard] in the attack roll, and this character gains that amount of power.',
+          },
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+      {
+        name: 'Telekinetic Force',
+        range: 3,
+        damage: 9,
+        cost: 5,
+        type: 'Physical',
+        desc: [
+          'Before damage is dealt, if the defender is Size 4 or less, this character may Throw it Away Short.',
+          '[Wildcard] Explosive: Before damage is dealt, other enemy characters within Range 2 of the defender suffer 1 damage.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Explosive',
+            text: 'Explosive: Before damage is dealt, other enemy characters within Range 2 of the defender suffer 1 damage.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Psionic Bolt',
-      'Telekinetic Force',
-      'Battlefield Manipulation',
-      'Matter Transmutation',
-      'Shield Mind',
-      'Latent Psychic Potential',
-      'Flight',
+      {
+        name: 'Battlefield Manipulation',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature of Size 4 or less within Range 3 and Throw it Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Matter Transmutation',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose another character with an Activated token within Range 2 and Push it Short. A character can be moved by this superpower only once per Turn.',
+      },
+      {
+        name: 'Shield Mind',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When this character or an allied character within Range 4 of it would be Advanced, Placed, or Pushed by the effects of an enemy Mystic attack or enemy superpower, this character may use this superpower. The allied character is not Advanced, Placed, or Pushed.',
+      },
+      {
+        name: 'Latent Psychic Potential',
+        type: 'Passive',
+        text: 'During the Power Phase, this character gains 2 additional power.',
+      },
+      {
+        name: 'Flight',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP53_JeanGrey.png',
@@ -2962,7 +7540,7 @@ const characters = [
     name: 'Cassandra Nova',
     alias: 'Cassandra Nova Xavier',
     statistics: {
-      health: 6,
+      health: 8,
       speed: 'M',
       height: 2,
       points: 5,
@@ -2974,17 +7552,85 @@ const characters = [
     },
 
     affiliation: ['Cabal', 'Hellfire Club', 'Sentinels'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Psionic Bolt',
+        range: 4,
+        damage: 5,
+        cost: 0,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Sap Power: Before damage is dealt, the defender loses 1 power for each [Wildcard] in the attack roll, and this character gains that amount of power.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Sap Power',
+            text: 'Sap Power: Before damage is dealt, the defender loses 1 power for each [Wildcard] in the attack roll, and this character gains that amount of power.',
+          },
+        ],
+      },
+      {
+        name: 'Mind Possession',
+        range: 3,
+        damage: 6,
+        cost: 1,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, this character may Advance the defender Short.',
+        ],
+      },
+      {
+        name: 'Flesh Manipulation',
+        range: 2,
+        damage: 8,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          '[Wildcard] Explosive Force: After this attack is resolved, Push each other character within Range 2 of this character Away Short. Pushed characters suffer 1 damage.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Explosive Force',
+            text: 'Explosive Force: After this attack is resolved, Push each other character within Range 2 of this character Away Short. Pushed characters suffer 1 damage.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Psionic Bolt',
-      'Mind Possession',
-      'Flesh Manipulation',
-      'Biokinesis',
-      'Psychic Distraction',
-      'Telekinetic Deflection',
-      'Telepathic Cloak',
-      'Flight',
-      'Healing Factor [1]',
+      {
+        name: 'Biokinesis',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an enemy character within Range 3. It gains the Root and Slow special conditions.',
+      },
+      {
+        name: 'Psychic Distraction',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When an enemy character ends a movement within Range 3 of this character, this character may use this superpower. Roll 4 dice. The enemy character suffers 1 damage for each [Crit] and [Wildcard] rolled. If this superpower deals at least 1 damage, this character may Advance Short.',
+      },
+      {
+        name: 'Telekinetic Deflection',
+        type: 'Reactive',
+        cost: 2,
+        text: 'If this character would suffer a collision, it may use this superpower. This character does not suffer damage from that collision.',
+      },
+      {
+        name: 'Telepathic Cloak',
+        type: 'Passive',
+        text: 'Characters must be within Range 3 of this character to target it with attacks. Additionally, during the Power Phase, this character gains 1 additional power.',
+      },
+      {
+        name: 'Flight, Healing Factor [1]',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP53_CassandraNova.png',
@@ -2997,8 +7643,8 @@ const characters = [
     name: 'Omega Red',
     alias: 'Arkady Gregorivich Rossovich',
     statistics: {
-      health: 6,
-      speed: 'S',
+      health: 7,
+      speed: 'M',
       height: 3,
       points: 4,
     },
@@ -3009,15 +7655,66 @@ const characters = [
     },
 
     affiliation: ['Cabal', 'Criminal Syndicate', 'Hellfire Club', 'Winter Guard'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Carbonadium Coils',
+        range: 3,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'Drain Life: After this attack is resolved, if it dealt damage, this character removes 1 damage from itself.',
+        ],
+      },
+      {
+        name: 'Red Terror',
+        range: 3,
+        damage: 7,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          "Before choosing a target, this character chooses whether this attack's type is Physical or Energy.",
+          "[Wildcard] Absorb Essence: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a [Failure]. This character gains 1 power if a die was changed in this way.",
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Absorb Essence',
+            text: "Absorb Essence: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a [Failure]. This character gains 1 power if a die was changed in this way.",
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Carbonadium Coils',
-      'Red Terror',
-      'Death Factor',
-      'Ensnare',
-      'Carbonadium Armor',
-      'Death Spores',
-      'Immunity [Poison]',
+      {
+        name: 'Death Factor',
+        type: 'Active',
+        cost: 2,
+        text: 'This character and enemy characters within Range 2 that have the Poison special condition suffer 2 damage in the order of your choosing. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Ensnare',
+        type: 'Active',
+        cost: 2,
+        text: "Push an enemy character within Range 4 and in this character's LOS Toward this character Medium. A character can be Pushed by this superpower only once per Turn.",
+      },
+      {
+        name: 'Carbonadium Armor',
+        type: 'Passive',
+        text: 'When this character would suffer damage from an enemy effect, reduce the amount suffered by 1, to a minimum of 1.',
+      },
+      {
+        name: 'Death Spores',
+        type: 'Passive',
+        text: "Enemy characters that end their Activation within Range 2 of this character gain the Poison special condition. Additionally, at the end of this character's Activation, enemy characters within Range 2 of it gain the Poison special condition.",
+      },
+      {
+        name: 'Immunity [Poison]',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP54_OmegaRed.png',
@@ -3031,20 +7728,96 @@ const characters = [
     name: 'Nick Fury',
     alias: 'Nick Fury Jr.',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 2,
       points: 4,
     },
     defence: {
-      physical: 2,
-      energy: 2,
-      mystic: 2,
+      physical: 4,
+      energy: 3,
+      mystic: 4,
     },
 
     affiliation: ['S.H.I.E.L.D.'],
-    attacks: [],
-    superpowers: [''],
+    attacks: [
+      {
+        name: 'Tactical Knife',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          "[Wildcard] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Bleed',
+            text: 'Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          },
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+      {
+        name: 'Fury Special',
+        range: 3,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          "[Wildcard] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+      {
+        name: 'Lead from the Front',
+        range: 3,
+        damage: 7,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, an allied S.H.I.E.L.D. Agents within Range 3 of this character may Advance Short Toward the defender. Then that S.H.I.E.L.D. Agents may make a Pistols attack targeting the defender.',
+        ],
+      },
+    ],
+    superpowers: [
+      {
+        name: 'Last Line of Defense (Affiliation: S.H.I.E.L.D.)',
+        type: 'Leadership',
+        text: "If you have fewer VPs than your opponent, the first time each Round an allied character is Dazed or KO'd by an enemy effect, after the effect is resolved, you score 1 VP. If you have an equal number or more VPs than your opponent, when an enemy character damages an allied character with an attack, the allied character may spend 1 power. If it does, after the attack is resolved, the allied character may Advance Short Toward the attacking character.",
+      },
+      {
+        name: 'Call in the Cavalry',
+        type: 'Active',
+        cost: 2,
+        text: 'If there is no allied S.H.I.E.L.D. Agents in play, Place it in play within Range 3 of this character with an Activated token. It may immediately interact with one Extract objective token. It is part of your Squad.',
+      },
+      {
+        name: 'Director of S.H.I.E.L.D.',
+        type: 'Passive',
+        text: 'When an Allied S.H.I.E.L.D. Agents is within Range 3 of this character, it may reroll 1 of its attack or defense dice. Additionally, when an Allied S.H.I.E.L.D. Agents within Range 3 of this character deals damage or suffers damage from an enemy effect, this character gains 1 power.',
+      },
+    ],
     baseType: '50mm',
     image: 'images/home/CP55_NickFury.png',
     painted: 'no',
@@ -3068,15 +7841,74 @@ const characters = [
     },
 
     affiliation: ['Brotherhood of Mutants'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Push: Before damage is dealt, this character may Push the defender Away Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Push',
+            text: 'Push: Before damage is dealt, this character may Push the defender Away Short.',
+          },
+        ],
+      },
+      {
+        name: "I'm the Juggernaut!",
+        range: 2,
+        damage: 7,
+        cost: 4,
+        type: 'Physical',
+        desc: [
+          "[Wildcard] Rush: After this attack is resolved, if it is this character's Activation, it may immediately use the Nothing Stops the Juggernaut! Active superpower without paying the power cost.",
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Rush',
+            text: "Rush: After this attack is resolved, if it is this character's Activation, it may immediately use the Nothing Stops the Juggernaut! Active superpower without paying the power cost.",
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      "I'm the Juggernaut",
-      'Nothing Stops the Juggernaut!',
-      'Nice Punch...',
-      'Helmet',
-      'Unstoppable Momentum',
-      'Immunity [Stun]',
+      {
+        name: 'Nothing Stops the Juggernaut!',
+        type: 'Active',
+        cost: 3,
+        text: 'Push this character Short. It does not stop its movement if it contacts a Size 3 or smaller interactive terrain feature. Instead, the contacted terrain feature is destroyed, then this character continues being Pushed. If this character contacts 1 or more enemy characters, choose 1 of those characters. The chosen character suffers 1 damage. Then this character stops as normal. A character can be damaged by this superpower only once per Turn. Finally, if this character has the Stagger special condition, it loses it.',
+      },
+      {
+        name: 'Nice Punch...',
+        type: 'Reactive',
+        cost: 1,
+        text: 'If this character would suffer damage, it may use this superpower. Reduce the amount of damage suffered by 1.',
+      },
+      {
+        name: 'Helmet',
+        type: 'Passive',
+        text: 'This character cannot be Pushed or Advanced by the special rules of Mystic attacks or enemy superpowers.',
+      },
+      {
+        name: 'Unstoppable Momentum',
+        type: 'Passive',
+        text: 'After this character resolves a move action during its Activation, it gains 2 power. Add 3 dice to the attack roll of the next attack made by this character this Activation. This character can be affected by this superpower only once per Turn.',
+      },
+      {
+        name: 'Immunity [Stun]',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP56_Juggernaut.png',
@@ -3089,8 +7921,8 @@ const characters = [
     name: 'Colossus',
     alias: 'Piotr Rasputin',
     statistics: {
-      health: 6,
-      speed: 'S',
+      health: 7,
+      speed: 'M',
       height: 3,
       points: 4,
     },
@@ -3101,15 +7933,76 @@ const characters = [
     },
 
     affiliation: ['X-Force', 'Brotherhood of Mutants', 'Uncanny X-Men'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Strike',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Push: Before damage is dealt, if the defender is Size 4 or less, this character may Push it Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Push',
+            text: 'Push: Before damage is dealt, if the defender is Size 4 or less, this character may Push it Short.',
+          },
+        ],
+      },
+      {
+        name: 'X-Slam',
+        range: 3,
+        damage: 7,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, the defender gains the Stun special condition.',
+          '[Wildcard] Throw: Before damage is dealt, if the defender is Size 4 or less, this character may Throw it Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Throw',
+            text: 'Throw: Before damage is dealt, if the defender is Size 4 or less, this character may Throw it Short.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Strike',
-      'X-Slam',
-      'Playing Catch',
-      'Big Brother',
-      'Bozhe Moi',
-      'Organic Steel',
-      'Immunity [Bleed]',
+      {
+        name: 'Playing Catch',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose an interactive terrain feature of Size 3 or less and within Range 2 and Throw it Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Big Brother',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When an enemy character within Range 4 of this character targets another allied character with an attack, this character may use this superpower. If this character is within Range 2 of the attacking character, this character becomes the target of the attack regardless of Range and LOS. Otherwise, after that attack is resolved, Advance this character Toward the attacking character Short.',
+      },
+      {
+        name: 'Bozhe Moi',
+        type: 'Reactive',
+        cost: 2,
+        text: "When this character is targeted by a Physical or Energy attack, it may use this superpower. Add 2 dice to this character's defense roll against that attack.",
+      },
+      {
+        name: 'Organic Steel',
+        type: 'Passive',
+        text: 'When this character would suffer damage from an enemy effect, reduce the amount suffered by 1 to a minimum of 1. Additionally, this character cannot be Pushed by enemy effects.',
+      },
+      {
+        name: 'Immunity [Bleed]',
+        type: 'Passive',
+      },
     ],
     baseType: 'TBD',
     image: 'images/home/CP57_Colossus.png',
@@ -3122,7 +8015,7 @@ const characters = [
     name: 'Magik',
     alias: 'Illyana Rasputin',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'M',
       height: 2,
       points: 3,
@@ -3134,13 +8027,75 @@ const characters = [
     },
 
     affiliation: ['Convocation', 'Defenders', 'New Mutants', 'Uncanny X-Men'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Soulsword',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          "[Wildcard] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+      {
+        name: 'Bolts of Oshtur',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Crit] [Wildcard] Hex: After this attack is resolved, the defender gains the Hex special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '1',
+            keyword: 'Hex',
+            text: 'Hex: After this attack is resolved, the defender gains the Hex special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Darkchylde',
+        range: 3,
+        damage: 6,
+        cost: 4,
+        type: 'Mystic',
+        desc: [
+          'When calculating successes for this attack, this character adds the number of [Failure] results in both the attack and defense rolls to its total successes.',
+          'After this attack is resolved, the defender gains the Bleed and Incinerate special conditions.',
+        ],
+      },
+    ],
     superpowers: [
-      'Bolts of Oshtur',
-      'Soulsword',
-      'Darkchylde',
-      'Limbo Step',
-      'Sorcerer Supreme of Limbo',
+      {
+        name: 'Limbo Step',
+        type: 'Active',
+        cost: 'X',
+        text: 'This character may spend 1 to 3 power to use this superpower. Place this character within Range X of its current position, where X is the amount of power spent. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Scrying Mirrors of Limbo',
+        type: 'Passive',
+        text: "When this character is defending against a Mystic attack, for each [Wildcard] in the defense roll, it may change 1 of the attacker's [Crit], [Wildcard], or [Hit] results to a Blank. This character gains 1 power for each die changed in this way.",
+      },
+      {
+        name: 'Immunity [Incinerate]',
+        type: 'Passive',
+      },
     ],
     baseType: 'TBD',
     image: 'images/home/CP57_Magik.png',
@@ -3165,14 +8120,54 @@ const characters = [
     },
 
     affiliation: ['Spider-Foes'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Tail Whip',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Push: Before damage is dealt, if the defender is Size 3 or less, this character may Push it Away Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Push',
+            text: 'Push: Before damage is dealt, if the defender is Size 3 or less, this character may Push it Away Short.',
+          },
+        ],
+      },
+      {
+        name: 'Cold-Blooded',
+        range: 2,
+        damage: 7,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, if it dealt damage, the defender gains the Bleed and Slow special conditions.',
+        ],
+      },
+    ],
     superpowers: [
-      'Tail Whip',
-      'Cold-Blooded',
-      'Biochemical Breakthrough',
-      'Thick Hide',
-      'Healing Factor [1]',
-      'Wall Crawler',
+      {
+        name: 'Biochemical Breakthrough',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature or an enemy character, both of Size 3 or less and within Range 2, and Throw it Short. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Thick Hide',
+        type: 'Passive',
+        text: 'When this character would suffer damage from an enemy effect, reduce the amount suffered by 1, to a minimum of 1.',
+      },
+      {
+        name: 'Healing Factor [1], Wall Crawler',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP58_Lizard.png',
@@ -3185,7 +8180,7 @@ const characters = [
     name: 'Kraven',
     alias: 'Sergei Nikolaevich Kravinoff',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'M',
       height: 2,
       points: 3,
@@ -3197,13 +8192,59 @@ const characters = [
     },
 
     affiliation: ['Criminal Syndicate', 'Spider-Foes'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Kukri Strike',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          'After this attack is resolved, the defender gains the Bleed special condition.',
+          '[Wildcard] Elusive: After this attack is resolved, this character may Advance Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Elusive',
+            text: 'Elusive: After this attack is resolved, this character may Advance Short.',
+          },
+        ],
+      },
+      {
+        name: 'Spear Thrust',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'If this character has already attacked the defender during its Activation this Turn with a Kukri Strike attack, add 3 dice to this attack roll.',
+          'After this attack is resolved, if this character has Advanced or been Placed during its Activation this Turn, it may Advance Medium.',
+        ],
+      },
+    ],
     superpowers: [
-      'Kurri Strike',
-      'Spear Thrust',
-      'Corner the Beast',
-      'Expert Tracker',
-      'Elixir of Calypso',
+      {
+        name: 'Corner the Beast',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose an enemy character within Range 3 of this character. Until the end of its next Activation, each time the chosen character Advances or Climbs, it suffers 1 damage. If the chosen character has the Wall Crawler Passive superpower, it loses the Wall Crawler Passive superpower until the end of its next Activation.',
+      },
+      {
+        name: 'Expert Tracker',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an enemy character. Allied characters roll 1 additional attack die when attacking the chosen character this Round.',
+      },
+      {
+        name: 'Elixir of Calypso',
+        type: 'Passive',
+        text: 'This character may reroll 1 die in its attack or defense rolls.',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP58_Kraven.png',
@@ -3228,14 +8269,85 @@ const characters = [
     },
 
     affiliation: ['Brotherhood of Mutants', 'Uncanny X-Men'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Bo Staff',
+        range: 2,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Wildcard] Push: Before damage is dealt, if the defender is Size 3 or less, this character may Push it away Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Push',
+            text: 'Push: Before damage is dealt, if the defender is Size 3 or less, this character may Push it away Short.',
+          },
+        ],
+      },
+      {
+        name: 'Kinetic Ace',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Explosive: Before damage is dealt, other enemy characters within Range 2 of the defender suffer 1 damage.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Explosive',
+            text: 'Explosive: Before damage is dealt, other enemy characters within Range 2 of the defender suffer 1 damage.',
+          },
+        ],
+      },
+      {
+        name: '52 Card Pickup',
+        range: 'B4',
+        damage: 5,
+        cost: 3,
+        type: 'Energy',
+        desc: [
+          '[Wildcard] [Wildcard] Stun: After each attack is resolved, the defender gains the Stun special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '2',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stun',
+            text: 'Stun: After each attack is resolved, the defender gains the Stun special condition.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Bo Staff',
-      'Kinetic Ace',
-      '52 Card Pickup',
-      'Accelerate Charge',
-      'A Little Something Extra',
-      'Enhanced Agility',
+      {
+        name: 'A Little Something Extra',
+        type: 'Reactive',
+        cost: 1,
+        text: 'While this character is attacking, during the Modify Dice step, it may use this superpower. This character may change 1 [Hit] in its attack roll to a [Wildcard].',
+      },
+      {
+        name: 'Enhanced Agility',
+        type: 'Reactive',
+        cost: 2,
+        text: 'After an attack targeting this character is resolved, it may use this superpower. The attacking character suffers 1 damage. This character may Advance Short.',
+      },
+      {
+        name: 'The Cards Always Be in My Favor',
+        type: 'Passive',
+        text: 'When this character is attacking, defending, or dodging, each [Wildcard] in its roll counts as 2 successes.',
+      },
     ],
     baseType: 'TBD',
     image: 'images/home/CP60_Gambit.png',
@@ -3260,16 +8372,58 @@ const characters = [
     },
 
     affiliation: ['Brotherhood of Mutants', 'Uncanny X-Men'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Absorbing Strike',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          "Before choosing a target, this character chooses whether this attack's type is Physical or Energy.",
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Sap Power Before damage is dealt, the defender loses 1 power for each [Wildcard] in the attack roll, and this : character gains that amount of power.',
+        ],
+      },
+      {
+        name: 'Southern Hospitality',
+        range: 2,
+        damage: 7,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, if the defender is Size 4 or less, this character may Throw it Short.',
+        ],
+      },
+    ],
     superpowers: [
-      'Absorbing Strike',
-      'Southern Hospitality',
-      'Charge',
-      'Marvelous Strength',
-      'Mutant Absorption',
-      'Kree-Mutant Physiology',
-      'Flight',
-      'Immunity [Poison]',
+      {
+        name: 'Charge',
+        type: 'Active',
+        cost: 2,
+        text: 'Action: This character immediately makes a move action followed by an attack action. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Marvelous Strength',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature of Size 4 or less and within Range 2 and Throw it Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Mutant Absorption',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose an enemy character within Range 2 of this character. Roll 5 dice. The chosen character loses power equal to the number of [Crit], [Wildcard], and [Hit] results. If the chosen character would lose more power than it has, it suffers 1 damage for each power it could not lose. The chosen character does not gain power for damage suffered in this way. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Kree-Mutant Physiology',
+        type: 'Passive',
+        text: 'When this character would suffer damage from an enemy effect, reduce the amount suffered by 1, to a minimum of 1.',
+      },
+      {
+        name: 'Flight, Immunity [Poison]',
+        type: 'Passive',
+      },
     ],
     baseType: 'TBD',
     image: 'images/home/CP60_Rogue.png',
@@ -3282,7 +8436,7 @@ const characters = [
     name: 'Sin',
     alias: 'Sinthea Schmidt',
     statistics: {
-      health: 4,
+      health: 6,
       speed: 'M',
       height: 2,
       points: 3,
@@ -3294,15 +8448,65 @@ const characters = [
     },
 
     affiliation: ['Criminal Syndicate', 'Cabal', 'Hydra'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Automatic Pistol',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          'Rapid Fire: After this attack is resolved, this character may make 1 additional Automatic Pistol attack. This additional attack must target the original defender and does not have the Rapid Fire special rule.',
+        ],
+      },
+      {
+        name: 'Make it Personal',
+        range: 2,
+        damage: 6,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          '[Wildcard] Insult to Injury: After this attack is resolved, this character may make 1 additional Make it Personal attack without paying the power cost. This additional attack must target the original defender, is a Mystic attack instead of its normal type, and does not have the Insult to Injury special rule.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Insult to Injury',
+            text: 'Insult to Injury: After this attack is resolved, this character may make 1 additional Make it Personal attack without paying the power cost. This additional attack must target the original defender, is a Mystic attack instead of its normal type, and does not have the Insult to Injury special rule.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Automatic Pistol',
-      'Make It Personal',
-      'Red Mayhem (Affiliation: Cabal)',
-      'Hit and Run',
-      'Partners in Crime',
-      'Heir to the Wicked',
-      'Stealth',
+      {
+        name: 'Red Mayhem (Affiliation: Cabal)',
+        type: 'Leadership',
+        text: 'During the Cleanup Phase, resolve the following effects in either order: • Roll a die for each objective token contested by an allied character. If the result is a [Crit], [Wildcard], or [Hit], Push each enemy character contesting the objective Away from it Short. • Roll a die for each enemy character holding an Asset token within Range 2 of an allied character. If the result is a [Crit], [Wildcard], or [Hit], the enemy character drops 1 Asset token of your choice.',
+      },
+      {
+        name: 'Hit and Run',
+        type: 'Active',
+        cost: 2,
+        text: 'Action: This character makes an attack action followed by a move action. This superpower can be used only once per turn.',
+      },
+      {
+        name: 'Partners in Crime',
+        type: 'Active',
+        cost: 0,
+        text: "At the end of this character's Activation, if it is within Range 4 of an allied Brock Rumlow, this character may use this superpower. If the allied Brock Rumlow does not have an activated token, it may Activate before your Turn ends.",
+      },
+      {
+        name: 'Heir to the Wicked',
+        type: 'Passive',
+        text: 'When this character is damaged by an enemy or allied effect, after the effect is resolved, this character gains 1 power.',
+      },
+      {
+        name: 'Stealth',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP61_Sin.png',
@@ -3315,7 +8519,7 @@ const characters = [
     name: 'Viper',
     alias: 'Ophelia Sarkissian',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'L',
       height: 2,
       points: 3,
@@ -3327,14 +8531,95 @@ const characters = [
     },
 
     affiliation: ['Cabal', 'Hydra', 'Intelligencia'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Poisoned Blade',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          'Poison: After this attack is resolved, the defender gains the Poison special condition.',
+          '[Wildcard] Elusive: After this attack is resolved, this character may Advance Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Elusive',
+            text: 'Elusive: After this attack is resolved, this character may Advance Short.',
+          },
+        ],
+      },
+      {
+        name: "Assassin's Pistol",
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Hit] Pursuit: After this attack is resolved, this character may Advance Toward the defender Short.',
+          '[Wildcard] Stun: After this attack is resolved, the defender gains the Stun special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pursuit',
+            text: 'Pursuit: After this attack is resolved, this character may Advance Toward the defender Short.',
+          },
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stun',
+            text: 'Stun: After this attack is resolved, the defender gains the Stun special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Viper Strike',
+        range: 3,
+        damage: 6,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'If the defender has the Poison special condition, this character may reroll up to 2 of its attack dice.',
+          'After this attack is resolved, Place this character within Range 1 of the defender.',
+          '[Wildcard] Venom: After this attack is resolved, the defender gains the Slow and Stun special conditions.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Venom',
+            text: 'Venom: After this attack is resolved, the defender gains the Slow and Stun special conditions.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Poisoned Blade',
-      "Assassin's Pistol",
-      'Viper Strike',
-      'Displacement Ring',
-      'Coiled Serpent',
-      'Stealth',
+      {
+        name: 'Displacement Ring',
+        type: 'Active',
+        cost: 2,
+        text: 'Place this character within Range 2 of its current position. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Coiled Serpent',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When this character is targeted by an attack within Range 2, it may use this superpower. Instead of rolling dice equal to its Defense, it rolls 5 defense dice. Then, after the attack is resolved, if this character suffered no damage from the attack, the attacker suffers 2 damage.',
+      },
+      {
+        name: 'Stealth',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP61_Viper.png',
@@ -3347,7 +8632,7 @@ const characters = [
     name: 'Ms. Marvel',
     alias: 'Kamala Khan',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'M',
       height: 2,
       points: 3,
@@ -3359,13 +8644,50 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'Inhumans'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Morpho-Punch',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Wildcard] Push: Before damage is dealt, if the defender is Size 2 or less, this character may Push it Toward this character Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Push',
+            text: 'Push: Before damage is dealt, if the defender is Size 2 or less, this character may Push it Toward this character Short.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Morpho-Punch',
-      'Embiggen',
-      'Take Out The Trash',
-      'Inhuman',
-      'Immunity [Poison]',
+      {
+        name: 'Embiggen',
+        type: 'Active',
+        cost: 3,
+        text: 'This character transforms into Ms. Marvel (Embiggened). This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Take Out the Trash',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature or an enemy character, both of Size 2 or less and within Range 3, and Throw it Short. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Inhuman',
+        type: 'Passive',
+        text: 'This character may reroll 1 die in its attack and defense rolls.',
+      },
+      {
+        name: 'Immunity [Poison]',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP62_MsMarvel.png',
@@ -3378,7 +8700,7 @@ const characters = [
     name: 'Ms. Marvel (Embiggened)',
     alias: 'Kamala Khan',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'M',
       height: 4,
       points: 3,
@@ -3390,13 +8712,38 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'Inhumans'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'High Five',
+        range: 3,
+        damage: 5,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+        ],
+      },
+    ],
     superpowers: [
-      'High Five',
-      'Inhuman',
-      'Morphogenetics',
-      'Polymorph',
-      'Immunity [Poison]',
+      {
+        name: 'Inhuman',
+        type: 'Passive',
+        text: 'This character may reroll 1 die in its attack and defense rolls.',
+      },
+      {
+        name: 'Morphogenetics',
+        type: 'Passive',
+        text: "When making attacks, if the defender is smaller than this character, this character may reroll 2 of its attack dice. Additionally, at the end of this character's Activation, it transforms into Ms. Marvel (Normal).",
+      },
+      {
+        name: 'Polymorph',
+        type: 'Passive',
+        text: 'This character may interact with objective tokens within Range 2 of it instead of the normal Range 1.',
+      },
+      {
+        name: 'Immunity [Poison]',
+        type: 'Passive',
+      },
     ],
     baseType: '65mm',
     image: 'images/home/CP62_MsMarvel-embiggen.png',
@@ -3409,7 +8756,7 @@ const characters = [
     name: 'Scarlet Witch',
     alias: 'Wanda Maximoff',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 2,
       points: 5,
@@ -3421,15 +8768,75 @@ const characters = [
     },
 
     affiliation: ['A-Force', 'Avengers', 'Defenders', 'Brotherhood of Mutants', 'Convocation'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Hex Bolt',
+        range: 4,
+        damage: 6,
+        cost: 0,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Failure] Chaos Magic: After this attack is resolved, for each [Failure] in the attack roll, the defender gains 1 of the following special conditions: Bleed, Hex, Incinerate, or Poison.',
+        ],
+        special: [
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Chaos Magic',
+            text: 'Chaos Magic: After this attack is resolved, for each [Failure] in the attack roll, the defender gains 1 of the following special conditions: Bleed, Hex, Incinerate, or Poison.',
+          },
+        ],
+      },
+      {
+        name: 'Cruel Twist',
+        range: 3,
+        damage: 8,
+        cost: 6,
+        type: 'Mystic',
+        desc: [
+          'The defender does not add [Crit] results in its defense roll to its total successes and cannot add additional dice to its defense roll as a result of [Crit] results.',
+          "[Failure] Reality Contortion: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+        ],
+        special: [
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Reality Contortion',
+            text: "Reality Contortion: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Hex Bolt',
-      'Cruel Twist',
-      'Telekinesis',
-      'Curse',
-      'Chosen of Chthon',
-      'Hex Field',
-      'Flight',
+      {
+        name: 'Telekinesis',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature of Size 4 or less within Range 3 and Throw it Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Curse',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When this character is damaged by an enemy effect, after the effect is resolved, it may use this superpower. The enemy character that caused the effect gains the Judgment special condition.',
+      },
+      {
+        name: 'Chosen of Chthon',
+        type: 'Passive',
+        text: 'When attacking, defending, or dodging, this character adds [Failure] results in its rolls to its total successes.',
+      },
+      {
+        name: 'Hex Field',
+        type: 'Passive',
+        text: 'Enemy characters performing a Shake action while within Range 3 of this character may not remove the Hex, Judgment, or Poison special conditions.',
+      },
+      {
+        name: 'Flight',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP63_ScarletWitch.png',
@@ -3442,7 +8849,7 @@ const characters = [
     name: 'Quicksilver',
     alias: 'Pietro Maximoff',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'L',
       height: 2,
       points: 3,
@@ -3454,14 +8861,68 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'Brotherhood of Mutants', 'Inhumans', 'X-Factor'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Supersonic Strike',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Crit] [Block] Dash: After this attack is resolved, this character may Advance Short.',
+          '[Wildcard] [Hit] Velocity: After this attack is resolved, this character may make a Supersonic Strike attack. This attack may not target the original defender.',
+        ],
+        special: [
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '1',
+            keyword: 'Dash',
+            text: 'Dash: After this attack is resolved, this character may Advance Short.',
+          },
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Velocity',
+            text: 'Velocity: After this attack is resolved, this character may make a Supersonic Strike attack. This attack may not target the original defender.',
+          },
+        ],
+      },
+      {
+        name: 'Cyclonic Vortex',
+        range: 3,
+        damage: 6,
+        cost: 2,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character may Advance Medium.',
+        ],
+      },
+    ],
     superpowers: [
-      'Supersonic Strike',
-      'Cyclonic Vortex',
-      'Speedster',
-      "Can't Catch Me",
-      'Supersonic Reflexes',
-      'Wall Crawler',
+      {
+        name: 'Speedster',
+        type: 'Active',
+        cost: 2,
+        text: 'This character drops all objective tokens it is holding. Then it Advances Long. This superpower can be used only once per Turn.',
+      },
+      {
+        name: "Can't Catch Me",
+        type: 'Reactive',
+        cost: 3,
+        text: "When this character is targeted by an attack, it may use this superpower. This character Advances Short. If, at the end of the Advance, this character is outside of the attack's Range or the attacker's LOS, the attack ends. If it is the attacker's Activation and the attack did not target multiple characters, the attacker may make another action. This superpower can be used only once per Turn.",
+      },
+      {
+        name: 'Supersonic Reflexes',
+        type: 'Passive',
+        text: 'When this character is defending against a Physical or Energy attack or making a dodge roll, it may reroll up to 2 of its defense or dodge dice.',
+      },
+      {
+        name: 'Wall Crawler',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP63_Quicksilver.png',
@@ -3474,7 +8935,7 @@ const characters = [
     name: 'Ancient One',
     alias: 'Ancient One',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 2,
       points: 4,
@@ -3486,15 +8947,73 @@ const characters = [
     },
 
     affiliation: ['Convocation', 'Defenders'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Shards of the Seraphim',
+        range: 2,
+        damage: 5,
+        cost: 0,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          "[Wildcard] Pierce: Change one of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change one of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+      {
+        name: 'Fangs of Farallah',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          'If this attack deals damage, after this attack is resolved, the defender gains the Poison special condition.',
+        ],
+      },
+      {
+        name: 'Astral Strike',
+        range: 2,
+        damage: 8,
+        cost: 4,
+        type: 'Mystic',
+        desc: [
+          'The defender does not add [Crit] results in its defense roll to its total successes and cannot add additional dice to its defense roll as a result of [Crit] results.',
+          'If this attack deals damage, after this attack is resolved, the defender gains the Stagger special condition.',
+        ],
+      },
+    ],
     superpowers: [
-      'Shards of Seraphim',
-      'Fangs of Farallah',
-      'Astral Strike',
-      'Mists of Hoggoth',
-      'Winds of Watoomb',
-      'Keeper of the Eye of Agamotto',
-      'Martial Artist',
+      {
+        name: 'Mists of Hoggoth',
+        type: 'Active',
+        cost: 2,
+        text: 'Place this character within Range 2 of its current position. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Winds of Watoomb',
+        type: 'Reactive',
+        cost: 3,
+        text: 'When this character is targeted by an attack, it may use this superpower. Push the attacker Toward this character Short.',
+      },
+      {
+        name: 'Keeper of the Eye of Agamotto',
+        type: 'Passive',
+        text: 'When this character is making a defense or dodge roll, it may reroll up to 2 of its defense or dodge dice. Additionally, during the Power Phase, this character gains 1 additional power.',
+      },
+      {
+        name: 'Martial Artist',
+        type: 'Passive',
+        text: 'When this character is defending against a Physical or Energy attack, if the attacker is within Range 2, this character adds Blanks in its defense roll to its total successes.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP64_AncientOne.png',
@@ -3519,16 +9038,87 @@ const characters = [
     },
 
     affiliation: ['Cabal', 'Convocation'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Staff of the Living Tribunal',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard]Push: If the defender is Size 2 or less, before damage is dealt, this character may Push it Away Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Push',
+            text: 'Push: If the defender is Size 2 or less, before damage is dealt, this character may Push it Away Short.',
+          },
+        ],
+      },
+      {
+        name: 'Bolts of Bishru',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Wildcard] Hex: After this attack is resolved, the defender gains the Hex special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Hex',
+            text: 'Hex: After this attack is resolved, the defender gains the Hex special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Rains of Raggadorr',
+        range: 4,
+        damage: 7,
+        cost: 4,
+        type: 'Mystic',
+        desc: [
+          'Burning Rain: After this attack is resolved, the defender gains the Incinerate and Poison special conditions.',
+        ],
+      },
+    ],
     superpowers: [
-      'Staff of the Living Tribunal',
-      'Bolts of Bishru',
-      'Rains fo Raggadorr',
-      'Master of the Occult',
-      'Soul Barb',
-      'Ferocity of Cyttorak',
-      'Vaulting Boots of Valtor',
-      'Flight',
+      {
+        name: 'Master of the Occult',
+        type: 'Active',
+        cost: 0,
+        text: 'Action: This character gains 2 power. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Soul Barb',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose an enemy character within Range 3 of this character with 1 or more of the following special conditions: Hex, Incinerate, Poison, or Slow. Choose 1 of these special conditions on that character. Each enemy character within Range 2 of the chosen character gains the chosen special condition.',
+      },
+      {
+        name: 'Ferocity of Cyttorak',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When another allied character within Range 3 of this character makes an attack, during the Create Attack Dice Pool step, this character may use this superpower. The attacker adds 2 dice to its attack roll. After the attack is resolved, the attacker suffers 1 damage. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Vaulting Boots of Valtorr',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When this character is Pushed, after the effect is resolved, it may use this superpower. This character Advances Short.',
+      },
+      {
+        name: 'Flight',
+        type: 'Passive',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP64_Mordo.png',
@@ -3553,16 +9143,77 @@ const characters = [
     },
 
     affiliation: ['Avengers', 'Convocation', 'Midnight Sons'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Spirit Venom',
+        range: 3,
+        damage: 5,
+        cost: 0,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Sap Power: Before damage is dealt, the defender loses 1 power for each [Wildcard] in the attack roll, and this character gains that amount of power.',
+          '[Hit] [Hit] Spiritual Strength: After this attack is resolved, if the defender is Size 2 or less, Throw it Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Sap Power',
+            text: 'Sap Power: Before damage is dealt, the defender loses 1 power for each [Wildcard] in the attack roll, and this character gains that amount of power.',
+          },
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Spiritual Strength',
+            text: 'Spiritual Strength: After this attack is resolved, if the defender is Size 2 or less, Throw it Short.',
+          },
+        ],
+      },
+      {
+        name: 'Staff of Legba',
+        range: 2,
+        damage: 7,
+        cost: 3,
+        type: 'Mystic',
+        desc: [
+          '[Wildcard] Power Burn: Before damage is dealt, the defender loses 1 power for each [Wildcard] in the attack roll. The defender suffers 1 damage for each power lost in this way, and does not gain power for damage suffered as a result of Power Burn.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Power Burn',
+            text: 'Power Burn: Before damage is dealt, the defender loses 1 power for each [Wildcard] in the attack roll. The defender suffers 1 damage for each power lost in this way, and does not gain power for damage suffered as a result of Power Burn.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Spirit Venom',
-      'Staff of Legba',
-      'Possession',
-      'Spiritual Strength',
-      'Recall Spirit',
-      'Spirit of Brother Daniel',
-      'Flight',
-      'Immunity [Hex, Incinerate]',
+      {
+        name: 'Possession',
+        type: 'Active',
+        cost: 'X',
+        text: 'This character may spend any number of power to use this superpower. Choose an enemy character within Range 3 of this character that has a Threat equal to or lower than the amount of power spent to use this superpower. Move the Brother Daniel token to the chosen character. That character drops all objective tokens it is holding. While that character has the Brother Daniel token, it cannot hold objective tokens.',
+      },
+      {
+        name: 'Recall Spirit',
+        type: 'Reactive',
+        cost: 3,
+        text: 'When this character is targeted by an attack, it may use this superpower. Move the Brother Daniel token to this character from anywhere.',
+      },
+      {
+        name: 'Spirit of Brother Daniel',
+        type: 'Passive',
+        text: "This character begins the Game with a Brother Daniel token. While this character has the token, add 2 dice to all of its defense and dodge rolls. Whenever this character is Dazed, or another character is Dazed or KO'd while it has the Brother Daniel token, move the token to this character. This character cannot have a Brother Daniel token except the one it begins the game with. When this character is removed from the battlefield, remove its Brother Daniel token from the Game. Whenever this character rolls dice, after the effect is resolved, it gains 1 power if it rolled at least 1 [Failure].",
+      },
+      {
+        name: 'Flight, Immunity [Hex, Incinerate]',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP65_DoctorVoodoo.png',
@@ -3587,13 +9238,66 @@ const characters = [
     },
 
     affiliation: ['Cabal', 'Criminal Syndicate', 'Intelligencia'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Hex Shot',
+        range: 3,
+        damage: 4,
+        cost: 0,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Hit] Rapid Fire: After this attack is resolved, this character may make 1 additional Hex Shot attack. The additional attack must target the original defender and does not have the Rapid Fire special rule.',
+        ],
+        special: [
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Rapid Fire',
+            text: 'Rapid Fire: After this attack is resolved, this character may make 1 additional Hex Shot attack. The additional attack must target the original defender and does not have the Rapid Fire special rule.',
+          },
+        ],
+      },
+      {
+        name: 'Dark Lightning',
+        range: 3,
+        damage: 6,
+        cost: 3,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, the defender gains the Shock special condition.',
+          '[Wildcard] Arc: After this attack is resolved, choose a number of other enemy characters within Range 3 of the defender equal to or less than the number of [Wildcard] in the attack roll. The chosen characters suffer 1 damage.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Arc',
+            text: 'Arc: After this attack is resolved, choose a number of other enemy characters within Range 3 of the defender equal to or less than the number of [Wildcard] in the attack roll. The chosen characters suffer 1 damage.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Hex Shot',
-      'Dark Lightning',
-      'Black Arts',
-      'Invisibility Cloak',
-      'Possessed by Nasanti',
+      {
+        name: 'Black Arts',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose another allied character within Range 3 of this character. The chosen character may remove up to 3 damage. If it does, the chosen character gains the Bleed special condition. A character may be affected by this superpower only once per Round.',
+      },
+      {
+        name: 'Invisibility Cloak',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When this character is targeted by an attack or would make a dodge roll, it may use this superpower. This character uses its Mystic Defense to defend or dodge. During this defense or dodge roll, this character adds Blanks in its roll to its total successes.',
+      },
+      {
+        name: 'Possessed by Nisanti',
+        type: 'Passive',
+        text: 'When this character suffers damage from an enemy effect, after the effect is resolved, this character may transform into Hood (Possessed). If this character would be Dazed, before being Dazed, it transforms into Hood (Possessed), then it is Dazed.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP65_Hood.png',
@@ -3618,13 +9322,67 @@ const characters = [
     },
 
     affiliation: ['Cabal', 'Criminal Syndicate', 'Intelligencia'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Razor Talons',
+        range: 2,
+        damage: 6,
+        cost: 0,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          "After this attack is resolved, if the defender was Dazed or KO'd by this attack, this character transforms into Hood (Normal).",
+          '[Wildcard] Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Bleed',
+            text: 'Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Empowered Dark Lightning',
+        range: 3,
+        damage: 8,
+        cost: 4,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, the defender gains the Shock special condition.',
+          'After this attack is resolved, this character transforms into Hood (Normal).',
+          '[Wildcard] Empowered Arc: After this attack is resolved, choose a number of other enemy characters within Range 3 of the defender equal to or less than the number of [Wildcard] in the attack roll. The chosen characters suffer 2 damage.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Empowered Arc',
+            text: 'Empowered Arc: After this attack is resolved, choose a number of other enemy characters within Range 3 of the defender equal to or less than the number of [Wildcard] in the attack roll. The chosen characters suffer 2 damage.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Razor Talons',
-      'Empowered Dark Lightning',
-      'Charge',
-      'Demonic Resilience',
-      'Mystic Vulnerability',
+      {
+        name: 'Charge',
+        type: 'Active',
+        cost: 2,
+        text: 'Action: This character immediately makes a move action followed by an attack action. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Demonic Resilience',
+        type: 'Passive',
+        text: 'When this character would suffer damage from an enemy effect, reduce the amount suffered by 2, to a minimum of 1.',
+      },
+      {
+        name: 'Mystic Vulnerability',
+        type: 'Passive',
+        text: 'While defending against a Mystic attack, this character does not add additional dice to its defense roll as a result of [Crit] results. If this character is damaged by a Mystic attack, after the attack is resolved it transforms into Hood (Normal). If this character would be Dazed by a Mystic attack, before being Dazed, it transforms into Hood (Normal), then it is Dazed.',
+      },
     ],
     baseType: '35mm',
     image: 'images/home/CP65_HoodPossessed.png',
@@ -3637,7 +9395,7 @@ const characters = [
     name: 'Doctor Strange, Sorcerer Supreme',
     alias: 'Stephen Vincent Strange',
     statistics: {
-      health: 6,
+      health: 7,
       speed: 'M',
       height: 2,
       points: 5,
@@ -3649,16 +9407,93 @@ const characters = [
     },
 
     affiliation: ['Convocation', 'Defenders'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Baleful Bolts of Balthakk',
+        range: 3,
+        damage: 5,
+        cost: 0,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          "[Wildcard] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
+          },
+        ],
+      },
+      {
+        name: 'Deadly Daggers of Daveroth',
+        range: 5,
+        damage: 6,
+        cost: 1,
+        type: 'Physical',
+        desc: [
+          "Before choosing a target, this character chooses whether this attack's type is Physical, Energy, or Mystic.",
+          'If this attack deals damage, after this attack is resolved, the defender gains the Poison special condition.',
+        ],
+      },
+      {
+        name: 'Shining Circle of the Seraphim',
+        range: 'A2',
+        damage: 7,
+        cost: 6,
+        type: 'Mystic',
+        desc: [
+          'Allied characters in Range of this attack do not suffer damage from it.',
+          '[Wildcard]Cleanse: After each attack is resolved, remove 1 special condition from this character and each allied character within Range 2 of it.',
+          '[Wildcard][Block]Salve: After each attack is resolved, remove 1 damage from this character and each allied character within Range 2 of it.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Cleanse',
+            text: 'Cleanse: After each attack is resolved, remove 1 special condition from this character and each allied character within Range 2 of it.',
+          },
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Salve',
+            text: 'Salve: After each attack is resolved, remove 1 damage from this character and each allied character within Range 2 of it.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Baleful Bolts of Balthakk',
-      'Deadly Daggers of Daveroth',
-      'Shining Circle of the Seraphim',
-      'Scalpel of St"range"',
-      'Chosen of the Vishanti',
-      'Eye of Agamotto',
-      'Mystic Armor of St"range"',
-      'Flight',
+      {
+        name: 'Scalpel of Strange',
+        type: 'Active',
+        cost: 4,
+        text: 'Choose this character or a character within Range 2 and Place it within Range 3 of its current position. A character can be Placed by this superpower only once per Turn.',
+      },
+      {
+        name: 'Chosen of the Vishanti',
+        type: 'Passive',
+        text: 'During the Power Phase, this character gains 2 additional power.',
+      },
+      {
+        name: 'Eye of Agamotto',
+        type: 'Passive',
+        text: 'This character can modify and reroll [Failure] results. When this character is attacking, defending, or dodging, it may reroll all of its dice.',
+      },
+      {
+        name: 'Mystic Armor of Strange',
+        type: 'Passive',
+        text: "When this character is defending against an Energy or Mystic attack, for each [Wildcard] in the defense roll, it may change one of the attacker's [Crit], [Wildcard], or [Hit] results to a Blank. This character gains 1 power for each die changed in this way.",
+      },
+      {
+        name: 'Flight',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP67_DoctorStrange.png',
@@ -3671,7 +9506,7 @@ const characters = [
     name: 'Clea',
     alias: 'Clea',
     statistics: {
-      health: 5,
+      health: 7,
       speed: 'M',
       height: 2,
       points: 3,
@@ -3683,14 +9518,92 @@ const characters = [
     },
 
     affiliation: ['Convocation', 'Defenders'],
-    attacks: [],
+    attacks: [
+      {
+        name: 'Demon Claws of Denak',
+        range: 4,
+        damage: 4,
+        cost: 0,
+        type: 'Mystic',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Wildcard] Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Bleed',
+            text: 'Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Icy Tendrils of Ikthalon',
+        range: 4,
+        damage: 6,
+        cost: 3,
+        type: 'Mystic',
+        desc: [
+          '[Hit] Slow: After this attack is resolved, the defender gains the Slow special condition.',
+          '[Wildcard] [Hit] Stun: After this attack is resolved, the defender gains the Stun special condition.',
+          '[Crit] [Wildcard] [Hit] Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Slow',
+            text: 'Slow: After this attack is resolved, the defender gains the Slow special condition.',
+          },
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stun',
+            text: 'Stun: After this attack is resolved, the defender gains the Stun special condition.',
+          },
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '1',
+            keyword: 'Stagger',
+            text: 'Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+          },
+        ],
+      },
+    ],
     superpowers: [
-      'Demon Claws of Denak',
-      'Icy Tendrils of Ikthalon',
-      'Descendant of the Faltine',
-      "Oshtur's Mighty Hand",
-      'Vapors of Dormammu',
-      'Immunity [Incinerate]',
+      {
+        name: 'Descendant of the Faltine',
+        type: 'Active',
+        cost: 0,
+        text: 'Action: This character gains 3 power. Roll 5 dice. If the roll contains any [Failure] results, this character suffers 2 damage. This superpower can be used only once per Turn.',
+      },
+      {
+        name: "Oshtur's Mighty Hand",
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature or an enemy character, both of Size 2 or less and within Range 3, and Throw it Short. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Vapors of Dormammu',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose this character or another allied character within Range 4 and Place it within Range 2 of its current position. A character can be Placed by this superpower only once per Turn.',
+      },
+      {
+        name: 'Talons of Farallah',
+        type: 'Reactive',
+        cost: 3,
+        text: 'When this character or another allied character within Range 4 of this character makes an attack, during the Create Attack Dice Pool step, this character may use this superpower. The attacker adds 2 dice to its attack roll. If that attack deals damage and the defender has a Threat of 5 or more, after the attack is resolved, the defender gains the Judgment special condition. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Immunity [Incinerate]',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP67_Clea.png',
@@ -3726,7 +9639,8 @@ const characters = [
         cost: 0,
         type: 'Physical',
         desc: [
-          'After this attack is resolved, this character gains power equal to the damage dealt',
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
         ],
         special: [
           {
@@ -3734,16 +9648,52 @@ const characters = [
             skullcost: '',
             critcost: '',
             keyword: 'Bleed',
-            text: 'Bleed: After this attack is resolved, the target character gains the Bleed special condition',
+            text: 'Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          },
+        ],
+      },
+      {
+        name: 'Hamstring',
+        range: 2,
+        damage: 6,
+        cost: 3,
+        type: 'Physical',
+        desc: [
+          'After this attack is resolved, if it dealt damage, the defender gains the Slow and Bleed special conditions.',
+          '[Wildcard] Elusive: After this attack is resolved, this character may Advance Medium.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Elusive',
+            text: 'Elusive: After this attack is resolved, this character may Advance Medium.',
           },
         ],
       },
     ],
     superpowers: [
-      'Too Dangerous to Ignore',
-      'Anklebiter',
-      "Lil' Sis",
-      'Healing Factor [1]',
+      {
+        name: 'Too Dangerous to Ignore',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When an enemy character within Range 2 of this character targets another allied character with an attack, this character may use this superpower. This character becomes the target of the attack regardless of Range and LOS.',
+      },
+      {
+        name: 'Anklebiter',
+        type: 'Passive',
+        text: 'This character cannot Contest or Interact with Secure objective tokens. Additionally, when an enemy character within Range 1 of this character is attacked by another allied character, that enemy character rolls 1 less defense die.',
+      },
+      {
+        name: "Lil' Sis",
+        type: 'Passive',
+        text: 'When an allied Laura Kinney within Range 3 of this character is damaged by an enemy effect, after the effect is resolved, this character may Advance Medium Toward the character that damaged Laura Kinney. This character may move only once per Turn as a result of this superpower.',
+      },
+      {
+        name: 'Healing Factor [1]',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP71_Honeybadger.png',
@@ -3776,7 +9726,9 @@ const characters = [
         cost: 0,
         type: 'Physical',
         desc: [
-          'After this attack is resolved, this character gains power equal to the damage dealt',
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          "[Wildcard] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
         ],
         special: [
           {
@@ -3784,35 +9736,59 @@ const characters = [
             skullcost: '',
             critcost: '',
             keyword: 'Bleed',
-            text: 'Bleed: After this attack is resolved, the target character gains the Bleed special condition',
+            text: 'Bleed: After this attack is resolved, the defender gains the Bleed special condition.',
+          },
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
           },
         ],
       },
       {
-        name: 'Adamantium Slash',
-        range: 2,
-        damage: 5,
-        cost: 0,
+        name: 'Claw Rush',
+        range: 3,
+        damage: 6,
+        cost: 2,
         type: 'Physical',
         desc: [
-          'After this attack is resolved, this character gains power equal to the damage dealt',
+          'After this attack is resolved, this character may Advance Medium.',
+          "[Wildcard] Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
         ],
         special: [
           {
             wildcardcost: '1',
             skullcost: '',
             critcost: '',
-            keyword: 'Bleed',
-            text: 'Bleed: After this attack is resolved, the target character gains the Bleed special condition',
+            keyword: 'Pierce',
+            text: "Pierce: Change 1 of the defender's [Crit], [Wildcard], or [Block] results to a Blank.",
           },
         ],
       },
     ],
     superpowers: [
-      'Too Dangerous to Ignore',
-      'Anklebiter',
-      "Lil' Sis",
-      'Healing Factor [1]',
+      {
+        name: 'Frenzy',
+        type: 'Reactive',
+        cost: 2,
+        text: "When this character Dazes or KO's an enemy character with an attack during its Activation, after that attack is resolved, this character may use this superpower. This character Advances Short then makes an Adamantium Slash attack. This superpower can be used only once per Turn.",
+      },
+      {
+        name: 'Assassin Training',
+        type: 'Passive',
+        text: 'This character may reroll 1 die in its attack or defense rolls.',
+      },
+      {
+        name: 'Big Sis',
+        type: 'Passive',
+        text: 'When an allied Gabrielle Kinney within Range 3 of this character is damaged by an enemy effect, after the effect is resolved, this character may Advance Medium Toward the character that damaged Gabrielle Kinney. This character may move only once per Turn as a result of this superpower.',
+      },
+      {
+        name: 'Healing Factor [2]',
+        type: 'Passive',
+      },
     ],
     baseType: '50mm',
     image: 'images/home/CP71_Honeybadger.png',
@@ -3930,6 +9906,19 @@ const characters = [
         damage: 6,
         cost: 0,
         type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Wildcard] Incinerate: After this attack is resolved, the defender gains the Incinerate special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Incinerate',
+            text: 'Incinerate: After this attack is resolved, the defender gains the Incinerate special condition.',
+          },
+        ],
       },
       {
         name: 'Infernal Bargain',
@@ -3937,6 +9926,10 @@ const characters = [
         damage: 6,
         cost: 0,
         type: 'Mystic',
+        desc: [
+          "After this attack is resolved, if damage was dealt, this character gains 1 Devil's Deal token.",
+          'If this attack would deal 1 or more damage, it deals 1 damage instead.',
+        ],
       },
       {
         name: 'Termination Clause',
@@ -3944,14 +9937,40 @@ const characters = [
         damage: 6,
         cost: 5,
         type: 'Energy',
+        desc: [
+          "For each Devil's Deal token this character has, add 1 die to its attack rolls for this attack.",
+          'After each attack is resolved, the defender gains the Incinerate special condition.',
+        ],
       },
     ],
     superpowers: [
-      'Devil\'s Due',
-      'How Can I be of Service?',
-      'Meet my Associate',
-      'Demonic Contract',
-      'Immunity [Incinerate, Poison]',
+      {
+        name: "Devil's Due",
+        type: 'Active',
+        cost: 1,
+        text: "Choose an enemy character within Range 3 of this character. Spend 1 Devil's Deal token. If you do, roll 5 dice. For each [Wildcard] rolled, the chosen character loses 1 power and this character gains 1 power. Then for each [Hit] rolled, the chosen character suffers 1 damage. A character can be affected by this superpower only once per Round.",
+      },
+      {
+        name: 'How Can Ibe of Service?',
+        type: 'Active',
+        cost: 2,
+        text: 'Choose an enemy character within Range 3. Place this character within Range 1 of it. Then this character makes an Infernal Bargain attack targeting that character. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Meet my Associate',
+        type: 'Reactive',
+        cost: 1,
+        text: "When this character is targeted by an attack, it may use this superpower. Spend 1 Devil's Deal token. If you do, choose another allied character within Range 3 and Place it within Range 1 of this character. Then the chosen character becomes the new target of the attack regardless of Range and LOS.",
+      },
+      {
+        name: 'Demonic Contract',
+        type: 'Passive',
+        text: "This character may have a maximum of 3 Devil's Deal tokens at any time and begins the game with 1 Devil's Deal token. During the Power Phase, this character gains 1 additional power for each Devil's Deal token it has.",
+      },
+      {
+        name: 'Immunity [Incinerate, Poison]',
+        type: 'Passive',
+      },
     ],
     baseType: 'TBD',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2024/08/CP66-Product-Image.webp',
@@ -3964,7 +9983,7 @@ const characters = [
     name: 'Shang-Chi',
     alias: 'Zheng Shang-Chi',
     statistics: {
-      health: 5,
+      health: 6,
       speed: 'M',
       height: 2,
       points: 4,
@@ -3982,6 +10001,20 @@ const characters = [
         damage: 6,
         cost: 0,
         type: 'Physical',
+        desc: [
+          "Before choosing a target, this character chooses whether this attack's type is Physical or Mystic.",
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Crit] [Block] [Failure] Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '1',
+            keyword: 'Stagger',
+            text: 'Stagger: After this attack is resolved, the defender gains the Stagger special condition.',
+          },
+        ],
       },
       {
         name: 'Rising Phoenix Kick',
@@ -3989,13 +10022,36 @@ const characters = [
         damage: 5,
         cost: 0,
         type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          'After this attack is resolved, Place this character within Range 1 of the defender.',
+        ],
       },
     ],
     superpowers: [
-      'Hidden Flower Under the Leaves',
-      'Dragon Chases its Tail',
-      'Five Elements Fist',
-      'Supreme Martial Artist',
+      {
+        name: 'Hidden Flower Under the Leaves',
+        type: 'Active',
+        cost: 2,
+        text: 'Action: This character makes a move action followed by a Ten Thousand Shapes Strike attack. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Dragon Chases its Tail',
+        type: 'Reactive',
+        cost: 2,
+        text: 'After an attack against this character is resolved, if the attacking character is within Range 2 and this character did not suffer damage from the attack, this character may use this superpower. Throw the enemy character Short.',
+      },
+      {
+        name: 'Five Elements Fist',
+        type: 'Reactive',
+        cost: 1,
+        text: 'When this character makes a Ten Thousand Shapes Strike attack, before damage is dealt, it may use this superpower. Choose and resolve 1 of the following effects: • Flow like Water: This character Advances Short. • One-Inch Punch: Choose an enemy character within Range 1 and of Size 3 or less. Push the chosen character Away Short.',
+      },
+      {
+        name: 'Supreme Martial Artist',
+        type: 'Passive',
+        text: 'When this character is defending against an attack, if the attacker is within Range 3, this character adds Blanks in its defense roll to its total successes.',
+      },
     ],
     baseType: 'TBD',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2024/05/CP69-Product-Image.webp',
@@ -4013,7 +10069,7 @@ const characters = [
     name: 'Silver Sable',
     alias: 'Silvija Sablinova',
     statistics: {
-      health: 5,
+      health: 7,
       speed: 'M',
       height: 2,
       points: 4,
@@ -4031,6 +10087,27 @@ const characters = [
         damage: 5,
         cost: 0,
         type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Crit] Tranquilized: After this attack is resolved, the defender gains the Root special condition.',
+          '[Crit] [Wildcard] Bringing You In: After this attack is resolved, this character may Push the defender Toward this character Short.',
+        ],
+        special: [
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '1',
+            keyword: 'Tranquilized',
+            text: 'Tranquilized: After this attack is resolved, the defender gains the Root special condition.',
+          },
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '1',
+            keyword: 'Bringing You In',
+            text: 'Bringing You In: After this attack is resolved, this character may Push the defender Toward this character Short.',
+          },
+        ],
       },
       {
         name: 'Headshot',
@@ -4038,13 +10115,43 @@ const characters = [
         damage: 6,
         cost: 3,
         type: 'Physical',
+        desc: [
+          'If the target character is not within Range 3 and does not benefit from Cover, if this attack would deal damage, increase the amount dealt by 2.',
+          '[Crit] Concussion: After this attack is resolved, the defender gains the Stun special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '',
+            skullcost: '',
+            critcost: '1',
+            keyword: 'Concussion',
+            text: 'Concussion: After this attack is resolved, the defender gains the Stun special condition.',
+          },
+        ],
       },
     ],
     superpowers: [
-      'Shot Caller',
-      'Want My Help? Pay Up.',
-      'Sniper Nest',
-      'Wall Crawler',
+      {
+        name: 'Shot Caller',
+        type: 'Active',
+        cost: 3,
+        text: 'Choose another allied character within Range 4 and Advance it Short. Then the chosen character gains 1 power. A character can be affected by this superpower only once per Turn.',
+      },
+      {
+        name: 'Want My Help? Pay Up.',
+        type: 'Reactive',
+        cost: 0,
+        text: 'When another allied character within Range 4 of this character makes an attack, during the Create Attack Dice Pool step of the attack, this character may use this superpower. The allied character loses 2 power. If it does, this character gains 1 power, and the allied character adds 1 die to its attack roll. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Sniper Nest',
+        type: 'Passive',
+        text: 'When this character is targeted by a Physical or Energy attack, if this character is overlapping a terrain feature of Size 3 or more and the attacking character is not overlapping the same terrain feature, this character adds 2 dice to its defense roll.',
+      },
+      {
+        name: 'Wall Crawler',
+        type: 'Passive',
+      },
     ],
     baseType: 'TBD',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2024/05/CP69-Product-Image.webp',
@@ -7641,16 +13748,16 @@ const characters = [
         text: 'When an enemy character within Range 3 would remove damage from itself, this character may use this superpower. The enemy character does not remove any damage.',
       },
       {
-        name: 'A Kineticbilities Energy Absorption',
+        name: 'Kinetic Energy Absorption',
         type: 'Passive',
       },
       {
-        name: 'A Kineticbilities Energy Absorption',
+        name: 'Kinetic Energy Absorption',
         type: 'Passive',
         text: 'When this character is dealt damage by a Physical attack, after the attack is resolved, if it is not Dazed, it gains 1 power and may Advance Short.',
       },
       {
-        name: 'A Hbilitiesealing Factor [1]',
+        name: 'Healing Factor [1]',
         type: 'Passive',
       },
     ],
@@ -8283,6 +14390,19 @@ const characters = [
         damage: 6,
         cost: 0,
         type: 'Energy',
+        desc: [
+          'After this attack is resolved, this character gains power equal to the damage dealt.',
+          '[Wildcard] Stun: After the attack is resolved, the defender gains the Stun special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stun',
+            text: 'Stun: After the attack is resolved, the defender gains the Stun special condition.',
+          },
+        ],
       },
       {
         name: 'Let Loose',
@@ -8290,15 +14410,47 @@ const characters = [
         damage: 8,
         cost: 5,
         type: 'Energy',
+        desc: [
+          '[Crit] [Wildcard] Energy Pulse: After each attack is resolved, deal 1 damage to each other enemy character within Range 2 of this character. Then this character loses 1 power.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '1',
+            keyword: 'Energy Pulse',
+            text: 'Energy Pulse: After each attack is resolved, deal 1 damage to each other enemy character within Range 2 of this character. Then this character loses 1 power.',
+          },
+        ],
       },
     ],
     superpowers: [
-      'Time\'s Up',
-      'Anti-Matter Barrier',
-      'Hyper Cosmic Awareness',
-      'Living Anti-Matter Reactor',
-      'Flight',
-      'Immunity [Incinerate, Stun]',
+      {
+        name: "Time's Up",
+        type: 'Active',
+        cost: 3,
+        text: 'Choose an interactive terrain feature or an enemy character, both of Size 4 or less and within Range 3, and Throw it Medium. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Anti-Matter Barrier',
+        type: 'Reactive',
+        cost: 3,
+        text: 'When this character or another allied character within Range 3 is defending, during the Modify Dice step, this character may use this superpower. The defender may reroll any number of defense dice, including [Failure] results.',
+      },
+      {
+        name: 'Hyper Cosmic Awareness',
+        type: 'Passive',
+        text: 'Whenever this character rolls dice, after the effect is resolved, it gains 1 power if it rolled at least 1 [Failure].',
+      },
+      {
+        name: 'Living Anti-Matter Reactor',
+        type: 'Passive',
+        text: 'When attacking, defending, or dodging, this character adds [Failure] results to its total successes.',
+      },
+      {
+        name: 'Flight, Immunity [Incinerate, Stun]',
+        type: 'Passive',
+      },
     ],
     baseType: 'TBD',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2026/01/CP129-web@1400.webp',
@@ -8336,6 +14488,19 @@ const characters = [
         damage: 6,
         cost: 0,
         type: 'Physical',
+        desc: [
+          'After this attack is resolved, this character gains 1 power.',
+          '[Wildcard] Stun: After this attack is resolved, the defender gains the Stun special condition.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Stun',
+            text: 'Stun: After this attack is resolved, the defender gains the Stun special condition.',
+          },
+        ],
       },
       {
         name: 'Photon Blast',
@@ -8343,21 +14508,54 @@ const characters = [
         damage: 4,
         cost: 0,
         type: 'Energy',
+        desc: [
+          'After each attack is resolved, this character gains 1 power.',
+          'This character may reroll all of the attack dice for this attack.',
+        ],
       },
       {
         name: 'Pulsar Wave',
         range: 3,
         damage: 8,
-        cost: 0,
+        cost: 4,
         type: 'Physical',
+        desc: [
+          "Before choosing a target, this character chooses whether this attack's type is Physical or Energy.",
+          'After this attack is resolved, Place this character within Range 1 of its current position.',
+          '[Wildcard] Throw: Before damage is dealt, if the defender is Size 4 or less, this character may Throw it Away Medium.',
+        ],
+        special: [
+          {
+            wildcardcost: '1',
+            skullcost: '',
+            critcost: '',
+            keyword: 'Throw',
+            text: 'Throw: Before damage is dealt, if the defender is Size 4 or less, this character may Throw it Away Medium.',
+          },
+        ],
       },
     ],
     superpowers: [
-      'Stronger Together Than Apart (Affiliation: Mighty Avengers)',
-      'Energy Boost',
-      'Multi-Spectrum Energy Absorption',
-      'Flight',
-      'Immunity [Bleed, Incinerate, Poison]',
+      {
+        name: 'Stronger Together Than Apart (Affiliation: Mighty Avengers)',
+        type: 'Leadership',
+        text: 'Once per Turn, when an allied character would gain 1 or more power, it may choose to gain 1 less power. If it does, after the effect is resolved, choose an allied character. The chosen character gains 1 power.',
+      },
+      {
+        name: 'Energy Boost',
+        type: 'Reactive',
+        cost: 2,
+        text: 'When this character or another allied character within Range 4 of this character makes an attack, during the Create Attack Dice Pool step, this character may use this superpower. The attacking character adds 2 dice to its attack roll. This superpower can be used only once per Turn.',
+      },
+      {
+        name: 'Multi-Spectrum Energy Absorption',
+        type: 'Passive',
+        text: "When this character is defending against an attack, for each [Wildcard] in the defense roll, it may change 1 of the attacker's [Crit], [Wildcard], or [Hit] results to a Blank. This character gains 1 power for each die changed in this way.",
+      },
+      {
+        name: 'Flight, Immunity [Bleed, Incinerate, Poison]',
+        type: 'Passive',
+      },
     ],
     baseType: 'TBD',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2026/01/CP129-web@1400.webp',

@@ -8,6 +8,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [2.9.0] - 2026-12-08
+
+### Changed
+- Refreshed the 116 characters that already had stats from AMG's August 2026 stat cards. Every one now has its full attacks and superpowers with type, cost and text, not just superpower names.
+- Updated stats to match the current cards:
+  - Most characters gain 1 stamina from the August 2026 update.
+  - Defence, speed and stamina changes for Baron Zemo, Crossbones, Venom, Thor, Nebula, Wong, Hawkeye, Daredevil, Black Bolt, Magneto, Toad, Mysterio, Omega Red, Nick Fury and Colossus.
+- Corrected She-Hulk's stamina from 20 to 10.
+
+### Fixed
+- Two titles on the Iron Man (Hulkbuster) card were garbled by a hidden label on the card.
+
 ## [2.8.0] - 2026-12-08
 
 ### Added
