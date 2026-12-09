@@ -1,5 +1,7 @@
 # Crisis Protocol Roster
 
+[![Check](https://github.com/Ero6067/crisis-protocol/actions/workflows/check.yml/badge.svg)](https://github.com/Ero6067/crisis-protocol/actions/workflows/check.yml)
+
 A collection tracker and character reference for **Marvel: Crisis Protocol**, the tabletop miniatures game by Atomic Mass Games.
 
 It lists every released character (248 so far) with its pack, stats, affiliations, attacks and superpowers, and tracks which miniatures I own and have painted. You can search the whole roster, filter it by affiliation or collection status, and open any character for a full stat-card view, with a switch between the card's healthy and injured sides. Quick views show My Collection, the Paint Queue (owned but unpainted) and a Wishlist.
@@ -26,7 +28,7 @@ Before committing, run `npm run check`. It type-checks the whole project, which 
 
 ## Tests
 
-Automated tests cover the roster filters and the healthy / injured stat card merge. Run them with `npm test`. See [docs/TESTING.md](docs/TESTING.md) for how they work and how to add your own.
+Automated tests cover the roster filters and the healthy / injured stat card merge. Run them with `npm test`. GitHub also runs `npm run check` and a production build on every push; the badge at the top shows whether the latest run passed. See [docs/TESTING.md](docs/TESTING.md) for how they work and how to add your own.
 
 ## Changes
 

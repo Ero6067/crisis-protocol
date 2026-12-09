@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.4.0] - 2026-12-08
+
+### Added
+- A GitHub Actions workflow (`.github/workflows/check.yml`) that runs on every push and pull request. On a fresh computer, it installs the exact package versions from the lockfiles, runs `npm run check` (type-check, data check and tests), then builds the frontend for production. GitHub shows the result as a ✓ or ✗ next to each commit.
+- A status badge at the top of the README showing whether the latest run passed.
+
 ## [3.3.0] - 2026-12-08
 
 ### Added
