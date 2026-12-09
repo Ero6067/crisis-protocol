@@ -8,6 +8,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.1.0] - 2026-12-08
+
+### Changed
+- Upgraded React and React DOM from 17 to 19.3, with matching TypeScript types.
+  - The app now starts with React's `createRoot`, since React 19 removed the older `ReactDOM.render`.
+- Updated React Router from 6.2 to 6.30 and React Bootstrap from 2.0 to 2.10, the latest releases within their current major versions. No code changes were needed.
+- The production JavaScript bundle is about 88 kB gzipped, up from about 58 kB, mostly because React 19 is larger.
+
 ## [3.0.0] - 2026-12-08
 
 The project is now written in TypeScript and the frontend is built with Vite.
