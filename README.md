@@ -22,7 +22,11 @@ The site opens at http://localhost:3000, and the API runs at http://localhost:50
 
 The character data lives in `backend/data/characters.ts`, and its shape is defined in `shared/types.ts`. It was gathered from the [Atomic Mass Games product gallery](https://www.atomicmassgames.com/mcp-gallery/), the [Marvel: Crisis Protocol Wiki](https://marvelcrisisprotocol.fandom.com/wiki/Releases), stat cards from packs I own, and AMG's published stat card PDFs (August 2026 updates). Only unique characters are listed, not re-release bundles. Characters marked `dataStatus: 'stub'` still need their stats entered.
 
-After editing the data, run `npm run check`. It type-checks the whole project, which catches wrong or missing fields such as an unknown speed or a misspelt attack type, then checks values TypeScript can't, such as stats out of range or a character id used twice.
+Before committing, run `npm run check`. It type-checks the whole project, which catches wrong or missing fields such as an unknown speed or a misspelt attack type, checks data values TypeScript can't, such as stats out of range or a character id used twice, and runs the tests.
+
+## Tests
+
+Automated tests cover the roster filters and the healthy / injured stat card merge. Run them with `npm test`. See [docs/TESTING.md](docs/TESTING.md) for how they work and how to add your own.
 
 ## Changes
 

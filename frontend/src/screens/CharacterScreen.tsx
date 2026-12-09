@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { Link, useParams, useLocation } from "react-router";
 import { Container } from "react-bootstrap";
 import { useCharacters } from "../data";
+import { cardSide, type Side } from "../cardSide";
 import CharacterArt from "../components/CharacterArt";
 import {
   show,
@@ -18,7 +19,6 @@ import type {
   Statistics,
 } from "../../../shared/types";
 
-type Side = "healthy" | "injured";
 const SIDES: Side[] = ["healthy", "injured"];
 
 // CSS class suffix for an attack type, e.g. "Physical" -> "physical".
@@ -76,20 +76,18 @@ const CharacterScreen = () => {
   }
 
   const stub = isStub(character);
-  // The injured block only lists what differs from the healthy side.
-  const inj = stub ? undefined : character.injured;
-  // `shown` is the injured block while the injured side is selected, otherwise undefined.
-  const shown = side === "injured" ? inj : undefined;
-  const injured = shown !== undefined;
-  const s: Statistics = { ...character.statistics, ...shown?.statistics };
-  const d: Defence = { ...character.defence, ...shown?.defence };
+  const card = cardSide(character, side);
+  const {
+    injured,
+    statistics: s,
+    defence: d,
+    attacks,
+    superpowers: powers,
+  } = card;
   const changedStat = (key: keyof Statistics) =>
-    shown?.statistics?.[key] !== undefined;
-  const changedDef = (key: keyof Defence) =>
-    shown?.defence?.[key] !== undefined;
+    card.changedStats.includes(key);
+  const changedDef = (key: keyof Defence) => card.changedDefence.includes(key);
   const affiliations = shownAffiliations(character);
-  const attacks = shown?.attacks ?? character.attacks;
-  const powers = shown?.superpowers ?? character.superpowers;
 
   return (
     <Container>
@@ -141,7 +139,7 @@ const CharacterScreen = () => {
           <section className="section panel" aria-labelledby="h-stats">
             <div className="section__head">
               <h2 id="h-stats">Statistics</h2>
-              {inj && (
+              {card.hasInjuredSide && (
                 <div
                   className="view-toggle"
                   role="group"
@@ -165,7 +163,7 @@ const CharacterScreen = () => {
               <p className="side-note">
                 Injured side. Values that change from the healthy side are
                 highlighted
-                {shown.attacks || shown.superpowers
+                {card.attacksChanged || card.superpowersChanged
                   ? ", and the attacks and superpowers below are the injured versions"
                   : ""}
                 .
@@ -251,7 +249,9 @@ const CharacterScreen = () => {
             <section className="section panel" aria-labelledby="h-attacks">
               <h2 id="h-attacks">
                 Attacks
-                {shown?.attacks && <span className="side-tag">Injured</span>}
+                {card.attacksChanged && (
+                  <span className="side-tag">Injured</span>
+                )}
               </h2>
               {attacks.map((att) => (
                 <div
@@ -298,7 +298,7 @@ const CharacterScreen = () => {
             <section className="section panel" aria-labelledby="h-powers">
               <h2 id="h-powers">
                 Superpowers
-                {shown?.superpowers && (
+                {card.superpowersChanged && (
                   <span className="side-tag">Injured</span>
                 )}
               </h2>

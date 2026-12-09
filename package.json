@@ -1,6 +1,6 @@
 {
   "name": "crisis-protocol",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "description": "Marvel: Crisis Protocol collection tracker and character reference (React + Express)",
   "main": "backend/server.ts",
   "type": "module",
@@ -14,7 +14,8 @@
     "dev": "concurrently \"npm run server\" \"npm run client\"",
     "typecheck": "tsc -p . && tsc -p frontend",
     "check:data": "node scripts/check-data.ts",
-    "check": "npm run typecheck && npm run check:data"
+    "check": "npm run typecheck && npm run check:data && npm test",
+    "test": "npm test --prefix frontend"
   },
   "repository": {
     "type": "git",

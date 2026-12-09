@@ -4,48 +4,16 @@ import { Container } from "react-bootstrap";
 import Character from "../components/Character";
 import RosterList from "../components/RosterList";
 import { useCharacters } from "../data";
-import { isYes, compareExpansion, shownAffiliations } from "../utils";
-import type { Character as CharacterData } from "../../../shared/types";
+import { shownAffiliations } from "../utils";
+import {
+  COLLECTION_FILTERS,
+  SORTS,
+  oneOf,
+  filterRoster,
+  type CollectionKey,
+} from "../roster";
 
-type CollectionKey = "all" | "owned" | "painted" | "unpainted" | "wanted";
-type SortKey = "expansion" | "name" | "threat-desc" | "threat-asc";
 type View = "tiles" | "list";
-
-const COLLECTION_FILTERS: Record<
-  CollectionKey,
-  { label: string; test: (c: CharacterData) => boolean }
-> = {
-  all: { label: "Everything", test: () => true },
-  owned: { label: "Owned", test: (c) => isYes(c.owned) },
-  painted: {
-    label: "Owned & painted",
-    test: (c) => isYes(c.owned) && isYes(c.painted),
-  },
-  unpainted: {
-    label: "Owned, not painted",
-    test: (c) => isYes(c.owned) && !isYes(c.painted),
-  },
-  wanted: { label: "Don't own yet", test: (c) => !isYes(c.owned) },
-};
-
-const SORTS: Record<
-  SortKey,
-  { label: string; fn: (a: CharacterData, b: CharacterData) => number }
-> = {
-  expansion: {
-    label: "Release order",
-    fn: (a, b) => compareExpansion(a.expansion, b.expansion),
-  },
-  name: { label: "Name (A–Z)", fn: (a, b) => a.name.localeCompare(b.name) },
-  "threat-desc": {
-    label: "Threat (high → low)",
-    fn: (a, b) => (b.statistics.points ?? -1) - (a.statistics.points ?? -1),
-  },
-  "threat-asc": {
-    label: "Threat (low → high)",
-    fn: (a, b) => (a.statistics.points ?? 99) - (b.statistics.points ?? 99),
-  },
-};
 
 const TITLES: Record<CollectionKey, [title: string, subtitle: string]> = {
   all: ["Roster", "Every released character"],
@@ -68,14 +36,6 @@ const savedView = (): View => {
     return "tiles";
   }
 };
-
-// Reads a URL parameter as one of a fixed set of keys, falling back when it's missing or unknown.
-const oneOf = <K extends string>(
-  value: string | null,
-  options: Record<K, unknown>,
-  fallback: K,
-): K =>
-  value !== null && Object.hasOwn(options, value) ? (value as K) : fallback;
 
 const HomeScreen = () => {
   const [view, setView] = useState<View>(savedView);
@@ -109,25 +69,10 @@ const HomeScreen = () => {
     [characters],
   );
 
-  const results = useMemo(() => {
-    const needle = q.trim().toLowerCase();
-    return characters
-      .filter(COLLECTION_FILTERS[collection].test)
-      .filter((c) => !affiliation || c.affiliation.includes(affiliation))
-      .filter((c) => {
-        if (!needle) return true;
-        const hay = [
-          c.name,
-          c.alias,
-          c.expansion,
-          ...c.superpowers.map((p) => p.name),
-        ]
-          .join(" ")
-          .toLowerCase();
-        return hay.includes(needle);
-      })
-      .sort(SORTS[sort].fn);
-  }, [characters, q, affiliation, collection, sort]);
+  const results = useMemo(
+    () => filterRoster(characters, { q, affiliation, collection, sort }),
+    [characters, q, affiliation, collection, sort],
+  );
 
   const filtered =
     q || affiliation || collection !== "all" || sort !== "expansion";

@@ -8,6 +8,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.3.0] - 2026-12-08
+
+### Added
+- Automated tests with [Vitest](https://vitest.dev/): 43 tests covering the roster filters, search, sorting and URL filter values, and the healthy / injured stat card merge. Run them with `npm test`, or `npm run test:watch` in `frontend/` to rerun on every save.
+- `docs/TESTING.md`, a beginner's guide to the tests: how to run them, read a failure and add new ones.
+- `npm run check` now runs the tests too.
+
+### Changed
+- The roster filter and sort logic moved from `HomeScreen.tsx` to `frontend/src/roster.ts`, and the injured-side merge moved from `CharacterScreen.tsx` to `frontend/src/cardSide.ts`, so both can be tested on their own. The app behaves the same.
+
 ## [3.2.0] - 2026-12-08
 
 ### Changed
