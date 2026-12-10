@@ -58,26 +58,26 @@ export const oneOf = <K extends string>(
   value !== null && Object.hasOwn(options, value) ? (value as K) : fallback;
 
 export interface RosterQuery {
-  /** Search text: matches name, alias, pack code or superpower names, ignoring case. */
+  /**
+   * Search text: matches name, alias, pack code or superpower names, ignoring case.
+   * "Leadership" also matches every character with a Leadership ability.
+   */
   q: string;
   /** Only characters with this affiliation; '' for all. */
   affiliation: string;
   collection: CollectionKey;
-  /** Only characters with a Leadership ability. */
-  leadership: boolean;
   sort: SortKey;
 }
 
 /** The characters that match a query, in the chosen order. Doesn't change the list it's given. */
 export const filterRoster = (
   characters: Character[],
-  { q, affiliation, collection, leadership, sort }: RosterQuery,
+  { q, affiliation, collection, sort }: RosterQuery,
 ): Character[] => {
   const needle = q.trim().toLowerCase();
   return characters
     .filter(COLLECTION_FILTERS[collection].test)
     .filter((c) => !affiliation || c.affiliation.includes(affiliation))
-    .filter((c) => !leadership || hasLeadership(c))
     .filter((c) => {
       if (!needle) return true;
       const hay = [
@@ -85,6 +85,7 @@ export const filterRoster = (
         c.alias,
         c.expansion,
         ...c.superpowers.map((p) => p.name),
+        hasLeadership(c) ? "Leadership" : "",
       ]
         .join(" ")
         .toLowerCase();

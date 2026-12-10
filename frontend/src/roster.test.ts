@@ -23,7 +23,6 @@ const everything: RosterQuery = {
   q: "",
   affiliation: "",
   collection: "all",
-  leadership: false,
   sort: "expansion",
 };
 
@@ -133,7 +132,7 @@ describe("search", () => {
   });
 });
 
-describe("leadership filter", () => {
+describe("searching for Leadership", () => {
   const leader = makeCharacter({
     name: "Professor X",
     superpowers: [
@@ -149,12 +148,8 @@ describe("leadership filter", () => {
   });
   const team = [storm, leader, injuredLeader, magneto];
 
-  it("keeps everyone when it's off", () => {
-    expect(names(team, { leadership: false })).toHaveLength(4);
-  });
-
-  it("keeps only characters with a Leadership ability when it's on", () => {
-    expect(names(team, { leadership: true, sort: "name" })).toEqual([
+  it("'leadership' finds characters with a Leadership ability, ignoring capitals", () => {
+    expect(names(team, { q: "LeaderShip", sort: "name" })).toEqual([
       "Late Bloomer",
       "Professor X",
     ]);
@@ -277,10 +272,10 @@ describe("with the real roster", () => {
     expect(count("painted") + count("unpainted")).toBe(count("owned"));
   });
 
-  it("the Leadership filter finds some characters, all with a Leadership", () => {
+  it("searching 'leadership' finds some characters, all with a Leadership", () => {
     const leaders = filterRoster(realCharacters, {
       ...everything,
-      leadership: true,
+      q: "leadership",
     });
     expect(leaders.length).toBeGreaterThan(0);
     expect(leaders.length).toBeLessThan(realCharacters.length);

@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.11.1] - 2026-12-10
+
+### Changed
+- Leadership is now a search word instead of its own dropdown, which took up a whole toolbar slot for two options. Type "leadership" in the roster search to list every character with a Leadership ability, on either side of the card. It still combines with the affiliation, collection and sort filters.
+  - Old `?leadership=yes` links now show the whole roster.
+
 ## [3.11.0] - 2026-12-10
 
 ### Added
