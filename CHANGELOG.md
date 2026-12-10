@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.14.2] - 2026-12-10
+
+### Fixed
+- The last 3 Crisis Cards with no pack now have one, from the Jarvis' Protocol card reference: Terrigen Clouds Sweep Over City (CP34, Black Bolt & Medusa), Mystic Wakandan Herbs: Fact or Fiction? (CP07, Black Panther & Killmonger) and Panic Grips City as Evacuation Efforts Continue! (CP18, Star-Lord). All three packs are owned, so the cards are now marked owned too.
+
 ## [3.14.1] - 2026-12-10
 
 ### Fixed
