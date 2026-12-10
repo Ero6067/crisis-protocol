@@ -9,6 +9,25 @@
       content="Marvel Crisis Protocol Character Viewer"
     />
     <link rel="manifest" href="/manifest.json" />
+    <script>
+      // Apply the saved light/dark choice (or the system setting) before the page paints,
+      // so it never flashes the wrong theme. The header's toggle changes it (src/theme.ts).
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark")
+          theme = matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+        document.documentElement.dataset.theme = theme;
+        if (theme === "light")
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute("content", "#f3f4f8");
+      })();
+    </script>
     <script
       src="https://kit.fontawesome.com/bc48b5c097.js"
       crossorigin="anonymous"

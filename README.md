@@ -19,6 +19,10 @@ It lists every released character (248 so far) with its pack, photo, stats, affi
 - Filters are kept in the address bar, so a filtered view can be bookmarked, and "Back to roster" returns to the same list.
 - Header tabs jump straight to **My Collection** and the **Wishlist** (not owned yet). The Collection filter can also show owned models that aren't painted yet.
 
+**Everywhere**
+
+- Light and dark themes: the sun / moon button in the header switches them. The site remembers your choice, and until you pick one it follows your device's setting.
+
 **Character page**
 
 - Laid out like a stat card: Threat, stamina, speed, size and the three defences.

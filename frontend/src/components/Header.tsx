@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { Container } from "react-bootstrap";
+import ThemeToggle from "./ThemeToggle";
 
 const Header = () => {
   const { pathname, search } = useLocation();
@@ -42,20 +43,23 @@ const Header = () => {
           </span>
         </Link>
 
-        <nav className="main-nav" aria-label="Main">
-          <NavLink to="/" className={() => tab("all")}>
-            <span>Roster</span>
-          </NavLink>
-          <NavLink to="/?collection=owned" className={() => tab("owned")}>
-            <span>My Collection</span>
-          </NavLink>
-          <NavLink to="/?collection=wanted" className={() => tab("wanted")}>
-            <span>Wishlist</span>
-          </NavLink>
-          <NavLink to="/tactics">
-            <span>Team Tactics</span>
-          </NavLink>
-        </nav>
+        <div className="site-header__actions">
+          <nav className="main-nav" aria-label="Main">
+            <NavLink to="/" className={() => tab("all")}>
+              <span>Roster</span>
+            </NavLink>
+            <NavLink to="/?collection=owned" className={() => tab("owned")}>
+              <span>My Collection</span>
+            </NavLink>
+            <NavLink to="/?collection=wanted" className={() => tab("wanted")}>
+              <span>Wishlist</span>
+            </NavLink>
+            <NavLink to="/tactics">
+              <span>Team Tactics</span>
+            </NavLink>
+          </nav>
+          <ThemeToggle />
+        </div>
       </Container>
     </header>
   );

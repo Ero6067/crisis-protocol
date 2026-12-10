@@ -8,6 +8,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.9.0] - 2026-12-10
+
+### Added
+- A light / dark mode switch: the sun or moon button at the end of the header. The site remembers your choice in the browser. Until you pick one, it follows your device's light or dark setting.
+- A light theme. Its accent colours (defence types, Threat, power costs and superpower types) are darker than the dark theme's, so they stay readable on a pale background.
+
+### Changed
+- `index.html` applies the theme before the page first draws, so it never flashes the wrong one, and sets the browser's address-bar colour to match.
+- About 15 colours that were written straight into `index.css` are now CSS variables, so both themes can set them. The dark theme looks the same as before.
+
 ## [3.8.0] - 2026-12-10
 
 ### Added

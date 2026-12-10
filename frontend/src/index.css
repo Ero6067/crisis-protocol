@@ -31,11 +31,74 @@
   --power-passive: #9aa6c4;
   --power-leadership: #ffd75e;
 
+  /* theme-dependent surfaces and details */
+  --text-strong: #fff; /* hover / emphasis text on panels */
+  --text-soft: #cfd5e4; /* body text inside cards */
+  --link-hover: #8be0ff;
+  --placeholder: #6f7894;
+  --placeholder-mark: #2f3750;
+  --pending: #3a4260;
+  --header-top: #11141d;
+  --header-bottom: #0d1018;
+  --header-shadow: rgba(0, 0, 0, 0.5);
+  --toolbar-bg: rgba(21, 25, 37, 0.96);
+  --art-bg: #090b10;
+  --stripe-1: #10131b;
+  --stripe-2: #0c0f16;
+  --glow: rgba(232, 35, 47, 0.22);
+  --halftone: rgba(255, 255, 255, 0.045);
+
+  color-scheme: dark;
+
   --cut: 14px; /* size of the clipped panel corners */
   --font-display: "Bebas Neue", "Impact", "Arial Narrow", sans-serif;
   --font-body: "Barlow", "Segoe UI", system-ui, sans-serif;
   --font-num: "Barlow Condensed", "Arial Narrow", sans-serif;
 }
+
+/* Light theme: set on <html data-theme="light"> by the header's toggle (see theme.ts).
+   Accents are darkened so they still read as text on a pale background. */
+:root[data-theme="light"] {
+  --ink: #f3f4f8;
+  --panel: #ffffff;
+  --panel-2: #e9ecf3;
+  --line: #cfd5e2;
+  --text: #161a26;
+  --muted: #545d78;
+
+  --hero-red: #d71f2a;
+  --threat: #b07800;
+  --power: #4252e0;
+  --injured: #e07a20;
+  --owned: #1f9d55;
+  --painted: #db2f8f;
+  --physical: #d2401f;
+  --energy: #0a7fb0;
+  --mystic: #7a4fd6;
+  --power-active: #e0283b;
+  --power-reactive: #0f9e7a;
+  --power-passive: #6b7591;
+  --power-leadership: #b58900;
+
+  --text-strong: #000;
+  --text-soft: #2e3448;
+  --link-hover: #065d82;
+  --placeholder: #8a92a8;
+  --placeholder-mark: #b9c0d0;
+  --pending: #c9cfdd;
+  --header-top: #ffffff;
+  --header-bottom: #eef0f5;
+  --header-shadow: rgba(20, 25, 40, 0.12);
+  --toolbar-bg: rgba(255, 255, 255, 0.96);
+  --art-bg: #dde1ea;
+  --stripe-1: #e4e7ee;
+  --stripe-2: #dadee8;
+  --glow: rgba(232, 35, 47, 0.12);
+  --halftone: rgba(0, 0, 0, 0.05);
+
+  color-scheme: light;
+}
+
 
 /* ---------- base ---------- */
 html,
@@ -53,10 +116,10 @@ body {
   background-image:
     radial-gradient(
       ellipse 80% 40% at 50% -10%,
-      rgba(232, 35, 47, 0.22),
+      var(--glow),
       transparent 70%
     ),
-    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1.4px);
+    radial-gradient(var(--halftone) 1px, transparent 1.4px);
   background-size:
     100% 100%,
     7px 7px;
@@ -73,7 +136,7 @@ a {
 }
 
 a:hover {
-  color: #8be0ff;
+  color: var(--link-hover);
 }
 
 h1,
@@ -120,9 +183,9 @@ h3,
   position: sticky;
   top: 0;
   z-index: 50;
-  background: linear-gradient(180deg, #11141d 0%, #0d1018 100%);
+  background: linear-gradient(180deg, var(--header-top) 0%, var(--header-bottom) 100%);
   border-bottom: 3px solid var(--hero-red);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 6px 18px var(--header-shadow);
 }
 
 @media (max-width: 900px) {
@@ -210,6 +273,31 @@ h3,
   box-shadow: 3px 3px 0 #000;
 }
 
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  color: var(--text);
+  background: var(--panel);
+}
+
 /* ---------- footer ---------- */
 .site-footer {
   margin-top: 3rem;
@@ -255,7 +343,7 @@ h3,
   flex-wrap: wrap;
   gap: 0.75rem;
   align-items: flex-end;
-  background: rgba(21, 25, 37, 0.96);
+  background: var(--toolbar-bg);
   backdrop-filter: blur(6px);
 }
 
@@ -319,7 +407,7 @@ h3,
 }
 
 .field input::placeholder {
-  color: #6f7894;
+  color: var(--placeholder);
 }
 
 .field input:focus,
@@ -391,7 +479,7 @@ h3,
 }
 
 .view-toggle__btn:hover {
-  color: #fff;
+  color: var(--text-strong);
 }
 
 .view-toggle__btn[aria-pressed="true"] {
@@ -457,7 +545,7 @@ h3,
 
 .roster-list__name a:hover,
 .roster-list__name a:focus-visible {
-  color: #fff;
+  color: var(--text-strong);
   text-decoration: underline;
   text-decoration-color: var(--hero-red);
   text-decoration-thickness: 2px;
@@ -648,7 +736,7 @@ h3,
 .tactic-detail__text {
   font-size: 1.05rem;
   line-height: 1.5;
-  color: #cfd5e4;
+  color: var(--text-soft);
 }
 
 .tactic-detail__text p {
@@ -733,7 +821,7 @@ button.chip {
 button.chip:hover,
 button.chip:focus-visible {
   border-color: var(--energy);
-  color: #fff;
+  color: var(--text-strong);
 }
 
 /* Phones: each row becomes name + owned on top, affiliations underneath. */
@@ -834,7 +922,7 @@ button.chip:focus-visible {
 .char-card__art {
   position: relative;
   aspect-ratio: 1 / 1;
-  background: #090b10;
+  background: var(--art-bg);
   overflow: hidden;
 }
 
@@ -856,10 +944,10 @@ button.chip:focus-visible {
       rgba(56, 198, 244, 0.12),
       transparent 60%
     ),
-    repeating-linear-gradient(135deg, #10131b 0 10px, #0c0f16 10px 20px);
+    repeating-linear-gradient(135deg, var(--stripe-1) 0 10px, var(--stripe-2) 10px 20px);
   font-family: var(--font-display);
   font-size: 4.5rem;
-  color: #2f3750;
+  color: var(--placeholder-mark);
   letter-spacing: 0.05em;
 }
 
@@ -917,7 +1005,7 @@ button.chip:focus-visible {
 }
 
 .flag--pending {
-  background: #3a4260;
+  background: var(--pending);
   color: var(--text);
 }
 
@@ -1035,7 +1123,7 @@ button.chip:focus-visible {
   position: relative;
   border: 3px solid #000;
   box-shadow: 8px 8px 0 var(--hero-red-dark);
-  background: #090b10;
+  background: var(--art-bg);
   aspect-ratio: 1 / 1;
   overflow: hidden;
 }
@@ -1116,7 +1204,7 @@ button.chip:focus-visible {
 
 a.chip:hover {
   border-color: var(--energy);
-  color: #fff;
+  color: var(--text-strong);
 }
 
 .chip--muted {
@@ -1199,7 +1287,7 @@ a.chip:hover {
 .pending-note {
   margin: 0;
   color: var(--muted);
-  border-left: 4px solid #3a4260;
+  border-left: 4px solid var(--pending);
   padding: 0.4rem 0.75rem;
   background: var(--ink);
 }
@@ -1371,7 +1459,7 @@ a.chip:hover {
 .attack ul,
 .power p {
   margin: 0.35rem 0 0;
-  color: #cfd5e4;
+  color: var(--text-soft);
 }
 
 .attack ul {
@@ -1519,7 +1607,7 @@ a.chip:hover {
 
 .prev-next a:hover {
   background: var(--panel-2);
-  color: #fff;
+  color: var(--text-strong);
 }
 
 .prev-next small {
