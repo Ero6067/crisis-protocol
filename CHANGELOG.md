@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.9.2] - 2026-12-10
+
+### Changed
+- 77 more characters marked as owned, from 33 packs: CP82, CP83, CP88, CP90, CP91, CP93, CP96, CP98, CP100, CP102, CP103, CP107, CP109, CP112, CP116, CP126, CP130, CP143, CP144, CP145, CP151, CP152, CP153, CP154, CP155, CP156, CP158, CP162, CP169, CP191, CP245, CPE03 and CPE04. 204 of the 248 characters are now owned.
+
 ## [3.9.1] - 2026-12-10
 
 ### Fixed

@@ -12494,7 +12494,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2022/11/Pyro_FB-2.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP82',
   },
   {
@@ -12593,7 +12593,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2025/07/CP83-web@1400.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP83',
   },
   {
@@ -12692,7 +12692,7 @@ const characters: Character[] = [
     baseType: '50mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2022/11/CP88-Crimson-Dynamo-Gallery-images_Background.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP88',
   },
   {
@@ -12766,7 +12766,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2022/11/CP88-Darkstar-Gallery-images_Background.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP88',
   },
   {
@@ -13047,7 +13047,7 @@ const characters: Character[] = [
     baseType: '65mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/05/CP90-Cosmic-Ghost-Rider-Product-Image.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP90',
   },
   {
@@ -13156,7 +13156,7 @@ const characters: Character[] = [
       zoom: 2.1,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP91',
   },
   {
@@ -13262,7 +13262,7 @@ const characters: Character[] = [
       zoom: 2.1,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP91',
   },
   {
@@ -13365,7 +13365,7 @@ const characters: Character[] = [
       zoom: 2.1,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP91',
   },
   {
@@ -13460,7 +13460,7 @@ const characters: Character[] = [
       zoom: 2.1,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP91',
   },
   {
@@ -13568,7 +13568,7 @@ const characters: Character[] = [
     baseType: '65mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2022/10/MalekithGlamourShot_FB.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP93',
   },
   {
@@ -13902,7 +13902,7 @@ const characters: Character[] = [
       zoom: 1.6,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP96',
   },
   {
@@ -14011,7 +14011,7 @@ const characters: Character[] = [
       zoom: 2.0,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP96',
   },
   {
@@ -14081,7 +14081,7 @@ const characters: Character[] = [
     baseType: '65mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2022/12/Rhino-Transparent-.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP98',
   },
   {
@@ -14215,7 +14215,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/01/AgentVenom_FB-1.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP100',
   },
   {
@@ -14303,7 +14303,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2022/01/Spider-Woman_FB.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP100',
   },
   {
@@ -14373,7 +14373,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2022/06/Heimdall_FB.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP102',
   },
   {
@@ -14462,7 +14462,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2022/06/Skurge_FB.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP102',
   },
   {
@@ -14551,7 +14551,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/02/EmmaFrost_FB-1.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP103',
   },
   {
@@ -14655,7 +14655,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/02/Psylocke_FB-1.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP103',
   },
   {
@@ -14772,7 +14772,7 @@ const characters: Character[] = [
     baseType: '65mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2024/07/CP107-Product-Image.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP107',
   },
   {
@@ -14950,7 +14950,7 @@ const characters: Character[] = [
       zoom: 1.8,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP109',
   },
   {
@@ -15062,7 +15062,7 @@ const characters: Character[] = [
       zoom: 1.8,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP109',
   },
   {
@@ -15151,7 +15151,7 @@ const characters: Character[] = [
       zoom: 1.6,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP112',
   },
   {
@@ -15241,7 +15241,7 @@ const characters: Character[] = [
       zoom: 1.4,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP112',
   },
   {
@@ -15347,7 +15347,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/05/Klaw_Widescreen-1.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP116',
   },
   {
@@ -15452,7 +15452,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/05/MBaku_Widescreen-1.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP116',
   },
   {
@@ -15560,7 +15560,7 @@ const characters: Character[] = [
       zoom: 1.8,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP126',
   },
   {
@@ -15679,7 +15679,7 @@ const characters: Character[] = [
       zoom: 1.3,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP126',
   },
   {
@@ -16011,7 +16011,7 @@ const characters: Character[] = [
       zoom: 1.7,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP130',
   },
   {
@@ -16100,7 +16100,7 @@ const characters: Character[] = [
     baseType: '50mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2022/01/Ulik_FB.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP130',
   },
   {
@@ -16441,7 +16441,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/08/CP143_BlackWidow_Widescreen.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -16541,7 +16541,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/08/CP143_IronMan_Widescreen.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -16662,7 +16662,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/08/CP143_CaptainAmerica_Widescreen.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -16774,7 +16774,7 @@ const characters: Character[] = [
       zoom: 1.4,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -16881,7 +16881,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/08/CP143_WinterSoldier_Widescreen-1-e1704466060534.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -16972,7 +16972,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/08/CP143_CaptainMarvel_Widescreen.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -17068,7 +17068,7 @@ const characters: Character[] = [
     baseType: '50mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/08/CP143_DocOck_Widescreen-1.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -17162,7 +17162,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/08/CP143_RedSkull_Widescreen-1.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -17245,7 +17245,7 @@ const characters: Character[] = [
       zoom: 1.3,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -17376,7 +17376,7 @@ const characters: Character[] = [
       zoom: 2.3,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -17479,7 +17479,7 @@ const characters: Character[] = [
       zoom: 1.4,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -17568,7 +17568,7 @@ const characters: Character[] = [
     baseType: '65mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/03/CP144-Product-Image.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP144',
   },
   {
@@ -17699,7 +17699,7 @@ const characters: Character[] = [
     baseType: '65mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/03/CP145-Product-Image.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP145',
   },
   {
@@ -17793,7 +17793,7 @@ const characters: Character[] = [
       zoom: 1.9,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP151',
   },
   {
@@ -17910,7 +17910,7 @@ const characters: Character[] = [
       zoom: 1.3,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP151',
   },
   {
@@ -17989,7 +17989,7 @@ const characters: Character[] = [
       zoom: 1.4,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP152',
   },
   {
@@ -18089,7 +18089,7 @@ const characters: Character[] = [
       zoom: 1.6,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP152',
   },
   {
@@ -18183,7 +18183,7 @@ const characters: Character[] = [
       zoom: 1.6,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP153',
   },
   {
@@ -18296,7 +18296,7 @@ const characters: Character[] = [
       zoom: 1.8,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP153',
   },
   {
@@ -18400,7 +18400,7 @@ const characters: Character[] = [
       zoom: 2.4,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP154',
   },
   {
@@ -18504,7 +18504,7 @@ const characters: Character[] = [
       zoom: 2.6,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP154',
   },
   {
@@ -18600,7 +18600,7 @@ const characters: Character[] = [
       zoom: 1.6,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP154',
   },
   {
@@ -18704,7 +18704,7 @@ const characters: Character[] = [
       zoom: 2.4,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP154',
   },
   {
@@ -18794,7 +18794,7 @@ const characters: Character[] = [
       zoom: 2.0,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP155',
   },
   {
@@ -18912,7 +18912,7 @@ const characters: Character[] = [
       zoom: 1.7,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP155',
   },
   {
@@ -18995,7 +18995,7 @@ const characters: Character[] = [
       zoom: 1.7,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP156',
   },
   {
@@ -19081,7 +19081,7 @@ const characters: Character[] = [
       zoom: 2.8,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP156',
   },
   {
@@ -19165,7 +19165,7 @@ const characters: Character[] = [
       zoom: 2.6,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP156',
   },
   {
@@ -19262,7 +19262,7 @@ const characters: Character[] = [
       zoom: 2.2,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP156',
   },
   {
@@ -19354,7 +19354,7 @@ const characters: Character[] = [
       zoom: 1.8,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP158',
   },
   {
@@ -19430,7 +19430,7 @@ const characters: Character[] = [
       zoom: 1.4,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP158',
   },
   {
@@ -19673,7 +19673,7 @@ const characters: Character[] = [
       zoom: 1.6,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP162',
   },
   {
@@ -19774,7 +19774,7 @@ const characters: Character[] = [
       zoom: 1.7,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP162',
   },
   {
@@ -20638,7 +20638,7 @@ const characters: Character[] = [
       zoom: 2.0,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP169',
   },
   {
@@ -20750,7 +20750,7 @@ const characters: Character[] = [
       zoom: 2.0,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP169',
   },
   {
@@ -20872,7 +20872,7 @@ const characters: Character[] = [
       zoom: 1.9,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP169',
   },
   {
@@ -21753,7 +21753,7 @@ const characters: Character[] = [
       zoom: 1.9,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP191',
   },
   {
@@ -21852,7 +21852,7 @@ const characters: Character[] = [
       zoom: 2.1,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP191',
   },
   {
@@ -21964,7 +21964,7 @@ const characters: Character[] = [
       zoom: 2.1,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP191',
   },
   {
@@ -22061,7 +22061,7 @@ const characters: Character[] = [
       zoom: 1.9,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP245',
   },
   {
@@ -22161,7 +22161,7 @@ const characters: Character[] = [
       zoom: 2.0,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP245',
   },
   {
@@ -22257,7 +22257,7 @@ const characters: Character[] = [
       zoom: 2.0,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP245',
   },
   {
@@ -22366,7 +22366,7 @@ const characters: Character[] = [
       zoom: 2.0,
     },
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CP245',
   },
   {
@@ -22596,7 +22596,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2022/11/Wolverine_Rivals_FB-1.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CPE03',
   },
   {
@@ -22701,7 +22701,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2022/11/Sabertooth_Rivals_FB-1.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CPE03',
   },
   {
@@ -22785,7 +22785,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/12/CPE04_Gallery_3.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CPE04',
   },
   {
@@ -22871,7 +22871,7 @@ const characters: Character[] = [
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/12/CPE04_Gallery_2.webp',
     painted: 'no',
-    owned: 'no',
+    owned: 'yes',
     expansion: 'CPE04',
   },
   {
