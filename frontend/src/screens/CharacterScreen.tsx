@@ -1,6 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
 import { Link, useParams, useLocation } from "react-router";
-import { Container } from "react-bootstrap";
 import { useCharacters } from "../data";
 import { cardSide, type Side } from "../cardSide";
 import CharacterArt from "../components/CharacterArt";
@@ -72,7 +71,7 @@ const CharacterScreen = () => {
 
   if (!character) {
     return (
-      <Container>
+      <div className="container">
         <Link to="/" className="back-link">
           ← Back to roster
         </Link>
@@ -80,7 +79,7 @@ const CharacterScreen = () => {
           <h2>Character not found</h2>
           <p>No character has the ID “{id}”.</p>
         </div>
-      </Container>
+      </div>
     );
   }
 
@@ -99,7 +98,7 @@ const CharacterScreen = () => {
   const affiliations = shownAffiliations(character);
 
   return (
-    <Container>
+    <div className="container">
       <Link to={backTo} className="back-link">
         ← Back to roster
       </Link>
@@ -365,7 +364,7 @@ const CharacterScreen = () => {
           </Link>
         )}
       </nav>
-    </Container>
+    </div>
   );
 };
 

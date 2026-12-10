@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { useSearchParams, useLocation } from "react-router";
-import { Container } from "react-bootstrap";
 import Character from "../components/Character";
 import RosterList from "../components/RosterList";
 import ViewToggle, { useSavedView } from "../components/ViewToggle";
@@ -56,7 +55,7 @@ const HomeScreen = () => {
   const from = location.pathname + location.search;
 
   return (
-    <Container>
+    <div className="container">
       <div className="page-title">
         <h1>{title}</h1>
         <p>{subtitle}</p>
@@ -176,7 +175,7 @@ const HomeScreen = () => {
           </div>
         )}
       </>
-    </Container>
+    </div>
   );
 };
 

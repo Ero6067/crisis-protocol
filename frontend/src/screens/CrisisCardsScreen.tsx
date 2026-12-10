@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { useLoaderData, useLocation, useSearchParams } from "react-router";
-import { Container } from "react-bootstrap";
 import type { crisisLoader } from "../data";
 import { isYes } from "../utils";
 import { oneOf } from "../roster";
@@ -37,7 +36,7 @@ const CrisisCardsScreen = () => {
   const filtered = q || collection !== "all" || type !== "all";
 
   return (
-    <Container>
+    <div className="container">
       <div className="page-title">
         <h1>Crisis Cards</h1>
         <p>
@@ -123,7 +122,7 @@ const CrisisCardsScreen = () => {
       ) : (
         <CrisisGrid cards={results} from={from} />
       )}
-    </Container>
+    </div>
   );
 };
 

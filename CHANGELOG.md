@@ -8,6 +8,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.15.0] - 2026-12-10
+
+### Fixed
+- Valkyrie, Hela, Groot, Honey Badger and X-23 showed initials instead of their picture on the live site. Their image paths differed from the file names only in capital letters, which Windows ignores but GitHub Pages doesn't. X-23 now shares Honey Badger's pack photo, as the two files were identical.
+
+### Changed
+- Faster pages:
+  - Removed the Font Awesome script. No page used its icons, and it held up the first paint and fetched three more stylesheets.
+  - Replaced the 174KB Bootswatch theme with the few base styles and container rules the site uses (`frontend/src/base.css`), and dropped the `react-bootstrap` package. Every page was checked against the full theme and renders identically. The site stylesheet goes from 28KB to about 7KB compressed, and the unused Nunito Sans font is no longer downloaded.
+  - Google Fonts now load from a `<link>` with preconnect instead of a CSS `@import`, and the unused Barlow 500 weight is gone.
+  - Re-saved the 107 stored character photos as quality 85 JPEGs (the PNGs had no transparency). They went from 35MB to 6MB, about 56KB each instead of 330KB, at the same size.
+  - Deleted the unused `logo.png` (781KB).
+
 ## [3.14.3] - 2026-12-10
 
 ### Changed

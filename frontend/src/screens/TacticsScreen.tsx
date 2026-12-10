@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { useLoaderData, useLocation, useSearchParams } from "react-router";
-import { Container } from "react-bootstrap";
 import type { tacticsLoader } from "../data";
 import { isYes } from "../utils";
 import { oneOf } from "../roster";
@@ -37,7 +36,7 @@ const TacticsScreen = () => {
   const filtered = q || collection !== "all" || format !== "all";
 
   return (
-    <Container>
+    <div className="container">
       <div className="page-title">
         <h1>Team Tactics</h1>
         <p>
@@ -123,7 +122,7 @@ const TacticsScreen = () => {
       ) : (
         <TacticGrid cards={results} from={from} />
       )}
-    </Container>
+    </div>
   );
 };
 

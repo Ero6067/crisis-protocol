@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { Container } from "react-bootstrap";
 import ThemeToggle from "./ThemeToggle";
 
 const Header = () => {
@@ -31,7 +30,7 @@ const Header = () => {
 
   return (
     <header className="site-header" ref={ref}>
-      <Container className="site-header__inner">
+      <div className="container site-header__inner">
         <Link
           to="/"
           className="brand"
@@ -63,7 +62,7 @@ const Header = () => {
           </nav>
           <ThemeToggle />
         </div>
-      </Container>
+      </div>
     </header>
   );
 };

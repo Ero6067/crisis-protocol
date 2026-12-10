@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { Link, useLoaderData, useLocation, useParams } from "react-router";
-import { Container } from "react-bootstrap";
 import type { tacticsLoader } from "../data";
 import { isYes } from "../utils";
 import { tacticNeighbours } from "../tactics";
@@ -26,7 +25,7 @@ const TacticScreen = () => {
 
   if (!card) {
     return (
-      <Container>
+      <div className="container">
         <Link to="/tactics" className="back-link">
           ← Back to Team Tactics
         </Link>
@@ -34,14 +33,14 @@ const TacticScreen = () => {
           <h2>Card not found</h2>
           <p>No Team Tactic card has the ID “{id}”.</p>
         </div>
-      </Container>
+      </div>
     );
   }
 
   const owned = isYes(card.owned);
 
   return (
-    <Container>
+    <div className="container">
       <Link to={backTo} className="back-link">
         ← Back to Team Tactics
       </Link>
@@ -144,7 +143,7 @@ const TacticScreen = () => {
           </Link>
         )}
       </nav>
-    </Container>
+    </div>
   );
 };
 

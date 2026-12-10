@@ -49,7 +49,7 @@ It lists every released character (248 so far) with its pack, photo, stats, affi
 
 TypeScript throughout.
 
-- **Frontend:** React 19, React Router 7 and React Bootstrap, built with [Vite](https://vite.dev/).
+- **Frontend:** React 19 and React Router 7, built with [Vite](https://vite.dev/).
 - **Backend:** a small Node.js / Express API that serves the data while developing.
 - **Hosting:** GitHub Pages. The live site is static: the build includes the data as JSON files, so it needs no server.
 - **Checks:** [Vitest](https://vitest.dev/) for tests, and a GitHub Actions workflow that runs every check on each push.

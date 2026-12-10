@@ -6,7 +6,6 @@ import {
   useRouteError,
 } from "react-router";
 import { RouterProvider } from "react-router/dom";
-import { Container } from "react-bootstrap";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import HomeScreen from "./screens/HomeScreen";
@@ -47,12 +46,12 @@ const LoadError = () => {
   console.error(error);
   return (
     <Shell>
-      <Container>
+      <div className="container">
         <div className="empty-state panel" style={{ marginTop: "2rem" }}>
           <h2>Signal lost</h2>
           <p>Could not load characters. Is the backend running on port 5000?</p>
         </div>
-      </Container>
+      </div>
     </Shell>
   );
 };
@@ -62,12 +61,12 @@ const TacticsError = () => {
   const error = useRouteError();
   console.error(error);
   return (
-    <Container>
+    <div className="container">
       <div className="empty-state panel" style={{ marginTop: "2rem" }}>
         <h2>Signal lost</h2>
         <p>Could not load the Team Tactic cards. Is the backend running?</p>
       </div>
-    </Container>
+    </div>
   );
 };
 
@@ -76,12 +75,12 @@ const CrisisError = () => {
   const error = useRouteError();
   console.error(error);
   return (
-    <Container>
+    <div className="container">
       <div className="empty-state panel" style={{ marginTop: "2rem" }}>
         <h2>Signal lost</h2>
         <p>Could not load the Crisis Cards. Is the backend running?</p>
       </div>
-    </Container>
+    </div>
   );
 };
 

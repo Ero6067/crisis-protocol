@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { Link, useLoaderData, useLocation, useParams } from "react-router";
-import { Container } from "react-bootstrap";
 import type { crisisLoader } from "../data";
 import { isYes } from "../utils";
 import { crisisNeighbours } from "../crisis";
@@ -52,7 +51,7 @@ const CrisisScreen = () => {
 
   if (!card) {
     return (
-      <Container>
+      <div className="container">
         <Link to="/crisis" className="back-link">
           ← Back to Crisis Cards
         </Link>
@@ -60,7 +59,7 @@ const CrisisScreen = () => {
           <h2>Card not found</h2>
           <p>No Crisis Card has the ID “{id}”.</p>
         </div>
-      </Container>
+      </div>
     );
   }
 
@@ -68,7 +67,7 @@ const CrisisScreen = () => {
   const hasDetails = Boolean(card.setup);
 
   return (
-    <Container>
+    <div className="container">
       <Link to={backTo} className="back-link">
         ← Back to Crisis Cards
       </Link>
@@ -166,7 +165,7 @@ const CrisisScreen = () => {
           </Link>
         )}
       </nav>
-    </Container>
+    </div>
   );
 };
 
