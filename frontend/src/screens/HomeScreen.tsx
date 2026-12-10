@@ -31,6 +31,7 @@ const HomeScreen = () => {
   const q = params.get("q") || "";
   const affiliation = params.get("affiliation") || "";
   const collection = oneOf(params.get("collection"), COLLECTION_FILTERS, "all");
+  const leadership = params.get("leadership") === "yes";
   const sort = oneOf(params.get("sort"), SORTS, "expansion");
 
   const setParam = (key: string, value: string, fallback = "") => {
@@ -46,12 +47,17 @@ const HomeScreen = () => {
   );
 
   const results = useMemo(
-    () => filterRoster(characters, { q, affiliation, collection, sort }),
-    [characters, q, affiliation, collection, sort],
+    () =>
+      filterRoster(characters, { q, affiliation, collection, leadership, sort }),
+    [characters, q, affiliation, collection, leadership, sort],
   );
 
   const filtered =
-    q || affiliation || collection !== "all" || sort !== "expansion";
+    q ||
+    affiliation ||
+    collection !== "all" ||
+    leadership ||
+    sort !== "expansion";
   const [title, subtitle] = TITLES[collection];
   const from = location.pathname + location.search;
 
@@ -107,6 +113,18 @@ const HomeScreen = () => {
                   {f.label}
                 </option>
               ))}
+            </select>
+          </div>
+
+          <div className="field">
+            <label htmlFor="leadership">Leadership</label>
+            <select
+              id="leadership"
+              value={leadership ? "yes" : ""}
+              onChange={(e) => setParam("leadership", e.target.value)}
+            >
+              <option value="">Any character</option>
+              <option value="yes">Has a Leadership</option>
             </select>
           </div>
 

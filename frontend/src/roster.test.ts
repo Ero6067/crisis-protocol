@@ -7,7 +7,13 @@
 //
 // Run them with `npm test` in the frontend folder, or `npm test` at the project root.
 import { describe, it, expect } from "vitest";
-import { filterRoster, oneOf, SORTS, type RosterQuery } from "./roster";
+import {
+  filterRoster,
+  hasLeadership,
+  oneOf,
+  SORTS,
+  type RosterQuery,
+} from "./roster";
 import { makeCharacter } from "./test/makeCharacter";
 import realCharacters from "../../backend/data/characters.ts";
 import type { Character } from "../../shared/types";
@@ -17,6 +23,7 @@ const everything: RosterQuery = {
   q: "",
   affiliation: "",
   collection: "all",
+  leadership: false,
   sort: "expansion",
 };
 
@@ -126,6 +133,44 @@ describe("search", () => {
   });
 });
 
+describe("leadership filter", () => {
+  const leader = makeCharacter({
+    name: "Professor X",
+    superpowers: [
+      { name: "Mind Over Matter (Affiliation: X-Men)", type: "Leadership" },
+    ],
+  });
+  // Only the injured side of this one's card has a Leadership.
+  const injuredLeader = makeCharacter({
+    name: "Late Bloomer",
+    injured: {
+      superpowers: [{ name: "Rally (Affiliation: X-Men)", type: "Leadership" }],
+    },
+  });
+  const team = [storm, leader, injuredLeader, magneto];
+
+  it("keeps everyone when it's off", () => {
+    expect(names(team, { leadership: false })).toHaveLength(4);
+  });
+
+  it("keeps only characters with a Leadership ability when it's on", () => {
+    expect(names(team, { leadership: true, sort: "name" })).toEqual([
+      "Late Bloomer",
+      "Professor X",
+    ]);
+  });
+
+  it("counts a Leadership on the injured side", () => {
+    expect(hasLeadership(injuredLeader)).toBe(true);
+  });
+
+  it("doesn't count other superpower types", () => {
+    // Storm has an Active superpower and Magneto the default Passive one.
+    expect(hasLeadership(storm)).toBe(false);
+    expect(hasLeadership(magneto)).toBe(false);
+  });
+});
+
 describe("combining filters", () => {
   it("only keeps characters that pass every filter", () => {
     // Both X-Men are owned, but only Cyclops is unpainted.
@@ -230,5 +275,15 @@ describe("with the real roster", () => {
 
   it("painted plus unpainted adds up to owned", () => {
     expect(count("painted") + count("unpainted")).toBe(count("owned"));
+  });
+
+  it("the Leadership filter finds some characters, all with a Leadership", () => {
+    const leaders = filterRoster(realCharacters, {
+      ...everything,
+      leadership: true,
+    });
+    expect(leaders.length).toBeGreaterThan(0);
+    expect(leaders.length).toBeLessThan(realCharacters.length);
+    expect(leaders.every(hasLeadership)).toBe(true);
   });
 });

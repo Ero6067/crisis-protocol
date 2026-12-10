@@ -14,7 +14,7 @@ It lists every released character (248 so far) with its pack, photo, stats, affi
 **Roster**
 
 - Search by name, alias, pack code or superpower.
-- Filter by affiliation or collection status, and sort by release order, name or Threat.
+- Filter by affiliation, collection status or whether a character has a Leadership ability, and sort by release order, name or Threat.
 - Switch between photo tiles and a compact list. The app remembers your choice.
 - Filters are kept in the address bar, so a filtered view can be bookmarked, and "Back to roster" returns to the same list.
 - Header tabs jump straight to **My Collection** and the **Wishlist** (not owned yet). The Collection filter can also show owned models that aren't painted yet.

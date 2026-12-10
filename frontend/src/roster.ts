@@ -43,6 +43,12 @@ export const SORTS: Record<
   },
 };
 
+/** True if the character has a Leadership ability, on either side of its stat card. */
+export const hasLeadership = (c: Character): boolean =>
+  [...c.superpowers, ...(c.injured?.superpowers ?? [])].some(
+    (p) => p.type === "Leadership",
+  );
+
 /** Reads a URL parameter as one of a fixed set of keys, falling back when it's missing or unknown. */
 export const oneOf = <K extends string>(
   value: string | null,
@@ -57,18 +63,21 @@ export interface RosterQuery {
   /** Only characters with this affiliation; '' for all. */
   affiliation: string;
   collection: CollectionKey;
+  /** Only characters with a Leadership ability. */
+  leadership: boolean;
   sort: SortKey;
 }
 
 /** The characters that match a query, in the chosen order. Doesn't change the list it's given. */
 export const filterRoster = (
   characters: Character[],
-  { q, affiliation, collection, sort }: RosterQuery,
+  { q, affiliation, collection, leadership, sort }: RosterQuery,
 ): Character[] => {
   const needle = q.trim().toLowerCase();
   return characters
     .filter(COLLECTION_FILTERS[collection].test)
     .filter((c) => !affiliation || c.affiliation.includes(affiliation))
+    .filter((c) => !leadership || hasLeadership(c))
     .filter((c) => {
       if (!needle) return true;
       const hay = [

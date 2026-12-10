@@ -8,6 +8,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.11.0] - 2026-12-10
+
+### Added
+- A Leadership filter on the roster. Choose "Has a Leadership" to show only characters with a Leadership ability (55 of the 248 today). It works with the other filters, is kept in the address bar as `?leadership=yes`, and is reset by Clear filters.
+  - A Leadership that appears only on the injured side of a card counts too.
+- Tests for the Leadership filter, including a check over the real roster.
+
 ## [3.10.0] - 2026-12-10
 
 ### Added
