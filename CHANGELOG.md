@@ -8,6 +8,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.8.0] - 2026-12-10
+
+### Added
+- Effect text for 374 more Team Tactic cards, read from their card images in the Cerebro list builder. With the 37 from AMG's documents, 410 of the 418 cards now have their text. These cards are marked `source: 'Cerebro card image'`, and their page says the text was read from the card's image.
+  - Their affiliation and Active or Reactive timing are now the ones printed on the card, which replace Cerebro's list tags where they differ. Cerebro's image of Mothership shows Reactive, matching AMG's documents, though its list tags it Active.
+  - Icons are written as words, as on the AMG cards: power, damage, Range, Short / Medium / Long, the attack types (Physical, Energy, Mystic), the dice results (Critical, Wild, Hit, Block, Failure), Threat Value and Size.
+  - Attacks a card grants are summarised like the AMG cards, e.g. Enough! (Mystic, Range –, Strength 3, Power 0), followed by their rules as bullet points. Superpowers and Leadership abilities a card grants are listed the same way, with their type.
+  - Cards with two ways to play (e.g. Mission Objective, Trust No One But Yourself) show the second after "Reactive:" or "Active:". Cards played as an action start with "Active: Action."
+  - Doomed Prophecy, which had no text because its icons don't survive in AMG's PDF, now has its text from the card image.
+- 8 cards still have no text, because Cerebro doesn't list them: Hawkeyes, Nega Wedding Rings, The Next Generation, Overdrive, Primordial Destiny, Secret Origins, Star Portal Combo and Storied Legacy.
+
+### Known issues
+- Some card images are small, blurry photos, or have tiny icons. These readings are best guesses and worth checking against a printed card:
+  - Doomed Prophecy: the attack type icons are read as Physical.
+  - Efficient Machines: Block results are read as counting as Wild results.
+  - Lovable Misfits: the third dice icon is read as Hit.
+  - Practice Round: a blurry photo; read as "no Critical results" and "including Failure results".
+  - Scientific Method, Scrap Metal, Sinister Traps, Service to Anubis, Unfinished Business, The Ultimates and Veterans of the Annihilation War: small dice icons, told apart by shape.
+
 ## [3.7.0] - 2026-12-10
 
 ### Added

@@ -15,9 +15,11 @@ interface LocationState {
 const sourceNote = (t: TacticCard) =>
   t.source === "Cerebro"
     ? "Details from the Cerebro list builder, which doesn't include card text."
-    : t.source
-      ? `Details from AMG's ${t.source} card document.`
-      : null;
+    : t.source === "Cerebro card image"
+      ? "Text read from the card's image in the Cerebro list builder."
+      : t.source
+        ? `Details from AMG's ${t.source} card document.`
+        : null;
 
 // One Team Tactic card: owned status, format, timing, who can play it and what it does.
 // Previous / Next step through the cards in name order, like the Team Tactics page.

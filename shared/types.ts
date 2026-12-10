@@ -120,6 +120,6 @@ export interface TacticCard {
   text?: string;
   /** Pack code the card comes in, e.g. CP23. */
   pack?: string;
-  /** Where the details come from: an AMG document such as "August 2026", or "Cerebro" (the fan builder, which has no card text). */
+  /** Where the details come from: an AMG document such as "August 2026", or "Cerebro" (the fan builder's card list, which has no text), or "Cerebro card image" (text read from its card image). */
   source?: string;
 }
