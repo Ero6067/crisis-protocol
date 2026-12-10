@@ -17,6 +17,7 @@
   --hero-red: #e8232f;
   --hero-red-dark: #a3121b;
   --threat: #ffc93c;
+  --power: #5b6cff; /* power costs, on attacks and superpowers */
   --injured: #f28c38; /* the orange of a stat card's injured side */
   --owned: #4ade80;
   --painted: #f472b6;
@@ -24,6 +25,11 @@
   --physical: #ff6b4a;
   --energy: #38c6f4;
   --mystic: #b98cff;
+
+  --power-active: #ff4d5e;
+  --power-reactive: #3ee0b5;
+  --power-passive: #9aa6c4;
+  --power-leadership: #ffd75e;
 
   --cut: 14px; /* size of the clipped panel corners */
   --font-display: "Bebas Neue", "Impact", "Arial Narrow", sans-serif;
@@ -1133,7 +1139,7 @@ a.chip:hover {
 }
 
 .attack__num--power dd {
-  color: var(--threat);
+  color: var(--power);
 }
 
 .attack ul,
@@ -1146,11 +1152,50 @@ a.chip:hover {
   padding-left: 1.1rem;
 }
 
+/* Superpowers: each type has its own colour and symbol, so a quick scan
+   tells Active from Reactive, Passive and Leadership. */
 .power {
-  background: var(--ink);
-  border-left: 4px solid var(--hero-red-dark);
+  --power-type: var(--muted);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--power-type) 12%, var(--ink)),
+    var(--ink) 55%
+  );
+  border-left: 4px solid var(--power-type);
   padding: 0.55rem 0.8rem;
   margin-bottom: 0.55rem;
+}
+
+.power--active {
+  --power-type: var(--power-active);
+}
+
+.power--reactive {
+  --power-type: var(--power-reactive);
+}
+
+.power--passive {
+  --power-type: var(--power-passive);
+}
+
+.power--leadership {
+  --power-type: var(--power-leadership);
+}
+
+.power__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Badge on its own line above the name, so every badge lines up down the list. */
+.power__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  min-width: 0;
 }
 
 .power__name {
@@ -1159,13 +1204,64 @@ a.chip:hover {
   letter-spacing: 0.04em;
 }
 
-.power__tag {
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
+/* Type badge: a solid block in the type's colour, always in the same spot. */
+.power__type {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 6.9rem;
+  padding: 0.2rem 0.5rem 0.1rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  background: var(--power-type);
+  color: var(--ink);
+}
+
+.power__icon {
+  font-size: 0.75em;
+  line-height: 1;
+  transform: translateY(-0.05em);
+}
+
+/* Passive is always on, so it gets an outline instead of a solid block. */
+.power--passive .power__type {
+  background: transparent;
+  color: var(--power-type);
+  box-shadow: inset 0 0 0 1px var(--power-type);
+}
+
+/* Cost: a box like an attack's Power cell. */
+.power__cost {
+  flex: none;
+  margin: 0;
+  min-width: 4.2rem;
+  padding: 0.25rem 0.6rem 0.3rem;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--power);
+}
+
+.power__cost dt {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
   color: var(--muted);
-  margin-left: 0.5rem;
+}
+
+.power__cost dd {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--power);
 }
 
 .type-physical {

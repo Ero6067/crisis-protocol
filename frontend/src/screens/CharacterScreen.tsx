@@ -17,12 +17,21 @@ import type {
   Character,
   Defence,
   Statistics,
+  SuperpowerType,
 } from "../../../shared/types";
 
 const SIDES: Side[] = ["healthy", "injured"];
 
 // CSS class suffix for an attack type, e.g. "Physical" -> "physical".
 const typeClass = (type: AttackType) => type.toLowerCase();
+
+// A small symbol per superpower type, so they can be told apart at a glance.
+const POWER_ICONS: Record<SuperpowerType, string> = {
+  Active: "▶", // ▶ used on your own activation
+  Reactive: "↺", // ↺ triggers in response to something
+  Passive: "●", // ● always on
+  Leadership: "★", // ★ team leader
+};
 
 interface Neighbours {
   character?: Character;
@@ -303,12 +312,27 @@ const CharacterScreen = () => {
                 )}
               </h2>
               {powers.map((p) => (
-                <div key={p.name} className="power">
-                  <span className="power__name">{p.name}</span>
-                  <span className="power__tag">{p.type}</span>
-                  {p.cost !== undefined && (
-                    <span className="power__tag">Cost {p.cost}</span>
-                  )}
+                <div
+                  key={p.name}
+                  className={`power power--${p.type.toLowerCase()}`}
+                >
+                  <div className="power__top">
+                    <div className="power__head">
+                      <span className="power__type">
+                        <span className="power__icon" aria-hidden="true">
+                          {POWER_ICONS[p.type]}
+                        </span>
+                        {p.type}
+                      </span>
+                      <span className="power__name">{p.name}</span>
+                    </div>
+                    {p.cost !== undefined && (
+                      <dl className="power__cost">
+                        <dt>Power</dt>
+                        <dd>{p.cost}</dd>
+                      </dl>
+                    )}
+                  </div>
                   {p.text && <p>{p.text}</p>}
                 </div>
               ))}

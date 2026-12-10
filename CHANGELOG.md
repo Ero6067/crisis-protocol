@@ -8,6 +8,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.5.0] - 2026-12-09
+
+### Added
+- A `LICENSE` file with the MIT License (copyright Ero6067). The README's License section says it covers the project's own code, not Marvel: Crisis Protocol's characters, card text or artwork.
+
+### Changed
+- Superpowers on the character page are colour-coded by type, so they are easy to tell apart when scanning: **Active** red ▶, **Reactive** teal ↺, **Leadership** gold ★, and **Passive** an outlined grey ●. Each one has a type badge above its name, a left edge and a faint background in that colour.
+- A superpower's cost now shows in a **Power** box on the right instead of a small grey "Cost" label, matching the Power cell on attacks.
+- Power costs, on attacks and superpowers, are now an electric blue with their own `--power` colour. They used to share Threat's yellow, which now belongs to Threat and Leadership.
+- README brought up to date: a Features section (search, filters, tiles / list view, collection tabs, the healthy / injured switch and the colour-coded attacks and superpowers), the tech versions, a table of npm commands, the API routes, a project layout, and how much of the data is complete (230 characters with full stats, 18 stubs).
+
 ## [3.4.0] - 2026-12-08
 
 ### Added
