@@ -1,8 +1,9 @@
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
 import { useSearchParams, useLocation } from "react-router";
 import { Container } from "react-bootstrap";
 import Character from "../components/Character";
 import RosterList from "../components/RosterList";
+import ViewToggle, { useSavedView } from "../components/ViewToggle";
 import { useCharacters } from "../data";
 import { shownAffiliations } from "../utils";
 import {
@@ -13,32 +14,16 @@ import {
   type CollectionKey,
 } from "../roster";
 
-type View = "tiles" | "list";
-
 const TITLES: Record<CollectionKey, [title: string, subtitle: string]> = {
   all: ["Roster", "Every released character"],
   owned: ["My Collection", "Miniatures on your shelf"],
   painted: ["Painted", "Table-ready and looking good"],
-  unpainted: ["Paint Queue", "Owned but still grey plastic"],
+  unpainted: ["Unpainted", "Owned but still grey plastic"],
   wanted: ["Wishlist", "Characters you don't own yet"],
 };
 
-// Tiles or list. The choice is remembered in the browser between visits.
-const VIEWS: { key: View; label: string }[] = [
-  { key: "tiles", label: "Tiles" },
-  { key: "list", label: "List" },
-];
-const VIEW_KEY = "roster-view";
-const savedView = (): View => {
-  try {
-    return localStorage.getItem(VIEW_KEY) === "list" ? "list" : "tiles";
-  } catch {
-    return "tiles";
-  }
-};
-
 const HomeScreen = () => {
-  const [view, setView] = useState<View>(savedView);
+  const [view, chooseView] = useSavedView("roster-view");
   const characters = useCharacters();
   const [params, setParams] = useSearchParams();
   const location = useLocation();
@@ -47,15 +32,6 @@ const HomeScreen = () => {
   const affiliation = params.get("affiliation") || "";
   const collection = oneOf(params.get("collection"), COLLECTION_FILTERS, "all");
   const sort = oneOf(params.get("sort"), SORTS, "expansion");
-
-  const chooseView = (next: View) => {
-    setView(next);
-    try {
-      localStorage.setItem(VIEW_KEY, next);
-    } catch {
-      // storage blocked (e.g. private mode): the choice just isn't remembered
-    }
-  };
 
   const setParam = (key: string, value: string, fallback = "") => {
     const next = new URLSearchParams(params);
@@ -167,23 +143,11 @@ const HomeScreen = () => {
                 Clear filters
               </button>
             )}
-            <div
-              className="view-toggle"
-              role="group"
-              aria-label="Roster layout"
-            >
-              {VIEWS.map((v) => (
-                <button
-                  key={v.key}
-                  type="button"
-                  className="view-toggle__btn"
-                  aria-pressed={view === v.key}
-                  onClick={() => chooseView(v.key)}
-                >
-                  {v.label}
-                </button>
-              ))}
-            </div>
+            <ViewToggle
+              view={view}
+              onChange={chooseView}
+              label="Roster layout"
+            />
           </div>
         </div>
 

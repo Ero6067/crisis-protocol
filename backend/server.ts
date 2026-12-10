@@ -1,6 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
 import characters from "./data/characters.ts";
+import tactics from "./data/tactics.ts";
 
 dotenv.config();
 
@@ -23,6 +24,10 @@ app.get("/api/characters/:id", (req, res) => {
     return;
   }
   res.json(character);
+});
+
+app.get("/api/tactics", (_req, res) => {
+  res.json(tactics);
 });
 
 const PORT = Number(process.env.PORT) || 5000;

@@ -8,6 +8,33 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.6.0] - 2026-12-09
+
+### Added
+- A **Team Tactics** tab listing every Team Tactic card: 418 in all. Each card shows whether it's owned and whether it's legal in the Standard format or **Extended only**. Search by name, and filter by owned status and format; filters are kept in the address bar, like the roster.
+- A **Tiles / List** switch on Team Tactics, like the roster's. Tiles are cut-corner cards with a blue top edge for Standard or grey for Extended only, and a green edge when owned. The choice is remembered separately from the roster's.
+- `backend/data/tactics.ts` holds the cards, served at `/api/tactics`. Names come from AMG's Formats document (effective 1 December 2026), which lists the 371 cards legal in Standard, plus 47 older cards that have rotated out: 26 from the Marvel: Crisis Protocol Wiki and 21 more from the Cerebro builder. Every card starts as not owned.
+  - Fixed two names that lost their accent when read from the PDF (Protegé, Séance), and AMG's typo "Unfinished Buisness" is spelt Business.
+- Card details for 37 cards: the affiliation printed on the card, whether it's **Active** or **Reactive**, and what it does. They come from every AMG document that reprints tactic cards: the 2022 updated tactics, the 2024 errata, the February, May and November 2025 updates, and the August 2026 updates. Where a card appears more than once, the newest version is used, and each card records which document its details come from.
+  - Card icons are written as words, like the character cards: power, Range, damage, and the attack types.
+  - Doomed Prophecy has its affiliation and timing but no text, because its attack-type icons don't survive in AMG's 2022 PDF.
+  - Attacks granted by cards are summarised in the text, e.g. Magnetic Crush (Physical, Range 4, Strength 6, Power 0).
+  - The other cards don't appear in any of AMG's documents.
+- Affiliation, required characters, timing and pack for 373 more cards, from the [Cerebro](https://cerebromcp.com/) fan builder (marked `source: 'Cerebro'`). Cerebro doesn't publish card text, so these cards have no effect yet.
+  - Cards for named characters show who can play them, e.g. "Doctor Strange or Wong". Generic cards with neither are marked Unaffiliated.
+  - Cerebro is only used to fill blanks. It disagrees with AMG on three timings (Asteroid M, Mothership and Pentagram of Farallah are Reactive in AMG's documents, Active in Cerebro); AMG's are kept.
+  - 8 cards aren't in Cerebro and are still blank: Hawkeyes, Nega Wedding Rings, The Next Generation, Overdrive, Primordial Destiny, Secret Origins, Star Portal Combo and Storied Legacy. Rhino in a China Shop and Uneasy Allies have no timing.
+- Active and Reactive badges on tactic cards, in the same red ▶ and teal ↺ as superpowers.
+- Search on Team Tactics also matches a card's affiliation, characters, pack and effect, e.g. "Wakanda" or "objective token".
+- A page for each Team Tactic card, opened by clicking its tile or its name in the list, like the character pages. It shows owned status, format, timing, affiliation, the characters it names, pack and the full effect, with where the details came from. Affiliation links back to Team Tactics searched for it, **Back to Team Tactics** keeps your search and filters, and Previous / Next step through the cards in name order.
+- Tiles and the list stay short: name, timing, affiliation, characters and pack only. The effect is on the card's page.
+- `npm run check:data` now also checks the tactic cards for repeated ids or names.
+- The Tiles / List switch is now a shared component (`ViewToggle.tsx`) used by both pages.
+- 16 tests for the Team Tactics search, filters and the card page's Previous / Next (59 in all).
+
+### Removed
+- The **Paint Queue** header tab. The roster's Collection filter can still show "Owned, not painted", now titled "Unpainted".
+
 ## [3.5.1] - 2026-12-09
 
 ### Changed

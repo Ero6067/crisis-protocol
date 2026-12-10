@@ -27,8 +27,8 @@ npm test
 You'll see something like:
 
 ```
- Test Files  2 passed (2)
-      Tests  43 passed (43)
+ Test Files  3 passed (3)
+      Tests  59 passed (59)
 ```
 
 While you're changing code, watch mode reruns the tests every time you save a file:
@@ -44,10 +44,10 @@ Press `q` to stop it.
 
 ## When a test fails
 
-Vitest shows which test failed, what it expected and what it got. For example, if the Paint Queue filter forgot to check that a character is owned:
+Vitest shows which test failed, what it expected and what it got. For example, if the unpainted filter forgot to check that a character is owned:
 
 ```
-FAIL  src/roster.test.ts > collection filters > 'unpainted' (the Paint Queue) keeps owned characters that aren't painted
+FAIL  src/roster.test.ts > collection filters > 'unpainted' keeps owned characters that aren't painted
 
 - Expected
 + Received
@@ -58,7 +58,7 @@ FAIL  src/roster.test.ts > collection filters > 'unpainted' (the Paint Queue) ke
   ]
 ```
 
-Lines starting with `-` are what the test expected, and lines starting with `+` are what the code actually returned. Here Magneto appeared in the Paint Queue even though you don't own him.
+Lines starting with `-` are what the test expected, and lines starting with `+` are what the code actually returned. Here Magneto appeared as unpainted even though you don't own him.
 
 A failing test means one of two things:
 
@@ -75,11 +75,13 @@ Never "fix" a failing test by deleting it unless the behaviour it checks no long
 | `frontend/src/roster.test.ts` | Tests for `roster.ts`. |
 | `frontend/src/cardSide.ts` | Works out what a stat card shows on its healthy or injured side. |
 | `frontend/src/cardSide.test.ts` | Tests for `cardSide.ts`. |
+| `frontend/src/tactics.ts` | The Team Tactics search and filters, and each card page's Previous / Next. |
+| `frontend/src/tactics.test.ts` | Tests for `tactics.ts`. |
 | `frontend/src/test/makeCharacter.ts` | A helper that builds a fake character for tests. |
 
 Test files sit next to the code they test and end in `.test.ts`. Vitest finds them automatically.
 
-The logic lives in its own files, separate from the React screens, on purpose. A plain function that takes data in and returns data out is easy to test: no browser, no server, no clicking. The screens (`HomeScreen.tsx` and `CharacterScreen.tsx`) just call these functions and display the result.
+The logic lives in its own files, separate from the React screens, on purpose. A plain function that takes data in and returns data out is easy to test: no browser, no server, no clicking. The screens (such as `HomeScreen.tsx`, `CharacterScreen.tsx` and `TacticScreen.tsx`) just call these functions and display the result.
 
 ## How a test file is built
 
@@ -114,7 +116,7 @@ const magneto = makeCharacter({ name: "Magneto", owned: "no" });
 
 Everything else (stats, attacks, pack code and so on) gets a sensible default. This keeps each test short and makes it obvious which fields the test is about.
 
-Most tests use small, made-up rosters rather than the real data, because the real data changes as you add characters and update your collection. A test that said "the Paint Queue has 100 characters" would break every time you painted a model. A few tests at the end of `roster.test.ts` do use the real roster, but only check things that should always be true, such as "painted plus Paint Queue equals owned".
+Most tests use small, made-up rosters rather than the real data, because the real data changes as you add characters and update your collection. A test that said "100 characters are unpainted" would break every time you painted a model. A few tests at the end of `roster.test.ts` do use the real roster, but only check things that should always be true, such as "painted plus unpainted equals owned".
 
 ## Adding a test
 

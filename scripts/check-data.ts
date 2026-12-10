@@ -1,8 +1,10 @@
-// Checks backend/data/characters.ts for values TypeScript can't catch on its own:
-// numbers out of range, repeated ids or names, stubs with stats, and similar mistakes.
-// The shape of each entry (field names and types) is checked by `npm run typecheck`.
+// Checks backend/data/characters.ts and tactics.ts for values TypeScript can't catch
+// on its own: numbers out of range, repeated ids or names, stubs with stats, and
+// similar mistakes. The shape of each entry (field names and types) is checked by
+// `npm run typecheck`.
 // Run with `npm run check:data`. Exits with code 1 and lists every problem it finds.
 import characters from "../backend/data/characters.ts";
+import tactics from "../backend/data/tactics.ts";
 import type {
   Attack,
   Defence,
@@ -144,14 +146,30 @@ for (const c of characters) {
   }
 }
 
+// Team Tactic cards: ids and names must be unique, and every card needs a name.
+const tacticIds = new Set<string>();
+const tacticNames = new Set<string>();
+for (const t of tactics) {
+  const w = `tactic ${t.index}`;
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.index))
+    fail(w, "id should be lowercase words joined by hyphens");
+  if (tacticIds.has(t.index)) fail(w, "id used twice");
+  tacticIds.add(t.index);
+  if (!isText(t.name)) fail(w, "name missing");
+  const key = t.name.toLowerCase();
+  if (tacticNames.has(key)) fail(w, `name "${t.name}" used twice`);
+  tacticNames.add(key);
+  if (t.text !== undefined && !isText(t.text)) fail(w, "text is empty");
+}
+
 const stubs = characters.filter((c) => c.dataStatus === "stub").length;
 if (problems.length) {
   console.error(
-    `Found ${problems.length} problem(s) in ${characters.length} characters:\n`,
+    `Found ${problems.length} problem(s) in ${characters.length} characters and ${tactics.length} tactic cards:\n`,
   );
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }
 console.log(
-  `All ${characters.length} characters look good (${stubs} still waiting for stat cards).`,
+  `All ${characters.length} characters (${stubs} still waiting for stat cards) and ${tactics.length} tactic cards look good.`,
 );

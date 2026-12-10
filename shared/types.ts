@@ -99,3 +99,27 @@ export interface Character {
   /** 'stub' marks a character still waiting for its stat card. */
   dataStatus?: "stub";
 }
+
+/** When a Team Tactic card is played. */
+export type TacticTiming = "Active" | "Reactive";
+
+/** A Team Tactic card. Rules details are optional until they're entered. */
+export interface TacticCard {
+  /** Unique id, also used in URLs. */
+  index: string;
+  name: string;
+  /** Legal in the Standard format. Cards that rotated out are still legal in Extended. */
+  standard: boolean;
+  owned: YesNo;
+  /** The affiliation printed at the top of the card, e.g. "Black Order" or "Unaffiliated". */
+  affiliation?: string;
+  /** Characters the card names, e.g. "Doctor Strange or Wong". Character cards have no affiliation. */
+  characters?: string;
+  timing?: TacticTiming;
+  /** What the card does: when it can be played and its effect. Icons are written as words (power, Range, damage). */
+  text?: string;
+  /** Pack code the card comes in, e.g. CP23. */
+  pack?: string;
+  /** Where the details come from: an AMG document such as "August 2026", or "Cerebro" (the fan builder, which has no card text). */
+  source?: string;
+}

@@ -11,7 +11,9 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import HomeScreen from "./screens/HomeScreen";
 import CharacterScreen from "./screens/CharacterScreen";
-import { charactersLoader } from "./data";
+import TacticsScreen from "./screens/TacticsScreen";
+import TacticScreen from "./screens/TacticScreen";
+import { charactersLoader, tacticsLoader } from "./data";
 
 // Header and footer around every page.
 const Shell = ({ children }: { children: ReactNode }) => (
@@ -53,6 +55,20 @@ const LoadError = () => {
   );
 };
 
+// Shown in place of the Team Tactics page when its cards can't be loaded.
+const TacticsError = () => {
+  const error = useRouteError();
+  console.error(error);
+  return (
+    <Container>
+      <div className="empty-state panel" style={{ marginTop: "2rem" }}>
+        <h2>Signal lost</h2>
+        <p>Could not load the Team Tactic cards. Is the backend running?</p>
+      </div>
+    </Container>
+  );
+};
+
 const router = createBrowserRouter([
   {
     id: "root",
@@ -66,6 +82,18 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <HomeScreen /> },
       { path: "character/:id", element: <CharacterScreen /> },
+      {
+        path: "tactics",
+        element: <TacticsScreen />,
+        loader: tacticsLoader,
+        errorElement: <TacticsError />,
+      },
+      {
+        path: "tactics/:id",
+        element: <TacticScreen />,
+        loader: tacticsLoader,
+        errorElement: <TacticsError />,
+      },
     ],
   },
 ]);

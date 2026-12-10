@@ -71,7 +71,7 @@ describe("collection filters", () => {
     expect(names(roster, { collection: "painted" })).toEqual(["Storm"]);
   });
 
-  it("'unpainted' (the Paint Queue) keeps owned characters that aren't painted", () => {
+  it("'unpainted' keeps owned characters that aren't painted", () => {
     expect(names(roster, { collection: "unpainted" })).toEqual(["Cyclops"]);
   });
 
@@ -228,7 +228,7 @@ describe("with the real roster", () => {
     expect(count("owned") + count("wanted")).toBe(count("all"));
   });
 
-  it("painted plus Paint Queue adds up to owned", () => {
+  it("painted plus unpainted adds up to owned", () => {
     expect(count("painted") + count("unpainted")).toBe(count("owned"));
   });
 });
