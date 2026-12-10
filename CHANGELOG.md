@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.15.1] - 2026-12-10
+
+### Fixed
+- In the Crisis Cards list, the "Extended only" tag was taller than the Extract / Secure badge beside it and sat a little lower, and on long names it wrapped onto a line of its own. It's now the badge's size, lines up with it, and the two wrap together.
+- The Extract / Secure badge and the Extended only tag on Crisis Cards had less space above their letters than below. The letters are now centred, with the boxes the same size as before.
+
 ## [3.15.0] - 2026-12-10
 
 ### Fixed

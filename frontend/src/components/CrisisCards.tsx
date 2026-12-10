@@ -95,8 +95,11 @@ export const CrisisList = ({ cards, from }: ListProps) => (
                 <Link to={`/crisis/${c.index}`} state={{ from }}>
                   {c.name}
                 </Link>{" "}
-                <CrisisTypeBadge type={c.type} />{" "}
-                {!c.standard && <FormatTag standard={false} />}
+                {/* The badge and tag wrap together, so they stay side by side. */}
+                <span className="crisis-list__tags">
+                  <CrisisTypeBadge type={c.type} />
+                  {!c.standard && <FormatTag standard={false} />}
+                </span>
               </span>
               {c.pack && <span className="tactic-list__meta">{c.pack}</span>}
             </th>

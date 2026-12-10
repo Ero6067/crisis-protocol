@@ -849,11 +849,22 @@ h3,
   white-space: nowrap;
 }
 
-/* On Crisis Card tiles the Extended only tag sits beside the type badge, so it takes the badge's size. */
-.crisis-tile .tactic-tile__top .format-tag {
+/* In the Crisis Cards list, the type badge and Extended only tag stay together on one line. */
+.crisis-list__tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* On Crisis Card tiles and in the list the Extended only tag sits beside the type badge,
+   so it takes the badge's size. */
+.crisis-tile .tactic-tile__top .format-tag,
+.crisis-list__tags .format-tag {
   font-size: 0.85rem;
   letter-spacing: 0.08em;
-  padding: 0.2rem 0.45rem 0.1rem;
+  padding: 0.26rem 0.45rem 0.04rem;
 }
 
 .crisis-list__threat {
@@ -865,7 +876,9 @@ h3,
 .crisis-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.2rem 0.45rem 0.1rem;
+  /* More padding on top than below: Bebas Neue draws its capitals high in the line,
+     so this centres the letters in the box. */
+  padding: 0.26rem 0.45rem 0.04rem;
   font-family: var(--font-display);
   font-size: 0.85rem;
   letter-spacing: 0.08em;
