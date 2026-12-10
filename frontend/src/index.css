@@ -755,8 +755,9 @@ h3,
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  /* More padding on top: Bebas Neue sits high in its line box. */
-  padding: 0.23rem 0.45rem 0.07rem;
+  /* More padding on top: Bebas Neue sits high in its line box. Measured on
+     the real list rows at actual size. */
+  padding: 0.26rem 0.45rem 0.04rem;
   font-family: var(--font-display);
   font-size: 0.85rem;
   letter-spacing: 0.08em;
@@ -865,7 +866,7 @@ h3,
 .crisis-list__tags .format-tag {
   font-size: 0.85rem;
   letter-spacing: 0.08em;
-  padding: 0.23rem 0.45rem 0.07rem;
+  padding: 0.26rem 0.45rem 0.04rem;
 }
 
 .crisis-list__threat {
@@ -878,7 +879,7 @@ h3,
   display: inline-flex;
   align-items: center;
   /* More padding on top: Bebas Neue sits high in its line box. */
-  padding: 0.23rem 0.45rem 0.07rem;
+  padding: 0.26rem 0.45rem 0.04rem;
   font-family: var(--font-display);
   font-size: 0.85rem;
   letter-spacing: 0.08em;
@@ -1418,7 +1419,7 @@ a.chip:hover {
   font-size: 0.95rem;
   letter-spacing: 0.06em;
   line-height: 1;
-  padding: 0.16rem 0.5rem 0.21rem;
+  padding: 0.25rem 0.5rem 0.12rem;
   background: var(--injured);
   color: var(--ink);
 }

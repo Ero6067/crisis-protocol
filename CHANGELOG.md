@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.15.3] - 2026-12-10
+
+### Fixed
+- The Extract / Secure badges in the Crisis Cards list and the Active / Reactive badges in the Team Tactics list still sat about 1px high. 3.15.2 was measured on a zoomed-in copy, which rounds differently from the page itself. These are now measured on the real list rows at actual size, and the letters sit centred.
+- The Injured tag on character pages is back to its earlier padding. It uses the heading font, which the 3.15.2 test copy did not, so that change had moved it off centre.
+
 ## [3.15.2] - 2026-12-10
 
 ### Fixed
