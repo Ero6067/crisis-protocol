@@ -69,34 +69,40 @@ const TacticsError = () => {
   );
 };
 
-const router = createBrowserRouter([
+const router = createBrowserRouter(
+  [
+    {
+      id: "root",
+      path: "/",
+      element: <Layout />,
+      loader: charactersLoader,
+      // The list never changes while the app is open, so don't reload it on every navigation.
+      shouldRevalidate: () => false,
+      hydrateFallbackElement: <Loading />,
+      errorElement: <LoadError />,
+      children: [
+        { index: true, element: <HomeScreen /> },
+        { path: "character/:id", element: <CharacterScreen /> },
+        {
+          path: "tactics",
+          element: <TacticsScreen />,
+          loader: tacticsLoader,
+          errorElement: <TacticsError />,
+        },
+        {
+          path: "tactics/:id",
+          element: <TacticScreen />,
+          loader: tacticsLoader,
+          errorElement: <TacticsError />,
+        },
+      ],
+    },
+  ],
   {
-    id: "root",
-    path: "/",
-    element: <Layout />,
-    loader: charactersLoader,
-    // The list never changes while the app is open, so don't reload it on every navigation.
-    shouldRevalidate: () => false,
-    hydrateFallbackElement: <Loading />,
-    errorElement: <LoadError />,
-    children: [
-      { index: true, element: <HomeScreen /> },
-      { path: "character/:id", element: <CharacterScreen /> },
-      {
-        path: "tactics",
-        element: <TacticsScreen />,
-        loader: tacticsLoader,
-        errorElement: <TacticsError />,
-      },
-      {
-        path: "tactics/:id",
-        element: <TacticScreen />,
-        loader: tacticsLoader,
-        errorElement: <TacticsError />,
-      },
-    ],
+    // "/crisis-protocol/" on GitHub Pages, "/" in development.
+    basename: import.meta.env.BASE_URL,
   },
-]);
+);
 
 const App = () => <RouterProvider router={router} />;
 

@@ -1,0 +1,57 @@
+# Publishes the app to GitHub Pages (https://ero6067.github.io/crisis-protocol/) on every push to main.
+# The site is static: the build includes the character and tactic data as JSON, so no server is needed.
+# Needs Settings → Pages → Source set to "GitHub Actions" (once).
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Lets you rerun it by hand from the Actions tab.
+  workflow_dispatch:
+
+# Allowed to publish to Pages, and nothing else.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deploy at a time; a newer push replaces one that hasn't started yet.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci --prefix frontend
+
+      - name: Build the site
+        run: npm run build --prefix frontend
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: frontend/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

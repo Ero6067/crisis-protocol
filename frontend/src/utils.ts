@@ -50,9 +50,9 @@ export const initials = (name: string): string =>
     .join("")
     .toUpperCase();
 
-// Local images live in /public ("images/home/..."); linked images are full URLs.
+// Local images live in /public ("images/home/..."), under the site's base path; linked images are full URLs.
 export const imageSrc = (c: Character): string => {
   if (!c.image) return "";
   if (/^https?:\/\//i.test(c.image)) return c.image;
-  return `/${c.image.replace(/^\/+/, "")}`;
+  return `${import.meta.env.BASE_URL}${c.image.replace(/^\/+/, "")}`;
 };

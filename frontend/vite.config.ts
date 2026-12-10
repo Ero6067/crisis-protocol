@@ -1,9 +1,41 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import characters from "../backend/data/characters.ts";
+import tactics from "../backend/data/tactics.ts";
+
+// The production build is a static site for GitHub Pages, so it can't call the Express API.
+// This writes the same data the API serves into the build as data/characters.json and
+// data/tactics.json, and copies index.html to 404.html so links straight to a page
+// (e.g. /crisis-protocol/character/hulk) still open the app.
+const staticSite = (): Plugin => ({
+  name: "static-site",
+  apply: "build",
+  enforce: "post",
+  generateBundle(_options, bundle) {
+    const json = (name: string, data: unknown) =>
+      this.emitFile({
+        type: "asset",
+        fileName: `data/${name}.json`,
+        source: JSON.stringify(data),
+      });
+    json("characters", characters);
+    json("tactics", tactics);
+    const html = bundle["index.html"];
+    if (html?.type === "asset")
+      this.emitFile({
+        type: "asset",
+        fileName: "404.html",
+        source: html.source,
+      });
+  },
+});
 
 // Dev server on :3000, sending /api requests to the Express backend on :5000.
-export default defineConfig({
-  plugins: [react()],
+// Builds (and `npm run preview` of a build) are served from https://ero6067.github.io/crisis-protocol/,
+// hence the base path.
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === "build" || isPreview ? "/crisis-protocol/" : "/",
+  plugins: [react(), staticSite()],
   server: {
     port: 3000,
     strictPort: true,
@@ -11,4 +43,4 @@ export default defineConfig({
       "/api": "http://127.0.0.1:5000",
     },
   },
-});
+}));

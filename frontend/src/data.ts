@@ -1,12 +1,20 @@
 // Loads the character list for the whole app, and the Team Tactic cards for their page, once per visit.
+// In development they come from the Express API; the built site (GitHub Pages) has no
+// server, so it reads the copies the build writes to data/*.json.
 import { useRouteLoaderData } from "react-router";
 import type { Character, TacticCard } from "../../shared/types";
 
+/** Where to fetch "characters" or "tactics" from. */
+const dataUrl = (name: "characters" | "tactics"): string =>
+  import.meta.env.DEV
+    ? `/api/${name}`
+    : `${import.meta.env.BASE_URL}data/${name}.json`;
+
 let request: Promise<Character[]> | null = null;
 
-/** Route loader for the root route. Fetches /api/characters the first time, then reuses the result. */
+/** Route loader for the root route. Fetches the characters the first time, then reuses the result. */
 export const charactersLoader = (): Promise<Character[]> => {
-  request ??= fetch("/api/characters")
+  request ??= fetch(dataUrl("characters"))
     .then((res) => {
       if (!res.ok) throw new Error(`The API answered ${res.status}`);
       return res.json() as Promise<Character[]>;
@@ -28,9 +36,9 @@ export const useCharacters = (): Character[] => {
 
 let tacticsRequest: Promise<TacticCard[]> | null = null;
 
-/** Route loader for the Team Tactics page. Fetches /api/tactics the first time, then reuses the result. */
+/** Route loader for the Team Tactics page. Fetches the cards the first time, then reuses the result. */
 export const tacticsLoader = (): Promise<TacticCard[]> => {
-  tacticsRequest ??= fetch("/api/tactics")
+  tacticsRequest ??= fetch(dataUrl("tactics"))
     .then((res) => {
       if (!res.ok) throw new Error(`The API answered ${res.status}`);
       return res.json() as Promise<TacticCard[]>;

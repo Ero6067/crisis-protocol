@@ -8,6 +8,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.7.0] - 2026-12-10
+
+### Added
+- The site is published on GitHub Pages at https://ero6067.github.io/crisis-protocol/, instead of showing the README. A new workflow (`pages.yml`) builds and publishes it on every push to `main`.
+- `npm run preview --prefix frontend` serves the built site at the same `/crisis-protocol/` path, to check it before publishing.
+
+### Changed
+- The built site no longer needs the Express API. The build writes the same data to `data/characters.json` and `data/tactics.json`, and the site reads those. While developing, the site still uses the API.
+- Production builds use `/crisis-protocol/` as their base path, for page links, local photos and the manifest. The build also saves `index.html` as `404.html`, so a link straight to a character or card page opens the app instead of GitHub's 404 page.
+- The README links to the live site, has a Deploy badge and explains publishing. `package.json`'s homepage is the live site.
+
 ## [3.6.0] - 2026-12-09
 
 ### Added

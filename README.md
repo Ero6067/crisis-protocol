@@ -1,6 +1,9 @@
 # Crisis Protocol Roster
 
 [![Check](https://github.com/Ero6067/crisis-protocol/actions/workflows/check.yml/badge.svg)](https://github.com/Ero6067/crisis-protocol/actions/workflows/check.yml)
+[![Deploy](https://github.com/Ero6067/crisis-protocol/actions/workflows/pages.yml/badge.svg)](https://github.com/Ero6067/crisis-protocol/actions/workflows/pages.yml)
+
+**Live site: https://ero6067.github.io/crisis-protocol/**
 
 A collection tracker and character reference for **Marvel: Crisis Protocol**, the tabletop miniatures game by Atomic Mass Games.
 
@@ -36,7 +39,8 @@ It lists every released character (248 so far) with its pack, photo, stats, affi
 TypeScript throughout.
 
 - **Frontend:** React 19, React Router 7 and React Bootstrap, built with [Vite](https://vite.dev/).
-- **Backend:** a small Node.js / Express API that serves the character data.
+- **Backend:** a small Node.js / Express API that serves the data while developing.
+- **Hosting:** GitHub Pages. The live site is static: the build includes the data as JSON files, so it needs no server.
 - **Checks:** [Vitest](https://vitest.dev/) for tests, and a GitHub Actions workflow that runs every check on each push.
 
 ## Run it locally
@@ -58,9 +62,14 @@ The site opens at http://localhost:3000, and the API runs at http://localhost:50
 | `npm run client` | Starts only the site |
 | `npm run check` | Type-check, data check and tests: run this before committing |
 | `npm test` | Runs only the tests |
-| `npm run build --prefix frontend` | Builds the site for production into `frontend/dist` |
+| `npm run build --prefix frontend` | Builds the static site into `frontend/dist`, with the data as `data/characters.json` and `data/tactics.json` |
+| `npm run preview --prefix frontend` | Serves that build at http://localhost:4173/crisis-protocol/, as it will look on GitHub Pages |
 
-The API has three routes: `/api/characters` returns every character, `/api/characters/:id` returns one (or a 404 if the id is unknown), and `/api/tactics` returns every Team Tactic card.
+## Publishing
+
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`). The repository's **Settings → Pages → Source** must be set to **GitHub Actions**. The site lives under `/crisis-protocol/`, which `frontend/vite.config.ts` sets as the base path, and a copy of `index.html` saved as `404.html` lets links straight to a character or card page open the app.
+
+While developing, the site reads from the API, which has three routes: `/api/characters` returns every character, `/api/characters/:id` returns one (or a 404 if the id is unknown), and `/api/tactics` returns every Team Tactic card.
 
 ## Project layout
 
