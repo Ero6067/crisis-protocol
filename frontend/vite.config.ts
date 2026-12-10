@@ -2,10 +2,11 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import characters from "../backend/data/characters.ts";
 import tactics from "../backend/data/tactics.ts";
+import crisisCards from "../backend/data/crisis.ts";
 
 // The production build is a static site for GitHub Pages, so it can't call the Express API.
-// This writes the same data the API serves into the build as data/characters.json and
-// data/tactics.json, and copies index.html to 404.html so links straight to a page
+// This writes the same data the API serves into the build as data/characters.json,
+// data/tactics.json and data/crisis.json, and copies index.html to 404.html so links straight to a page
 // (e.g. /crisis-protocol/character/hulk) still open the app.
 const staticSite = (): Plugin => ({
   name: "static-site",
@@ -20,6 +21,7 @@ const staticSite = (): Plugin => ({
       });
     json("characters", characters);
     json("tactics", tactics);
+    json("crisis", crisisCards);
     const html = bundle["index.html"];
     if (html?.type === "asset")
       this.emitFile({

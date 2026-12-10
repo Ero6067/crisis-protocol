@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.12.1] - 2026-12-10
+
+### Fixed
+- The Crisis Cards tab on the live site showed "Signal lost": the build didn't write `data/crisis.json`, because the build setting that adds it was left out of 3.12.0.
+
 ## [3.12.0] - 2026-12-10
 
 ### Added
