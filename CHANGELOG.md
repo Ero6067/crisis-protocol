@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.14.1] - 2026-12-10
+
+### Fixed
+- 8 Crisis Cards filled in from Cerebro had no pack. They come in War of Kings (CA13), so it now has all 10 of its cards (5 Extract, 5 Secure): Deadline to Destruction, Inhumans Deploy Advanced Weaponry, M'Kraan Crystal Gets Heroes Home!, Scientific Samples Found in Discovered Universe, Strike Team Secures Shield Relay!, Terrigen Canisters Fuel Doomsday Device, Unexpected Guests Crash Royal Wedding and Wedding Party Targeted in Terrible Attack!
+
 ## [3.14.0] - 2026-12-10
 
 ### Changed
