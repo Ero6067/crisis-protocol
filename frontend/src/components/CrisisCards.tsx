@@ -47,7 +47,12 @@ const CrisisTile = ({ card: c, from }: { card: CrisisCard; from: string }) => {
       <h2 className="tactic-tile__name">{c.name}</h2>
       {meta(c) && <p className="tactic-tile__meta">{meta(c)}</p>}
       <div className="tactic-tile__foot">
-        {c.setup ? <span /> : <span className="pending-note">Details pending</span>}
+        {/* The same small tag the roster uses for characters waiting for stats. */}
+        {c.setup ? (
+          <span />
+        ) : (
+          <span className="flag flag--pending">Details pending</span>
+        )}
         {owned ? (
           <span className="flag flag--owned">Owned</span>
         ) : (
