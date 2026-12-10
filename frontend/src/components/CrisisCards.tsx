@@ -33,6 +33,8 @@ const CrisisTile = ({ card: c, from }: { card: CrisisCard; from: string }) => {
         <span className="tactic-tile__kind">
           {c.type ? <CrisisTypeBadge type={c.type} /> : "Crisis Card"}
         </span>
+        {/* Older cards that are legal in Extended only, between the type and the Threat. */}
+        {!c.standard && <FormatTag standard={false} />}
         {c.threat !== undefined && (
           <span className="crisis-threat" title="Threat">
             {c.threat}
@@ -47,14 +49,8 @@ const CrisisTile = ({ card: c, from }: { card: CrisisCard; from: string }) => {
         </p>
       )}
       <div className="tactic-tile__foot">
-        {/* Bottom left: the pack, or "Extended only" for older cards. Threat is in the ring above. */}
-        {c.pack ? (
-          <span className="tactic-tile__meta">{c.pack}</span>
-        ) : !c.standard ? (
-          <FormatTag standard={false} />
-        ) : (
-          <span />
-        )}
+        {/* Bottom left: the pack. Threat is in the ring above. */}
+        {c.pack ? <span className="tactic-tile__meta">{c.pack}</span> : <span />}
         {owned ? (
           <span className="flag flag--owned">Owned</span>
         ) : (

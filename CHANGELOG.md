@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.14.3] - 2026-12-10
+
+### Changed
+- On Crisis Card tiles, the "Extended only" tag now sits at the top between the type and the Threat, so the two Extended-only cards show it alongside their pack at the bottom. It's the same size as the Extract / Secure badge beside it.
+
 ## [3.14.2] - 2026-12-10
 
 ### Fixed
