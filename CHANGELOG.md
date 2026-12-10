@@ -8,6 +8,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.5.1] - 2026-12-09
+
+### Changed
+- Base sizes for all 141 characters that showed "TBD", from Atomic Mass Games' official Base Size document (effective 1 December 2026). Every character now has a base size.
+- Corrected 15 base sizes, all to match AMG's list except X-23, which matches the model:
+  - 35mm: Enchantress, Black Bolt, Medusa, Crystal, Black Cat, Mysterio, Nick Fury, Kraven, Clea, Honey Badger, X-23 (were 50mm)
+  - 50mm: Doctor Octopus (was 35mm), Baron Mordo (was 35mm)
+  - 65mm: Juggernaut (was 50mm), Hulkbuster (was 50mm)
+
+### Notes
+- A few names differ between AMG's list and the roster. For example, AMG lists the CP11 Thor as "Thor, Prince of Asgard" and Sentinel MK IV as "Sentinel MK4". These were matched by hand.
+- The readable text of AMG's list stops at Wiccan. Yondu, Winter Soldier, Winter Soldier, Operative, Wong and X-23 are set to 35mm from the models themselves.
+
 ## [3.5.0] - 2026-12-09
 
 ### Added
