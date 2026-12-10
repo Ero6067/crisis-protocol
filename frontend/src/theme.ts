@@ -8,7 +8,7 @@ const STORAGE_KEY = "theme";
 // The browser tab / phone status bar colour for each theme (the page's --ink).
 const THEME_COLOR: Record<Theme, string> = {
   dark: "#0b0d13",
-  light: "#f3f4f8",
+  light: "#e9ecf2",
 };
 
 /** The theme index.html already put on <html>: saved choice, else the system setting. */

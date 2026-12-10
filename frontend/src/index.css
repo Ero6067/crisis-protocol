@@ -47,6 +47,7 @@
   --stripe-2: #0c0f16;
   --glow: rgba(232, 35, 47, 0.22);
   --halftone: rgba(255, 255, 255, 0.045);
+  --hover-filter: brightness(1.15);
 
   color-scheme: dark;
 
@@ -59,12 +60,12 @@
 /* Light theme: set on <html data-theme="light"> by the header's toggle (see theme.ts).
    Accents are darkened so they still read as text on a pale background. */
 :root[data-theme="light"] {
-  --ink: #f3f4f8;
+  --ink: #e9ecf2; /* a grey page, so white cards stand out */
   --panel: #ffffff;
-  --panel-2: #e9ecf3;
-  --line: #cfd5e2;
+  --panel-2: #f6f7fb;
+  --line: #7c859a;
   --text: #161a26;
-  --muted: #545d78;
+  --muted: #475069;
 
   --hero-red: #d71f2a;
   --threat: #b07800;
@@ -83,18 +84,19 @@
   --text-strong: #000;
   --text-soft: #2e3448;
   --link-hover: #065d82;
-  --placeholder: #8a92a8;
+  --placeholder: #6b7389;
   --placeholder-mark: #b9c0d0;
-  --pending: #c9cfdd;
+  --pending: #c2c9d8;
   --header-top: #ffffff;
   --header-bottom: #eef0f5;
   --header-shadow: rgba(20, 25, 40, 0.12);
   --toolbar-bg: rgba(255, 255, 255, 0.96);
-  --art-bg: #dde1ea;
-  --stripe-1: #e4e7ee;
-  --stripe-2: #dadee8;
+  --art-bg: #d7dbe5;
+  --stripe-1: #dfe3ea;
+  --stripe-2: #d5dae4;
   --glow: rgba(232, 35, 47, 0.12);
   --halftone: rgba(0, 0, 0, 0.05);
+  --hover-filter: brightness(0.96); /* brightening a white tile shows nothing */
 
   color-scheme: light;
 }
@@ -644,7 +646,7 @@ h3,
 .tactic-tile:focus-visible {
   color: var(--text);
   transform: translateY(-3px);
-  filter: brightness(1.15);
+  filter: var(--hover-filter);
 }
 
 .tactic-list__name a {

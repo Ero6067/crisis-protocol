@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.9.1] - 2026-12-10
+
+### Fixed
+- Light theme: grey labels on tiles (pack, affiliations, STA / PHY / ENG / MYS, Team Tactic labels) were too pale, and card borders were hard to see against the page. Grey text and borders are darker, and the page is a little greyer, so white tiles stand out.
+- Light theme: hovering a Team Tactic tile now dims it slightly, since brightening a white tile showed nothing.
+
 ## [3.9.0] - 2026-12-10
 
 ### Added
