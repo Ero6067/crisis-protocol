@@ -7,7 +7,7 @@
 
 A collection tracker and character reference for **Marvel: Crisis Protocol**, the tabletop miniatures game by Atomic Mass Games.
 
-It lists every released character (248 so far) with its pack, photo, stats, affiliations, attacks and superpowers, and tracks which miniatures I own and have painted. It also tracks which Team Tactic cards I own.
+It lists every released character (248 so far) with its pack, photo, stats, affiliations, attacks and superpowers, and tracks which miniatures I own and have painted. It also tracks which Team Tactic and Crisis cards I own.
 
 ## Features
 
@@ -37,6 +37,13 @@ It lists every released character (248 so far) with its pack, photo, stats, affi
 - Each card's affiliation or the characters it's for, Active or Reactive timing, pack and effect, where known.
 - Search by name, affiliation, character or effect, filter by owned status and format, and switch between card tiles and a compact list.
 - Click a card for its own page with the full effect, and Previous / Next to step through the cards.
+
+**Crisis Cards**
+
+- Every Crisis Card legal in the **Standard** format (43), with whether I own it.
+- Each card's type (**Extract** in red, **Secure** in blue, as printed), Threat, pack, setup, scoring and rules, and which map card it uses, where known.
+- Search by name, token, rule or pack, filter by type and owned status, and switch between card tiles and a compact list.
+- Click a card for its own page, and Previous / Next to step through the cards.
 
 ## Built with
 
@@ -73,7 +80,7 @@ The site opens at http://localhost:3000, and the API runs at http://localhost:50
 
 Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`). The repository's **Settings → Pages → Source** must be set to **GitHub Actions**. The site lives under `/crisis-protocol/`, which `frontend/vite.config.ts` sets as the base path, and a copy of `index.html` saved as `404.html` lets links straight to a character or card page open the app.
 
-While developing, the site reads from the API, which has three routes: `/api/characters` returns every character, `/api/characters/:id` returns one (or a 404 if the id is unknown), and `/api/tactics` returns every Team Tactic card.
+While developing, the site reads from the API, which has three routes: `/api/characters` returns every character, `/api/characters/:id` returns one (or a 404 if the id is unknown), `/api/tactics` returns every Team Tactic card, and `/api/crisis` returns every Crisis Card.
 
 ## Project layout
 
@@ -82,12 +89,14 @@ backend/
   server.ts            the Express API
   data/characters.ts   every character's data
   data/tactics.ts      every Team Tactic card
-shared/types.ts        the shape of a character and a tactic card, used by both backend and frontend
+  data/crisis.ts       every Crisis Card
+shared/types.ts        the shape of a character, a tactic card and a crisis card, used by both backend and frontend
 frontend/src/
-  screens/             the roster, character, Team Tactics and tactic card pages
+  screens/             the roster, character, Team Tactics, tactic card, Crisis Cards and crisis card pages
   components/          header, footer, tiles, list and character art
   roster.ts            roster search, filter and sort logic
   tactics.ts           Team Tactics search and filters
+  crisis.ts            Crisis Cards search and filters
   cardSide.ts          merges a card's injured side over its healthy side
 scripts/check-data.ts  data checks TypeScript can't do
 docs/TESTING.md        a beginner's guide to the tests
@@ -101,12 +110,13 @@ The data was gathered from the [Atomic Mass Games product gallery](https://www.a
 - Photos are linked from AMG's image server (and, for a few characters, the Asmodee US web store), not copied into the repo. An optional `imageFocus` setting frames one figure in a shared pack photo.
 - Only what changes on a card's injured side is stored, in each character's `injured` block.
 - Team Tactic card names come from AMG's Formats document (effective 1 December 2026), which lists the 371 cards legal in Standard. The 47 older cards marked Extended only come from the wiki and the [Cerebro](https://cerebromcp.com/) fan builder. 37 cards have their affiliation, Active or Reactive timing and effect text from AMG's own documents (2022 to August 2026). 374 more have them read from the card images in Cerebro, with characters and pack from Cerebro's list. The 8 cards Cerebro doesn't list still have no text.
+- Crisis Card names come from the same Formats document, which lists the 43 cards legal in Standard. 34 have their type, Threat, setup, scoring and rules: 22 from AMG's Crisis Cards 2022 print-and-play document (the CA09 pack), 10 read from the card images on AMG's Operation: Zero Tolerance (CA23) page, and 2 from AMG's War of Kings (CA13) preview article. The other 9 aren't shown on AMG's site yet, so they have names only. Map positions aren't stored yet.
 
 `npm run check` type-checks the whole project, which catches wrong or missing fields such as an unknown speed or a misspelt attack type. It also checks values TypeScript can't, such as stats out of range or a character id used twice, and runs the tests.
 
 ## Tests
 
-Automated tests cover the roster search, filters and sorting, the healthy / injured stat card merge, and the Team Tactics search and filters. Run them with `npm test`. GitHub also runs `npm run check` and a production build on every push; the badge at the top shows whether the latest run passed. See [docs/TESTING.md](docs/TESTING.md) for how they work and how to add your own.
+Automated tests cover the roster search, filters and sorting, the healthy / injured stat card merge, the Team Tactics search and filters, and the Crisis Cards search and filters. Run them with `npm test`. GitHub also runs `npm run check` and a production build on every push; the badge at the top shows whether the latest run passed. See [docs/TESTING.md](docs/TESTING.md) for how they work and how to add your own.
 
 ## Changes
 

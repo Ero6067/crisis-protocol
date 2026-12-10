@@ -123,3 +123,30 @@ export interface TacticCard {
   /** Where the details come from: an AMG document such as "August 2026", or "Cerebro" (the fan builder's card list, which has no text), or "Cerebro card image" (text read from its card image). */
   source?: string;
 }
+
+/** Extract crises score for objective tokens characters hold; Secure crises score for tokens characters stand near. */
+export type CrisisType = "Extract" | "Secure";
+
+export interface CrisisCard {
+  /** Unique id, also used in URLs. */
+  index: string;
+  name: string;
+  /** Legal in the Standard format. Every Crisis Card is legal in Extended. */
+  standard: boolean;
+  owned: YesNo;
+  type?: CrisisType;
+  /** The Threat value printed on the card: the squad size the crisis is played at. */
+  threat?: number;
+  /** Where the objective tokens go and what kind they are. Icons are written as words (power, Range, damage). */
+  setup?: string;
+  /** How players score Victory Points. */
+  scoring?: string;
+  /** The card's other rules. Separate rules are joined with " • ". */
+  rules?: string;
+  /** The separate map card the setup uses, e.g. "C" for Map C. Newer cards print their map on the card itself. */
+  map?: string;
+  /** Pack code the card comes in, e.g. CA09. */
+  pack?: string;
+  /** Where the details come from, e.g. "Crisis Cards 2022" (an AMG print-and-play document). */
+  source?: string;
+}

@@ -8,6 +8,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.12.0] - 2026-12-10
+
+### Added
+- A **Crisis Cards** tab, laid out like Team Tactics: card tiles or a compact list, search, filters kept in the address bar, and a page for each card with Previous / Next.
+  - Lists the 43 Crisis Cards legal in Standard, from AMG's Formats document (effective 1 December 2026).
+  - Tiles are red for Extract and blue for Secure, as printed, with the Threat in the corner.
+  - Search covers the name, type, setup, scoring, rules and pack. Filters are Type (Extract / Secure) and Collection.
+  - Each card's page shows its type, Threat, pack, map card, setup, scoring and rules, and where the details came from.
+- Crisis Card data (`backend/data/crisis.ts`), served at `/api/crisis` and written to `data/crisis.json` in the build.
+  - 22 cards from AMG's Crisis Cards 2022 print-and-play document (CA09), 10 from the card images on AMG's Operation: Zero Tolerance (CA23) page, and 2 from AMG's War of Kings (CA13) preview article.
+  - Icons are written as words, as in the other data. The 2022 document prints icons as letters; they were matched by their meaning on the cards.
+  - Names follow the printed cards, so "Gamma Wave Sweeps Across Midwest" and "S.W.O.R.D. Establishes Base on Moon's Blue Area" differ slightly from the Formats list.
+- Data checks for Crisis Cards (unique ids and names, Threat from 10 to 30, and a card with details needs its type, Threat, setup and scoring), and tests for the search and filters.
+
+### Known issues
+- 9 Crisis Cards have names only, because AMG's site doesn't show them yet: 8 from War of Kings and 1 from elsewhere. Their packs aren't filled in.
+- All Crisis Cards are marked not owned.
+- Map positions aren't stored yet. The cards from CA09 name their map card (Map B to Map L); newer cards print the map on the card.
+
 ## [3.11.1] - 2026-12-10
 
 ### Changed

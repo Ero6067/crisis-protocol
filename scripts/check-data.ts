@@ -1,10 +1,11 @@
-// Checks backend/data/characters.ts and tactics.ts for values TypeScript can't catch
+// Checks backend/data/characters.ts, tactics.ts and crisis.ts for values TypeScript can't catch
 // on its own: numbers out of range, repeated ids or names, stubs with stats, and
 // similar mistakes. The shape of each entry (field names and types) is checked by
 // `npm run typecheck`.
 // Run with `npm run check:data`. Exits with code 1 and lists every problem it finds.
 import characters from "../backend/data/characters.ts";
 import tactics from "../backend/data/tactics.ts";
+import crisisCards from "../backend/data/crisis.ts";
 import type {
   Attack,
   Defence,
@@ -162,14 +163,42 @@ for (const t of tactics) {
   if (t.text !== undefined && !isText(t.text)) fail(w, "text is empty");
 }
 
+// Crisis Cards: unique ids and names, a sensible Threat, and a card with any details
+// needs all of them (type, Threat, setup and scoring).
+const crisisIds = new Set<string>();
+const crisisNames = new Set<string>();
+for (const c of crisisCards) {
+  const w = `crisis card ${c.index}`;
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(c.index))
+    fail(w, "id should be lowercase words joined by hyphens");
+  if (crisisIds.has(c.index)) fail(w, "id used twice");
+  crisisIds.add(c.index);
+  if (!isText(c.name)) fail(w, "name missing");
+  const key = c.name.toLowerCase();
+  if (crisisNames.has(key)) fail(w, `name "${c.name}" used twice`);
+  crisisNames.add(key);
+  if (c.threat !== undefined && !(Number.isInteger(c.threat) && c.threat >= 10 && c.threat <= 30))
+    fail(w, `threat ${c.threat} should be a whole number from 10 to 30`);
+  if (c.map !== undefined && !/^[A-Z]$/.test(c.map))
+    fail(w, "map should be a single capital letter, like 'C'");
+  const details = [c.type, c.threat, c.setup, c.scoring, c.rules].some((v) => v !== undefined);
+  if (details) {
+    if (!c.type) fail(w, "has details but no type (Extract or Secure)");
+    if (c.threat === undefined) fail(w, "has details but no threat");
+    if (!isText(c.setup)) fail(w, "has details but no setup");
+    if (!isText(c.scoring)) fail(w, "has details but no scoring");
+    if (c.rules !== undefined && !isText(c.rules)) fail(w, "rules are empty");
+  }
+}
+
 const stubs = characters.filter((c) => c.dataStatus === "stub").length;
 if (problems.length) {
   console.error(
-    `Found ${problems.length} problem(s) in ${characters.length} characters and ${tactics.length} tactic cards:\n`,
+    `Found ${problems.length} problem(s) in ${characters.length} characters, ${tactics.length} tactic cards and ${crisisCards.length} crisis cards:\n`,
   );
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }
 console.log(
-  `All ${characters.length} characters (${stubs} still waiting for stat cards) and ${tactics.length} tactic cards look good.`,
+  `All ${characters.length} characters (${stubs} still waiting for stat cards), ${tactics.length} tactic cards and ${crisisCards.length} crisis cards look good.`,
 );

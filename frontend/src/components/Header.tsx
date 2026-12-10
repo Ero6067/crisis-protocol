@@ -57,6 +57,9 @@ const Header = () => {
             <NavLink to="/tactics">
               <span>Team Tactics</span>
             </NavLink>
+            <NavLink to="/crisis">
+              <span>Crisis Cards</span>
+            </NavLink>
           </nav>
           <ThemeToggle />
         </div>

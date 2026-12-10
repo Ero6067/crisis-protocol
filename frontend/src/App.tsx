@@ -13,7 +13,9 @@ import HomeScreen from "./screens/HomeScreen";
 import CharacterScreen from "./screens/CharacterScreen";
 import TacticsScreen from "./screens/TacticsScreen";
 import TacticScreen from "./screens/TacticScreen";
-import { charactersLoader, tacticsLoader } from "./data";
+import CrisisCardsScreen from "./screens/CrisisCardsScreen";
+import CrisisScreen from "./screens/CrisisScreen";
+import { charactersLoader, crisisLoader, tacticsLoader } from "./data";
 
 // Header and footer around every page.
 const Shell = ({ children }: { children: ReactNode }) => (
@@ -69,6 +71,20 @@ const TacticsError = () => {
   );
 };
 
+// Shown in place of the Crisis Cards page when its cards can't be loaded.
+const CrisisError = () => {
+  const error = useRouteError();
+  console.error(error);
+  return (
+    <Container>
+      <div className="empty-state panel" style={{ marginTop: "2rem" }}>
+        <h2>Signal lost</h2>
+        <p>Could not load the Crisis Cards. Is the backend running?</p>
+      </div>
+    </Container>
+  );
+};
+
 const router = createBrowserRouter(
   [
     {
@@ -94,6 +110,18 @@ const router = createBrowserRouter(
           element: <TacticScreen />,
           loader: tacticsLoader,
           errorElement: <TacticsError />,
+        },
+        {
+          path: "crisis",
+          element: <CrisisCardsScreen />,
+          loader: crisisLoader,
+          errorElement: <CrisisError />,
+        },
+        {
+          path: "crisis/:id",
+          element: <CrisisScreen />,
+          loader: crisisLoader,
+          errorElement: <CrisisError />,
         },
       ],
     },

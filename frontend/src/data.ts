@@ -1,11 +1,11 @@
-// Loads the character list for the whole app, and the Team Tactic cards for their page, once per visit.
+// Loads the character list for the whole app, and the Team Tactic and Crisis cards for their pages, once per visit.
 // In development they come from the Express API; the built site (GitHub Pages) has no
 // server, so it reads the copies the build writes to data/*.json.
 import { useRouteLoaderData } from "react-router";
-import type { Character, TacticCard } from "../../shared/types";
+import type { Character, CrisisCard, TacticCard } from "../../shared/types";
 
-/** Where to fetch "characters" or "tactics" from. */
-const dataUrl = (name: "characters" | "tactics"): string =>
+/** Where to fetch "characters", "tactics" or "crisis" from. */
+const dataUrl = (name: "characters" | "tactics" | "crisis"): string =>
   import.meta.env.DEV
     ? `/api/${name}`
     : `${import.meta.env.BASE_URL}data/${name}.json`;
@@ -48,4 +48,20 @@ export const tacticsLoader = (): Promise<TacticCard[]> => {
       throw err;
     });
   return tacticsRequest;
+};
+
+let crisisRequest: Promise<CrisisCard[]> | null = null;
+
+/** Route loader for the Crisis Cards page. Fetches the cards the first time, then reuses the result. */
+export const crisisLoader = (): Promise<CrisisCard[]> => {
+  crisisRequest ??= fetch(dataUrl("crisis"))
+    .then((res) => {
+      if (!res.ok) throw new Error(`The API answered ${res.status}`);
+      return res.json() as Promise<CrisisCard[]>;
+    })
+    .catch((err: unknown) => {
+      crisisRequest = null; // let the next attempt try again
+      throw err;
+    });
+  return crisisRequest;
 };

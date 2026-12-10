@@ -811,6 +811,75 @@ h3,
   box-shadow: none;
 }
 
+/* Crisis Cards page: the Team Tactic tiles and table, recoloured by the card's type,
+   as printed: Extract cards are red, Secure cards are blue. */
+.crisis-tile--extract {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--physical) 10%, var(--panel)),
+    var(--panel) 60%
+  );
+  border-top-color: var(--physical);
+}
+
+.crisis-tile--unknown {
+  background: var(--panel);
+  border-top-color: var(--muted);
+}
+
+/* Threat in the tile's top corner, in a ring like the card's own Threat badge. */
+.crisis-threat {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1;
+  padding-top: 0.15rem;
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.crisis-tile--extract .crisis-threat {
+  box-shadow: inset 0 0 0 2px var(--physical);
+}
+
+.crisis-tile--secure .crisis-threat {
+  box-shadow: inset 0 0 0 2px var(--energy);
+}
+
+.crisis-list__threat {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+/* Extract / Secure badge, shaped like the Active / Reactive badge on tactic cards. */
+.crisis-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.45rem 0.1rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  vertical-align: middle;
+  color: var(--ink);
+}
+
+.crisis-badge--extract {
+  background: var(--physical);
+}
+
+.crisis-badge--secure {
+  background: var(--energy);
+}
+
+.crisis-detail__text p + p {
+  margin-top: 0.6rem;
+}
+
 .chip--small {
   font-size: 0.92rem;
   padding: 0.25rem 0.55rem 0.15rem;
