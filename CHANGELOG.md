@@ -8,6 +8,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.10.0] - 2026-12-10
+
+### Added
+- Full stat cards for 15 characters that showed "Stats pending": Prime Sentinels (CA23), Onslaught (MCP07), Mirage, Havok, Jubilee and Multiple Man (MCP08), Bastion, Nimrod and Omega Sentinel (MCP09), The Leader, Red Hulk and Sensational She-Hulk (MCP17), and Blackheart, Jack O'Lantern and The Orb (MCP24). Each has its stamina, speed, size, defences, attacks and superpowers, plus an injured side where the card changes (Onslaught, Havok, Multiple Man, Bastion, Omega Sentinel and Blackheart).
+  - Read from the stat card images in AMG's Panel to Play articles (Onslaught, Mirage & Havok, Jubilee & Multiple Man, The Leader / Red Hulk / Sensational She-Hulk, Blackheart / Jack O' Lantern / Orb) and product pages (MCP09, CA23), April to November 2026.
+  - Icons are written as words, as elsewhere in the data. Special rules that cost a Failure result (Blackheart's Shock and Stagger) use `skullcost`.
+  - Aliases filled in where they were blank: Bastion (Sebastion Gilberti), Omega Sentinel (Karima Shapandar), Jack O'Lantern (Jack) and The Orb (Orb).
+- 245 of the 248 characters now have full stats. Hulkling, Speed and Wiccan (MCP25) are still waiting for their cards.
+
+### Known issues
+- Multiple Man's Duplicates come with him but have no entry of their own, unlike other Grunts such as Hydra Troopers.
+
 ## [3.9.2] - 2026-12-10
 
 ### Changed

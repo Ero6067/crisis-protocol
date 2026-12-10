@@ -26,7 +26,7 @@ It lists every released character (248 so far) with its pack, photo, stats, affi
 **Character page**
 
 - Laid out like a stat card: Threat, stamina, speed, size and the three defences.
-- A **Healthy / Injured** switch for the 111 characters whose card changes when injured. Stats that change are outlined in orange.
+- A **Healthy / Injured** switch for the 117 characters whose card changes when injured. Stats that change are outlined in orange.
 - Attacks are colour-coded by type (Physical, Energy, Mystic), with range, strength and power cost in one strip.
 - Superpowers are colour-coded by type, so they're easy to scan: **Active** red ▶, **Reactive** teal ↺, **Leadership** gold ★ and **Passive** grey ●. Each power's cost sits in a box on the right.
 - Affiliation tags link to the roster filtered by that affiliation, and Previous / Next buttons step through the roster in release order.
@@ -95,9 +95,9 @@ docs/TESTING.md        a beginner's guide to the tests
 
 ## About the data
 
-The data was gathered from the [Atomic Mass Games product gallery](https://www.atomicmassgames.com/mcp-gallery/), AMG's Affiliation List (effective 1 December 2026), the [Marvel: Crisis Protocol Wiki](https://marvelcrisisprotocol.fandom.com/wiki/Releases), stat cards from packs I own, and AMG's published stat card PDFs (August 2026 updates). Only unique characters are listed, not re-release bundles.
+The data was gathered from the [Atomic Mass Games product gallery](https://www.atomicmassgames.com/mcp-gallery/), AMG's Affiliation List (effective 1 December 2026), the [Marvel: Crisis Protocol Wiki](https://marvelcrisisprotocol.fandom.com/wiki/Releases), stat cards from packs I own, AMG's published stat card PDFs (August 2026 updates), and the stat card images in AMG's product pages and Panel to Play articles (April to November 2026). Only unique characters are listed, not re-release bundles.
 
-- 230 characters have full stats, attacks and superpowers. The other 18, marked `dataStatus: 'stub'`, are waiting for AMG to publish their stat cards and show a "Stats pending" tag.
+- 245 characters have full stats, attacks and superpowers. The other 3, marked `dataStatus: 'stub'`, are waiting for AMG to publish their stat cards and show a "Stats pending" tag.
 - Photos are linked from AMG's image server (and, for a few characters, the Asmodee US web store), not copied into the repo. An optional `imageFocus` setting frames one figure in a shared pack photo.
 - Only what changes on a card's injured side is stored, in each character's `injured` block.
 - Team Tactic card names come from AMG's Formats document (effective 1 December 2026), which lists the 371 cards legal in Standard. The 47 older cards marked Extended only come from the wiki and the [Cerebro](https://cerebromcp.com/) fan builder. 37 cards have their affiliation, Active or Reactive timing and effect text from AMG's own documents (2022 to August 2026). 374 more have them read from the card images in Cerebro, with characters and pack from Cerebro's list. The 8 cards Cerebro doesn't list still have no text.
