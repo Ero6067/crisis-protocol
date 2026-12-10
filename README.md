@@ -40,9 +40,9 @@ It lists every released character (248 so far) with its pack, photo, stats, affi
 
 **Crisis Cards**
 
-- Every Crisis Card legal in the **Standard** format (43), with whether I own it.
+- Every Crisis Card legal in the **Standard** format (43), plus 2 older cards legal in **Extended** only, with whether I own it.
 - Each card's type (**Extract** in red, **Secure** in blue, as printed), Threat, pack, setup, scoring and rules, and which map card it uses, where known.
-- Search by name, token, rule or pack, filter by type and owned status, and switch between card tiles and a compact list.
+- Search by name, token, rule, pack or format ("Extended"), filter by type and owned status, and switch between card tiles and a compact list.
 - Click a card for its own page, and Previous / Next to step through the cards.
 
 ## Built with
@@ -110,7 +110,7 @@ The data was gathered from the [Atomic Mass Games product gallery](https://www.a
 - Photos are linked from AMG's image server (and, for a few characters, the Asmodee US web store), not copied into the repo. An optional `imageFocus` setting frames one figure in a shared pack photo.
 - Only what changes on a card's injured side is stored, in each character's `injured` block.
 - Team Tactic card names come from AMG's Formats document (effective 1 December 2026), which lists the 371 cards legal in Standard. The 47 older cards marked Extended only come from the wiki and the [Cerebro](https://cerebromcp.com/) fan builder. 37 cards have their affiliation, Active or Reactive timing and effect text from AMG's own documents (2022 to August 2026). 374 more have them read from the card images in Cerebro, with characters and pack from Cerebro's list. The 8 cards Cerebro doesn't list still have no text.
-- Crisis Card names come from the same Formats document, which lists the 43 cards legal in Standard. 34 have their type, Threat, setup, scoring and rules: 22 from AMG's Crisis Cards 2022 print-and-play document (the CA09 pack), 10 read from the card images on AMG's Operation: Zero Tolerance (CA23) page, and 2 from AMG's War of Kings (CA13) preview article. The other 9 aren't shown on AMG's site yet, so they have names only. Map positions aren't stored yet.
+- Crisis Card names come from the same Formats document, which lists the 43 cards legal in Standard. All 45 have their type, Threat, setup, scoring and rules: 22 from AMG's Crisis Cards 2022 print-and-play document (the CA09 pack), 10 read from the card images on AMG's Operation: Zero Tolerance (CA23) page, and 2 from AMG's War of Kings (CA13) preview article. The other 9 were read from the card images in the [Cerebro](https://cerebromcp.com/) fan builder, which also supplied the 2 Extended-only Daily Bugle cards. Every card's type and Threat were checked against Cerebro. Map positions aren't stored yet.
 
 `npm run check` type-checks the whole project, which catches wrong or missing fields such as an unknown speed or a misspelt attack type. It also checks values TypeScript can't, such as stats out of range or a character id used twice, and runs the tests.
 

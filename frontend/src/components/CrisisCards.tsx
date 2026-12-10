@@ -3,6 +3,7 @@
 // Styled like the Team Tactic cards, with Extract cards in red and Secure cards in blue.
 import { Link } from "react-router";
 import { isYes } from "../utils";
+import { FormatTag } from "./TacticCards";
 import type { CrisisCard } from "../../../shared/types";
 
 /** Extract (red) or Secure (blue), as printed on the card. */
@@ -12,12 +13,6 @@ export const CrisisTypeBadge = ({ type }: { type: CrisisCard["type"] }) =>
       {type}
     </span>
   ) : null;
-
-/** Threat and pack, when they're filled in, e.g. "Threat 17 · CA09". */
-const meta = (c: CrisisCard) =>
-  [c.threat !== undefined && `Threat ${c.threat}`, c.pack]
-    .filter(Boolean)
-    .join(" · ");
 
 /** The tile's colour class: red for Extract, blue for Secure, grey when the type isn't known yet. */
 const typeClass = (c: CrisisCard) =>
@@ -31,8 +26,8 @@ const CrisisTile = ({ card: c, from }: { card: CrisisCard; from: string }) => {
       to={`/crisis/${c.index}`}
       state={{ from }}
       className={`tactic-tile crisis-tile${typeClass(c)}${
-        owned ? " tactic-tile--owned" : ""
-      }`}
+        c.standard ? "" : " tactic-tile--extended"
+      }${owned ? " tactic-tile--owned" : ""}`}
     >
       <div className="tactic-tile__top">
         <span className="tactic-tile__kind">
@@ -45,13 +40,20 @@ const CrisisTile = ({ card: c, from }: { card: CrisisCard; from: string }) => {
         )}
       </div>
       <h2 className="tactic-tile__name">{c.name}</h2>
-      {meta(c) && <p className="tactic-tile__meta">{meta(c)}</p>}
-      <div className="tactic-tile__foot">
-        {/* The same small tag the roster uses for characters waiting for stats. */}
-        {c.setup ? (
-          <span />
-        ) : (
+      {/* The same small tag the roster uses for characters waiting for stats. */}
+      {!c.setup && (
+        <p className="tactic-tile__meta">
           <span className="flag flag--pending">Details pending</span>
+        </p>
+      )}
+      <div className="tactic-tile__foot">
+        {/* Bottom left: the pack, or "Extended only" for older cards. Threat is in the ring above. */}
+        {c.pack ? (
+          <span className="tactic-tile__meta">{c.pack}</span>
+        ) : !c.standard ? (
+          <FormatTag standard={false} />
+        ) : (
+          <span />
         )}
         {owned ? (
           <span className="flag flag--owned">Owned</span>
@@ -97,7 +99,8 @@ export const CrisisList = ({ cards, from }: ListProps) => (
                 <Link to={`/crisis/${c.index}`} state={{ from }}>
                   {c.name}
                 </Link>{" "}
-                <CrisisTypeBadge type={c.type} />
+                <CrisisTypeBadge type={c.type} />{" "}
+                {!c.standard && <FormatTag standard={false} />}
               </span>
               {c.pack && <span className="tactic-list__meta">{c.pack}</span>}
             </th>

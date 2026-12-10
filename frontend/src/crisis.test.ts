@@ -133,3 +133,20 @@ describe("the real card list", () => {
     }
   });
 });
+
+describe("format", () => {
+  const withExtended = [
+    ...cards,
+    card("Panic Grips City as Evacuation Efforts Continue!", { standard: false, type: "Extract" }),
+  ];
+
+  it("finds Extended-only cards by searching for Extended", () => {
+    expect(names(withExtended, { q: "extended" })).toEqual([
+      "Panic Grips City as Evacuation Efforts Continue!",
+    ]);
+  });
+
+  it("finds Standard cards by searching for Standard", () => {
+    expect(names(withExtended, { q: "standard" })).toHaveLength(cards.length);
+  });
+});

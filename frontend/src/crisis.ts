@@ -48,6 +48,7 @@ export const filterCrisis = (
         c.scoring ?? "",
         c.rules ?? "",
         c.pack ?? "",
+        c.standard ? "Standard" : "Extended only",
       ]
         .join(" ")
         .toLowerCase()

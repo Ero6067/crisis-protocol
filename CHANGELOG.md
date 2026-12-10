@@ -8,6 +8,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.13.0] - 2026-12-10
+
+### Added
+- Details for the 9 Crisis Cards that only had names: type, Threat, setup, scoring and rules, read from the card images in the Cerebro fan builder. Every Crisis Card now has its details.
+- 2 older Daily Bugle Crisis Cards that are legal in Extended only: Mystic Wakandan Herbs: Fact or Fiction? and Panic Grips City as Evacuation Efforts Continue! They show an "Extended only" tag, and searching for "Extended" finds them.
+
+### Changed
+- Crisis Card tiles no longer repeat the Threat as text under the name; it's only in the ring at the top right. The pack (e.g. CA09) moved down to the bottom left, and "Details pending" (for a card with no details yet) moved up under the name.
+- M'Kraan Crystal Gets Heroes Home! and Strike Team Secures Shield Relay! now end with "!", as printed on the cards.
+
+### Fixed
+- Guardians Save Shi'ar Empress in Style said "one or more" where the card says "1 or more".
+
+### Notes
+- Cross-checked against Cerebro: every card's type and Threat agree. Cerebro words a few names differently from AMG (for example "Deadly Meteors Mutate Citizens" and "Assault Ships Makes Sweeping Search"); the app keeps AMG's names. Cerebro marks 5 cards as leaving Standard on 12 June 2026, but AMG's Formats document (effective 1 December 2026) still lists them, so they stay Standard.
+
 ## [3.12.3] - 2026-12-10
 
 ### Fixed

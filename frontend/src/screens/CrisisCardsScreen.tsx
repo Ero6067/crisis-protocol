@@ -8,7 +8,7 @@ import ViewToggle, { useSavedView } from "../components/ViewToggle";
 import { CrisisGrid, CrisisList } from "../components/CrisisCards";
 import { CRISIS_COLLECTIONS, CRISIS_TYPES, filterCrisis } from "../crisis";
 
-// Every Crisis Card in the Standard format, with owned status, type and Threat.
+// Every Crisis Card (Standard, plus two Extended only), with owned status, type and Threat.
 // Search and filters are kept in the URL, like the Team Tactics page.
 const CrisisCardsScreen = () => {
   const cards = useLoaderData<typeof crisisLoader>();

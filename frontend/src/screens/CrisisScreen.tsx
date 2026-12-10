@@ -5,6 +5,7 @@ import type { crisisLoader } from "../data";
 import { isYes } from "../utils";
 import { crisisNeighbours } from "../crisis";
 import { CrisisTypeBadge } from "../components/CrisisCards";
+import { FormatTag } from "../components/TacticCards";
 import type { CrisisCard } from "../../../shared/types";
 
 interface LocationState {
@@ -19,9 +20,11 @@ const sourceNote = (c: CrisisCard) =>
       ? "Text read from the card images on AMG's Operation: Zero Tolerance product page."
       : c.source === "War of Kings preview"
         ? "Text read from the card images in AMG's War of Kings preview article."
-        : c.source
-          ? `Details from ${c.source}.`
-          : null;
+        : c.source === "Cerebro card image"
+          ? "Text read from the card image in the Cerebro fan builder (cerebromcp.com)."
+          : c.source
+            ? `Details from ${c.source}.`
+            : null;
 
 /** Setup, Scoring or Rules: the card's text, or a note when it hasn't been entered yet. */
 const TextSection = ({
@@ -102,9 +105,7 @@ const CrisisScreen = () => {
             <span className={`collection-pill owned ${owned ? "is-yes" : ""}`}>
               {owned ? "✓ Owned" : "Not owned"}
             </span>
-            {card.standard && (
-              <span className="format-tag format-tag--standard">Standard</span>
-            )}
+            <FormatTag standard={card.standard} />
           </div>
         </section>
 
