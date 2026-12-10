@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.12.3] - 2026-12-10
+
+### Fixed
+- On narrow Crisis Card tiles, "Details pending" and "Not owned" each wrapped onto two lines. They now stay on one line each.
+
 ## [3.12.2] - 2026-12-10
 
 ### Fixed
