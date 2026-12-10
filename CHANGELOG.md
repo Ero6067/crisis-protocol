@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.14.0] - 2026-12-10
+
+### Changed
+- 340 of the 418 Team Tactic cards are now marked owned: every card that comes in a pack I own characters from.
+- The 22 Crisis Cards from the CA09 Crisis Card pack are now marked owned. The CA13 and CA23 cards stay unowned, and the 11 cards filled in from Cerebro have no pack recorded.
+
 ## [3.13.1] - 2026-12-10
 
 ### Removed
