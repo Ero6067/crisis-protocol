@@ -8,6 +8,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.15.2] - 2026-12-10
+
+### Fixed
+- Centred the letters in more badges, measured from the rendered pixels:
+  - The Active / Reactive badge on Team Tactics and the power type label on character pages (Active, Reactive, Innate…) sat about half a pixel high.
+  - The Injured tag on character pages sat about 1.5px low.
+  - The Extract / Secure badge and Extended only tag from 3.15.1 had moved a little too far down.
+- The flags (Owned, Painted, pending), the Owned pill, the buttons, chips and the MCP logo were already centred and are unchanged.
+
 ## [3.15.1] - 2026-12-10
 
 ### Fixed
