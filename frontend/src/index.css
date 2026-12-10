@@ -750,12 +750,6 @@ h3,
   padding-left: 1.2rem;
 }
 
-.tactic-detail__source {
-  margin: 0.9rem 0 0;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
 /* Active / Reactive badge on tactic cards, coloured like the superpower badges. */
 .timing-badge {
   display: inline-flex;

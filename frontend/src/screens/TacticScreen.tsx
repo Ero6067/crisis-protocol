@@ -5,21 +5,10 @@ import type { tacticsLoader } from "../data";
 import { isYes } from "../utils";
 import { tacticNeighbours } from "../tactics";
 import { CardText, FormatTag, TimingBadge } from "../components/TacticCards";
-import type { TacticCard } from "../../../shared/types";
 
 interface LocationState {
   from?: string;
 }
-
-/** Where a card's details were copied from, in words. */
-const sourceNote = (t: TacticCard) =>
-  t.source === "Cerebro"
-    ? "Details from the Cerebro list builder, which doesn't include card text."
-    : t.source === "Cerebro card image"
-      ? "Text read from the card's image in the Cerebro list builder."
-      : t.source
-        ? `Details from AMG's ${t.source} card document.`
-        : null;
 
 // One Team Tactic card: owned status, format, timing, who can play it and what it does.
 // Previous / Next step through the cards in name order, like the Team Tactics page.
@@ -50,7 +39,6 @@ const TacticScreen = () => {
   }
 
   const owned = isYes(card.owned);
-  const source = sourceNote(card);
 
   return (
     <Container>
@@ -129,7 +117,6 @@ const TacticScreen = () => {
               This card's text hasn't been entered yet.
             </p>
           )}
-          {source && <p className="tactic-detail__source">{source}</p>}
         </section>
       </div>
 

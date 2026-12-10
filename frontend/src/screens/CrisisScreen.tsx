@@ -1,4 +1,4 @@
-import { useMemo, type ReactNode } from "react";
+import { useMemo } from "react";
 import { Link, useLoaderData, useLocation, useParams } from "react-router";
 import { Container } from "react-bootstrap";
 import type { crisisLoader } from "../data";
@@ -6,37 +6,20 @@ import { isYes } from "../utils";
 import { crisisNeighbours } from "../crisis";
 import { CrisisTypeBadge } from "../components/CrisisCards";
 import { FormatTag } from "../components/TacticCards";
-import type { CrisisCard } from "../../../shared/types";
 
 interface LocationState {
   from?: string;
 }
-
-/** Where a card's details were copied from, in words. */
-const sourceNote = (c: CrisisCard) =>
-  c.source === "Crisis Cards 2022"
-    ? "Details from AMG's Crisis Cards 2022 print-and-play document."
-    : c.source === "CA23 product page"
-      ? "Text read from the card images on AMG's Operation: Zero Tolerance product page."
-      : c.source === "War of Kings preview"
-        ? "Text read from the card images in AMG's War of Kings preview article."
-        : c.source === "Cerebro card image"
-          ? "Text read from the card image in the Cerebro fan builder (cerebromcp.com)."
-          : c.source
-            ? `Details from ${c.source}.`
-            : null;
 
 /** Setup, Scoring or Rules: the card's text, or a note when it hasn't been entered yet. */
 const TextSection = ({
   id,
   title,
   text,
-  children,
 }: {
   id: string;
   title: string;
   text?: string;
-  children?: ReactNode;
 }) => (
   <section className="section panel" aria-labelledby={id}>
     <h2 id={id}>{title}</h2>
@@ -50,7 +33,6 @@ const TextSection = ({
     ) : (
       <p className="pending-note">Not entered yet.</p>
     )}
-    {children}
   </section>
 );
 
@@ -83,7 +65,6 @@ const CrisisScreen = () => {
   }
 
   const owned = isYes(card.owned);
-  const source = sourceNote(card);
   const hasDetails = Boolean(card.setup);
 
   return (
@@ -149,9 +130,7 @@ const CrisisScreen = () => {
           <>
             <TextSection id="h-setup" title="Setup" text={card.setup} />
             <TextSection id="h-scoring" title="Scoring" text={card.scoring} />
-            <TextSection id="h-rules" title="Rules" text={card.rules}>
-              {source && <p className="tactic-detail__source">{source}</p>}
-            </TextSection>
+            <TextSection id="h-rules" title="Rules" text={card.rules} />
           </>
         ) : (
           <section className="section panel" aria-labelledby="h-effect">
