@@ -8,6 +8,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.17.1] - 2026-12-11
+
+### Changed
+- 17 more characters use AMG's own photos instead of the box photos saved in the app, each framed on its figure. Every photo was checked against the box photo to make sure it shows the same sculpt.
+  - From the Avengers and Cabal affiliation packs, which reprint the core set figures: Black Widow, Captain America, Captain Marvel, Iron Man, Red Skull, Baron Zemo, Ultron and Crossbones (CP01).
+  - From other packs that reprint the same figure: Doctor Octopus (CP01) from Spider-Foes; Rocket Raccoon and Groot (CP17) from Guardians of the Galaxy; Gamora, Nebula (CP16), Drax and Ronan (CP20) from Galaxy's Deadliest; Ghost Rider (CP27) from Midnight Sons.
+  - Loki, God of Mischief (CP12), from AMG's scene photo of him with Thor, framed to show his whole base.
+  - 30 characters keep their box photos. Mystique (CP43) and Sabretooth (CP40) keep theirs, since AMG's Brotherhood of Mutants photos show them overlapping the figures around them. Daredevil (CP30) keeps his, which shows him on his own. Hawkeye and Black Widow, Agent of S.H.I.E.L.D. (CP24) keep theirs, which show each of them on their own. Proxima Midnight, Corvus Glaive (CP15), Black Dwarf and Ebony Maw (CP19) keep theirs, since the Black Order photo packs the four of them close together. Spider-Man (CP01) keeps his, since the Web Warriors photo is AMG's only photo of his figure and it shows Venom and Ghost-Spider beside him. Okoye and Shuri (CP08) keep theirs, since the Wakanda photo crowds them with the figures around them. Venom (CP09) keeps his, since the Web Warriors photo crowds him with the other three figures. Valkyrie (CP11) keeps hers, since AMG's only photo of her is small and shared with Thor. Ghost-Spider and Spider-Man (Miles Morales) (CP10) keep theirs, which show each of them on their own: in the Web Warriors photo they stand behind Venom and beside each other, and AMG's other photo of them is a crowded scene shot. AMG no longer has a photo of the figure online for Hela (CP12), Vision and Winter Soldier (CP13), Ant-Man and Wasp, normal and tiny (CP26), Enchantress and Angela (CP28), Bullseye (CP30), and Taskmaster and Punisher (CP32). AMG's photos for Iron Man (Hulkbuster) (CP52) and Hood (Possessed) (CP65) show a different figure.
+- Honey Badger (CP71) has her own photo: AMG's scene shot of her on a street, to match the one X-23 already uses. Before, she showed the X-23 & Honey Badger box photo, with X-23 beside her.
+
+### Fixed
+- Thor (CP11) is zoomed in a little, so he fills more of his tile, with his raised hammer and base still in full.
+- Killmonger (CP07) is zoomed in, so he fills more of his tile, with his sword, spear and panther base still in view.
+- Star-Lord (CP18) is zoomed in, so he fills more of his tile, with his raised blasters and flight base still in full.
+- Magneto (CP42) is centered in his tile, with his whole base in view.
+
+### Removed
+- The X-23 & Honey Badger box photo, which nothing uses any more.
+- The 17 box photos of the characters that now use AMG's photos: Black Widow, Captain America, Captain Marvel, Iron Man, Red Skull, Baron Zemo, Ultron, Crossbones and Doctor Octopus (CP01), Loki, God of Mischief (CP12), Gamora and Nebula (CP16), Rocket Raccoon and Groot (CP17), Drax and Ronan (CP20), and Ghost Rider (CP27).
+
 ## [3.17.0] - 2026-12-11
 
 ### Fixed
