@@ -1609,6 +1609,52 @@ a.chip:hover {
   padding-left: 1.1rem;
 }
 
+/* Extra cards that come with a character, like Apocalypse's Horsemen Cards:
+   each is a framed block holding its rules and the superpowers it gives. */
+.extra-card {
+  border: 1px solid var(--line);
+  padding: 0.75rem 0.85rem 0.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.extra-card:last-child {
+  margin-bottom: 0;
+}
+
+.extra-card__name {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.extra-card__eligible {
+  margin: 0 0 0.6rem;
+  padding: 0.45rem 0.6rem;
+  background: var(--ink);
+  border-left: 3px solid var(--line);
+}
+
+.extra-card__label {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.extra-card__eligible a {
+  color: var(--text);
+}
+
+.extra-card__rule {
+  margin: 0 0 0.55rem;
+  color: var(--text-soft);
+}
+
 /* Superpowers: each type has its own colour and symbol, so a quick scan
    tells Active from Reactive, Passive and Leadership. */
 .power {

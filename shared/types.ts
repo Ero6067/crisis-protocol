@@ -85,6 +85,22 @@ export interface ImageFocus {
   pan?: number;
 }
 
+/**
+ * A card that comes with a character but isn't its stat card, like Apocalypse's Horsemen Cards.
+ * It holds rules text, superpowers the card gives, or both.
+ */
+export interface ExtraCard {
+  name: string;
+  /** What kind of card it is, as printed under its name, like "Horsemen Card". */
+  kind: string;
+  /** Ids of the characters this card can be assigned to, when only some can take it. */
+  eligible?: string[];
+  /** Rules paragraphs, in the order printed. */
+  rules?: string[];
+  /** Superpowers the card gives to the character it's assigned to. */
+  superpowers?: Superpower[];
+}
+
 export interface Character {
   /** Unique id used in URLs, like "captain-america". */
   index: string;
@@ -97,6 +113,8 @@ export interface Character {
   attacks: Attack[];
   superpowers: Superpower[];
   injured?: InjuredSide;
+  /** Cards that come with this character besides its stat card, like Apocalypse's Horsemen Cards. */
+  extraCards?: ExtraCard[];
   baseType: BaseSize;
   /** A path under frontend/public, or a full https:// URL. */
   image: string;

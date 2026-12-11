@@ -18,7 +18,9 @@ import type {
   Character,
   Defence,
   Statistics,
+  Superpower,
   SuperpowerType,
+  ExtraCard,
 } from "../../../shared/types";
 
 const SIDES: Side[] = ["healthy", "injured"];
@@ -32,6 +34,36 @@ const POWER_ICONS: Record<SuperpowerType, string> = {
   Reactive: "↺", // ↺ triggers in response to something
   Passive: "●", // ● always on
   Leadership: "★", // ★ team leader
+};
+
+// One superpower, styled by its type, with its power cost on the right.
+const PowerBlock = ({ power: p }: { power: Superpower }) => (
+  <div className={`power power--${p.type.toLowerCase()}`}>
+    <div className="power__top">
+      <div className="power__head">
+        <span className="power__type">
+          <span className="power__icon" aria-hidden="true">
+            {POWER_ICONS[p.type]}
+          </span>
+          {p.type}
+        </span>
+        <span className="power__name">{p.name}</span>
+      </div>
+      {p.cost !== undefined && (
+        <dl className="power__cost">
+          <dt>Power</dt>
+          <dd>{p.cost}</dd>
+        </dl>
+      )}
+    </div>
+    {p.text && <p>{p.text}</p>}
+  </div>
+);
+
+// "Horsemen Card" -> "Horsemen Cards"; a mix of kinds falls back to "Other Cards".
+const extraCardsHeading = (cards: ExtraCard[]) => {
+  const kinds = new Set(cards.map((c) => c.kind));
+  return kinds.size === 1 ? `${cards[0].kind}s` : "Other Cards";
 };
 
 interface Neighbours {
@@ -325,29 +357,46 @@ const CharacterScreen = () => {
                 )}
               </h2>
               {powers.map((p) => (
-                <div
-                  key={p.name}
-                  className={`power power--${p.type.toLowerCase()}`}
-                >
-                  <div className="power__top">
-                    <div className="power__head">
-                      <span className="power__type">
-                        <span className="power__icon" aria-hidden="true">
-                          {POWER_ICONS[p.type]}
-                        </span>
-                        {p.type}
-                      </span>
-                      <span className="power__name">{p.name}</span>
-                    </div>
-                    {p.cost !== undefined && (
-                      <dl className="power__cost">
-                        <dt>Power</dt>
-                        <dd>{p.cost}</dd>
-                      </dl>
-                    )}
-                  </div>
-                  {p.text && <p>{p.text}</p>}
-                </div>
+                <PowerBlock key={p.name} power={p} />
+              ))}
+            </section>
+          )}
+
+          {character.extraCards && character.extraCards.length > 0 && (
+            <section className="section panel" aria-labelledby="h-extra-cards">
+              <h2 id="h-extra-cards">
+                {extraCardsHeading(character.extraCards)}
+              </h2>
+              {character.extraCards.map((c) => (
+                <article key={c.name} className="extra-card">
+                  <h3 className="extra-card__name">{c.name}</h3>
+                  {c.eligible && c.eligible.length > 0 && (
+                    <p className="extra-card__eligible">
+                      <span className="extra-card__label">Can be assigned to</span>
+                      {c.eligible.map((id, i) => {
+                        const who = characters.find((o) => o.index === id);
+                        return (
+                          <span key={id}>
+                            {i > 0 && ", "}
+                            {who ? (
+                              <Link to={`/character/${id}`}>{who.name}</Link>
+                            ) : (
+                              id
+                            )}
+                          </span>
+                        );
+                      })}
+                    </p>
+                  )}
+                  {c.rules?.map((r, i) => (
+                    <p key={i} className="extra-card__rule">
+                      {r}
+                    </p>
+                  ))}
+                  {c.superpowers?.map((p) => (
+                    <PowerBlock key={p.name} power={p} />
+                  ))}
+                </article>
               ))}
             </section>
           )}

@@ -8,6 +8,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.17.0] - 2026-12-11
+
+### Fixed
+- Apocalypse (CP107) is centred in his tile, with his head and base in full. He now uses AMG's scene photo of him in his temple, instead of the studio photo of his pack, where he sat left of centre with the top of his head cut off and the pack's unpainted figures beside him.
+- 16 characters were missing the Servants of the Apocalypse affiliation, so filtering the roster by it showed only Apocalypse. They now list it: Archangel, Beast, Cable, Cassandra Nova, Colossus, Deadpool, Gambit, Honey Badger, Iceman, Magik, Mister Sinister, Psylocke, Sabretooth, The Blob, Toad and Wolverine.
+
+### Added
+- Apocalypse's page has a Horsemen Cards section, entered from the cards in the box, since AMG doesn't publish them online. His Apocalypse's Horsemen Leadership hands these cards out.
+  - Master of the Horsemen, the card Apocalypse takes: its Evolution token rules, in full.
+  - Death, Famine, Pestilence and War, each with the two superpowers it gives the character it's assigned to, shown with the same type colours and power cost as any other superpower.
+  - Each of the four Horsemen Cards lists the eight characters it can be assigned to, linked to their pages. Each eligible character can take two of the four (e.g. Wolverine can be Death or War). The list comes from the Servants of the Apocalypse affiliation, as listed on Jarvis' Protocol, since the cards themselves don't print it.
+- Searching for a Horsemen Card or one of its powers (e.g. "horsemen card" or "Consuming Blight") finds Apocalypse.
+- A character can now carry extra cards besides its stat card. The data check makes sure each one has a name, a kind and some rules or superpowers, and that every character it can be assigned to is in the roster.
+
 ## [3.16.0] - 2026-12-11
 
 ### Fixed

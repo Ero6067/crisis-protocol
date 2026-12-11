@@ -326,4 +326,9 @@ describe("with the real roster", () => {
     expect(leaders.length).toBeLessThan(realCharacters.length);
     expect(leaders.every(hasLeadership)).toBe(true);
   });
+
+  it("searching a Horsemen Card or one of its powers finds Apocalypse", () => {
+    for (const q of ["horsemen card", "Master of the Horsemen", "consuming blight"])
+      expect(names(realCharacters, { q })).toContain("Apocalypse");
+  });
 });

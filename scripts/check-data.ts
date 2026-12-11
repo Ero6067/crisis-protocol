@@ -148,6 +148,23 @@ for (const c of characters) {
     if (c.injured.attacks) checkAttacks(w, c.injured.attacks);
     if (c.injured.superpowers) checkPowers(w, c.injured.superpowers);
   }
+
+  // Extra cards (like Apocalypse's Horsemen Cards): each needs a name and kind, and some rules or powers.
+  const cardNames = new Set<string>();
+  for (const x of c.extraCards ?? []) {
+    const w = `${who} card ${x.name || "(unnamed)"}`;
+    if (!isText(x.name)) fail(w, "name missing");
+    if (cardNames.has(x.name)) fail(w, "listed twice");
+    cardNames.add(x.name);
+    if (!isText(x.kind)) fail(w, "kind missing");
+    if (!x.rules?.length && !x.superpowers?.length)
+      fail(w, "has neither rules nor superpowers");
+    if (x.rules && !x.rules.every(isText)) fail(w, "a rules paragraph is empty");
+    for (const id of x.eligible ?? [])
+      if (!characters.some((o) => o.index === id))
+        fail(w, `eligible character "${id}" isn't in the roster`);
+    if (x.superpowers) checkPowers(w, x.superpowers);
+  }
 }
 
 // Team Tactic cards: ids and names must be unique, and every card needs a name.

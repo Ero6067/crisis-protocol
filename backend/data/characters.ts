@@ -6151,7 +6151,7 @@ const characters: Character[] = [
       mystic: 2,
     },
 
-    affiliation: ['Avengers', 'Defenders', 'Uncanny X-Men', 'X-Force'],
+    affiliation: ['Avengers', 'Defenders', 'Servants of the Apocalypse', 'Uncanny X-Men', 'X-Force'],
     attacks: [
       {
         name: 'Adamantium Slash',
@@ -6259,7 +6259,7 @@ const characters: Character[] = [
       mystic: 3,
     },
 
-    affiliation: ['Brotherhood of Mutants', 'Cabal', 'X-Force'],
+    affiliation: ['Brotherhood of Mutants', 'Cabal', 'Servants of the Apocalypse', 'X-Force'],
     attacks: [
       {
         name: 'Claw Slash',
@@ -6631,7 +6631,7 @@ const characters: Character[] = [
       mystic: 3,
     },
 
-    affiliation: ['Brotherhood of Mutants'],
+    affiliation: ['Brotherhood of Mutants', 'Servants of the Apocalypse'],
     attacks: [
       {
         name: 'Tongue Lash',
@@ -6715,7 +6715,7 @@ const characters: Character[] = [
       mystic: 3,
     },
 
-    affiliation: ['Avengers', 'Inhumans', 'Uncanny X-Men'],
+    affiliation: ['Avengers', 'Inhumans', 'Servants of the Apocalypse', 'Uncanny X-Men'],
     attacks: [
       {
         name: 'Acrobatic Strike',
@@ -6891,7 +6891,7 @@ const characters: Character[] = [
       mystic: 4,
     },
 
-    affiliation: ['Avengers', 'X-Force', 'Thunderbolts', 'Weapon X'],
+    affiliation: ['Avengers', 'X-Force', 'Thunderbolts', 'Weapon X', 'Servants of the Apocalypse'],
     attacks: [
       {
         name: 'Stab',
@@ -7186,7 +7186,7 @@ const characters: Character[] = [
       mystic: 4,
     },
 
-    affiliation: ['Cabal', 'Hellfire Club'],
+    affiliation: ['Cabal', 'Hellfire Club', 'Servants of the Apocalypse'],
     attacks: [
       {
         name: 'Genetic Splicing',
@@ -7276,7 +7276,7 @@ const characters: Character[] = [
       mystic: 4,
     },
 
-    affiliation: ['Avengers', 'Uncanny X-Men', 'X-Force', 'New Mutants'],
+    affiliation: ['Avengers', 'Uncanny X-Men', 'X-Force', 'New Mutants', 'Servants of the Apocalypse'],
     attacks: [
       {
         name: 'Plasma Rifle',
@@ -8347,7 +8347,7 @@ const characters: Character[] = [
       mystic: 4,
     },
 
-    affiliation: ['Cabal', 'Hellfire Club', 'Sentinels'],
+    affiliation: ['Cabal', 'Hellfire Club', 'Sentinels', 'Servants of the Apocalypse'],
     attacks: [
       {
         name: 'Psionic Bolt',
@@ -8836,7 +8836,7 @@ const characters: Character[] = [
       mystic: 3,
     },
 
-    affiliation: ['X-Force', 'Brotherhood of Mutants', 'Uncanny X-Men'],
+    affiliation: ['X-Force', 'Brotherhood of Mutants', 'Uncanny X-Men', 'Servants of the Apocalypse'],
     attacks: [
       {
         name: 'Strike',
@@ -8960,7 +8960,7 @@ const characters: Character[] = [
       mystic: 4,
     },
 
-    affiliation: ['Convocation', 'Defenders', 'New Mutants', 'Uncanny X-Men'],
+    affiliation: ['Convocation', 'Defenders', 'New Mutants', 'Servants of the Apocalypse', 'Uncanny X-Men'],
     attacks: [
       {
         name: 'Soulsword',
@@ -9207,7 +9207,7 @@ const characters: Character[] = [
       mystic: 3,
     },
 
-    affiliation: ['Brotherhood of Mutants', 'Uncanny X-Men'],
+    affiliation: ['Brotherhood of Mutants', 'Servants of the Apocalypse', 'Uncanny X-Men'],
     attacks: [
       {
         name: 'Bo Staff',
@@ -10629,7 +10629,7 @@ const characters: Character[] = [
       mystic: 2,
     },
 
-    affiliation: ['New Mutants', 'Uncanny X-Men', 'Weapon X', 'X-Force'],
+    affiliation: ['New Mutants', 'Servants of the Apocalypse', 'Uncanny X-Men', 'Weapon X', 'X-Force'],
     attacks: [
       {
         name: 'Claw Slash',
@@ -12485,7 +12485,7 @@ const characters: Character[] = [
       mystic: 2,
     },
 
-    affiliation: ['Brotherhood of Mutants'],
+    affiliation: ['Brotherhood of Mutants', 'Servants of the Apocalypse'],
     attacks: [
       {
         name: 'Strike',
@@ -13989,7 +13989,7 @@ const characters: Character[] = [
       mystic: 3,
     },
 
-    affiliation: ['Uncanny X-Men'],
+    affiliation: ['Servants of the Apocalypse', 'Uncanny X-Men'],
     attacks: [
       {
         name: 'Freezing Blast',
@@ -14726,7 +14726,7 @@ const characters: Character[] = [
       mystic: 4,
     },
 
-    affiliation: ['Hellfire Club', 'Uncanny X-Men', 'X-Force'],
+    affiliation: ['Hellfire Club', 'Servants of the Apocalypse', 'Uncanny X-Men', 'X-Force'],
     attacks: [
       {
         name: 'Telekinetic Katana',
@@ -14925,12 +14925,147 @@ const characters: Character[] = [
         },
       ],
     },
+    extraCards: [
+      {
+        name: 'Master of the Horsemen',
+        kind: 'Horsemen Card',
+        rules: [
+          "Once per Turn during his Activation, Apocalypse may use 1 of the Active superpowers on any Horsemen Card that was assigned to an allied character by the Apocalypse's Horsemen Leadership.",
+          "When Apocalypse is KO'd, this card is removed from play after the effect is resolved.",
+          'During the Power Phase, this card gains 1 Evolution token.',
+          'This card can have a maximum of 6 Evolution tokens on it.',
+          'Once per Turn, while an allied character assigned a Horsemen Card is attacking, defending, or dodging, during the Modify Dice step, it may remove up to 3 Evolution tokens from this card. For each Evolution token removed by a character in this way, that character may reroll one of its dice.',
+          'An allied character assigned a Horsemen Card may spend Evolution tokens on this card as if they were power on its Stat Card to pay the power cost of superpowers on Horsemen Cards.',
+        ],
+      },
+      {
+        name: 'Death',
+        kind: 'Horsemen Card',
+        eligible: [
+          'archangel',
+          'cassandra-nova',
+          'gambit',
+          'honey-badger',
+          'iceman',
+          'psylocke',
+          'toad',
+          'wolverine',
+        ],
+        rules: [
+          'The assigned character gains the following superpowers:',
+        ],
+        superpowers: [
+          {
+            name: 'Created to End',
+            type: 'Active',
+            cost: 3,
+            text: 'During the next attack this character makes this Turn, add 1 die to the attack roll for each damage the target character has, to a maximum of 3. This superpower can be used only once per Turn.',
+          },
+          {
+            name: 'Horseman of Death',
+            type: 'Passive',
+            text: "Once per Turn, when another character is Dazed or KO'd by this character or this character is Dazed or KO'd, after the effect is resolved, Master of the Horsemen gains 3 Evolution tokens.",
+          },
+        ],
+      },
+      {
+        name: 'Famine',
+        kind: 'Horsemen Card',
+        eligible: [
+          'cassandra-nova',
+          'deadpool',
+          'gambit',
+          'iceman',
+          'magik',
+          'mister-sinister',
+          'psylocke',
+          'the-blob',
+        ],
+        rules: [
+          'The assigned character gains the following superpowers:',
+        ],
+        superpowers: [
+          {
+            name: 'Vanish Into Dust',
+            type: 'Active',
+            cost: 2,
+            text: 'Choose up to one enemy character within Range 2 of this character. If an enemy character is chosen this way, it loses 1 power. Place this character within Range 2 of its current position. This superpower can be used only once per Turn.',
+          },
+          {
+            name: 'Horseman of Famine',
+            type: 'Passive',
+            text: "At the end of this character's Activation, if no non-Dazed enemy characters are within Range 3 of it, Master of the Horsemen gains 1 Evolution token.",
+          },
+        ],
+      },
+      {
+        name: 'Pestilence',
+        kind: 'Horsemen Card',
+        eligible: [
+          'archangel',
+          'beast',
+          'cable',
+          'colossus',
+          'mister-sinister',
+          'sabretooth',
+          'the-blob',
+          'toad',
+        ],
+        rules: [
+          'The assigned character gains the following superpowers:',
+        ],
+        superpowers: [
+          {
+            name: 'Consuming Blight',
+            type: 'Active',
+            cost: 2,
+            text: 'For each enemy character within Range 2, choose one of the following effects: • If that character has the Poison, Root, or Slow special conditions, it suffers 1 damage. • That character gains one of the following special conditions: Poison, Root, or Slow. This superpower can be used only once per Turn.',
+          },
+          {
+            name: 'Horseman of Pestilence',
+            type: 'Passive',
+            text: "At the end of this character's Activation, Master of the Horsemen gains 1 Evolution token for each enemy character that gained one or more special conditions during this character's Activation.",
+          },
+        ],
+      },
+      {
+        name: 'War',
+        kind: 'Horsemen Card',
+        eligible: [
+          'beast',
+          'cable',
+          'colossus',
+          'deadpool',
+          'honey-badger',
+          'magik',
+          'sabretooth',
+          'wolverine',
+        ],
+        rules: [
+          'The assigned character gains the following superpowers:',
+        ],
+        superpowers: [
+          {
+            name: 'Fury',
+            type: 'Active',
+            cost: 2,
+            text: 'During the next attack made by this character this Turn, if the target character is within Range 2, this character may change 1 die result to a [Hit] for each [Crit] or [Wildcard] in the attack roll.',
+          },
+          {
+            name: 'Horseman of War',
+            type: 'Passive',
+            text: 'The first time each Turn this character suffers damage from an enemy effect and the first time each Turn this character deals damage, after the effect is resolved, Master of the Horsemen gains 1 Evolution token.',
+          },
+        ],
+      },
+    ],
     baseType: '65mm',
-    image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2024/07/CP107-Product-Image.webp',
+    image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2024/07/CP107_Gallery_1.webp',
     imageFocus: {
-      x: 38,
-      y: 52,
-      zoom: 1.2,
+      x: 50,
+      y: 50,
+      zoom: 1,
+      pan: 45,
     },
     painted: 'no',
     owned: 'yes',
@@ -18226,7 +18361,7 @@ const characters: Character[] = [
       mystic: 4,
     },
 
-    affiliation: ['Hellfire Club', 'X-Force'],
+    affiliation: ['Hellfire Club', 'Servants of the Apocalypse', 'X-Force'],
     attacks: [
       {
         name: 'Razor Wing Strike',

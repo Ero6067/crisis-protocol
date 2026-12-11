@@ -60,7 +60,8 @@ export const oneOf = <K extends string>(
 
 export interface RosterQuery {
   /**
-   * Search text: matches name, alias, pack code or superpower names, ignoring case.
+   * Search text: matches name, alias, pack code or superpower names, ignoring case. The names
+   * and superpowers of a character's extra cards (like Apocalypse's Horsemen Cards) count too.
    * "Leadership" also matches every character with a Leadership ability, and
    * "grunt" or "grunts" shows only the grunt units.
    */
@@ -89,6 +90,12 @@ export const filterRoster = (
         c.alias,
         c.expansion,
         ...c.superpowers.map((p) => p.name),
+        // Cards that come with the character, like Apocalypse's Horsemen Cards, and their powers.
+        ...(c.extraCards ?? []).flatMap((x) => [
+          x.name,
+          x.kind,
+          ...(x.superpowers ?? []).map((p) => p.name),
+        ]),
         hasLeadership(c) ? "Leadership" : "",
       ]
         .join(" ")

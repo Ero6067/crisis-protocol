@@ -13,7 +13,7 @@ It lists every released character (251 so far) with its pack, photo, stats, affi
 
 **Roster**
 
-- Search by name, alias, pack code or superpower. Searching "leadership" lists every character with a Leadership ability, and searching "grunt" lists only the grunt units (Hydra Troopers, Hand Ninjas and the like), which carry a squad badge in place of a threat value.
+- Search by name, alias, pack code or superpower. Searching "leadership" lists every character with a Leadership ability, and searching "grunt" lists only the grunt units (Hydra Troopers, Hand Ninjas and the like), which carry a squad badge in place of a threat value. Apocalypse's page also lists his Horsemen Cards, and searching a Horsemen power finds him.
 - Filter by affiliation or collection status, and sort by release order, name or Threat.
 - Switch between photo tiles and a compact list. The app remembers your choice.
 - Filters are kept in the address bar, so a filtered view can be bookmarked, and "Back to roster" returns to the same list.
