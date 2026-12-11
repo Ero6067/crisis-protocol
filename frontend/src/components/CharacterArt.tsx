@@ -15,7 +15,10 @@ interface Props {
 //
 // Optional `imageFocus: { x, y, zoom }` on the character frames one figure in a
 // shared pack photo: x / y are the centre of the figure (in % of the photo),
-// zoom is how far to zoom in (1 = whole photo).
+// zoom is how far to zoom in (1 = whole photo). A zoom below 1 shrinks the photo
+// (e.g. to keep a figure clear of the threat badge). That suits a transparent
+// photo as it is; for one with a plain background, `fill` paints that colour
+// around it so the frame shows no border.
 const CharacterArt = ({ character, alt = "", placeholderSize }: Props) => {
   const [failed, setFailed] = useState(false);
   const src = imageSrc(character);
@@ -37,7 +40,19 @@ const CharacterArt = ({ character, alt = "", placeholderSize }: Props) => {
   // Zoom in and move the focus point (x%, y% of the photo) to the centre of the frame.
   const f = character.imageFocus;
   const style: CSSProperties | undefined = f
-    ? { transform: `scale(${f.zoom}) translate(${50 - f.x}%, ${50 - f.y}%)` }
+    ? {
+        transform: `scale(${f.zoom}) translate(${50 - f.x}%, ${50 - f.y}%)`,
+        // A shadow far wider than the frame fills the space around a shrunk photo,
+        // and an outline drawn just inside its edge hides the photo's slightly
+        // grey compression fringe, so no seam shows.
+        ...(f.fill
+          ? {
+              boxShadow: `0 0 0 100vmax ${f.fill}`,
+              outline: `3px solid ${f.fill}`,
+              outlineOffset: "-3px",
+            }
+          : {}),
+      }
     : undefined;
 
   return (

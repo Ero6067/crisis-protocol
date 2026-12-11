@@ -73,7 +73,10 @@ export interface InjuredSide {
 export interface ImageFocus {
   x: number;
   y: number;
+  /** Below 1 shrinks the photo inside its frame: fine for a transparent photo, otherwise give `fill`. */
   zoom: number;
+  /** The photo's own plain background colour (e.g. "#000"), shown around a photo shrunk below zoom 1. */
+  fill?: string;
 }
 
 export interface Character {

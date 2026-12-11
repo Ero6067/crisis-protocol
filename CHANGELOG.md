@@ -8,6 +8,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.15.4] - 2026-12-11
+
+### Fixed
+- Re-centred 74 character photos so the figure sits in the middle of its tile and character page, checked against every one of the 248 photos.
+  - In shared pack photos, each figure is now framed on itself, measured from the photo rather than estimated. The figure's own effects (lightning, flames, smoke) count as part of it. Most of these photos have a transparent background, so a figure near the edge of the photo can still be centred.
+  - Photos with a solid background that were moved past their edge, leaving an empty strip down one side, now stop at the edge (e.g. Ultron, Metal Tyrant, Crossbones, Merciless Merc and Spectacular Spider-Man).
+  - Apocalypse is now framed on Apocalypse rather than the whole pack photo.
+  - Shadowcat is framed on Kitty and Lockheed together, rather than on Lockheed alone.
+- The scenery photos were already centred and are unchanged.
+
+### Removed
+- The 61 stored card-art photos those characters used to have (3.6 MB). Nothing in the app uses them any more.
+
+### Changed
+- 63 characters now use a photo of their own model from AMG's product pages, instead of the old pack-card art (with its logo and name banner) stored in the app. Examples include Colossus, Magik, Hulk, Black Panther, Thor, Kingpin, the Inhumans, Spider-Man, Cyclops, Wolverine, Deadpool, Blade, Gambit, Rogue, Ms. Marvel and the Mystic Arts characters. Where AMG's photo shows the figure off to one side, it is framed on that character. Where a photo shows two characters, such as Ms. Marvel, each is framed on its own figure. Green Goblin uses AMG's square studio shot, because the tall photo of him on the bridge cut off his head in the square tile. In the studio shot he fills the top-left corner, under the threat badge, so his photo is shrunk slightly inside its black background. He now sits clear of the badge, with nothing cut off.
+- Doctor Strange (CP23) uses AMG's transparent studio shot of him and Wong, shown in full and centred, so nothing in the photo is cut off and the two figures keep their true size relative to each other. AMG has no photo of this Strange without Wong, and its street photo had him at the far left edge, where he couldn't be centred.
+- A character's photo framing can now shrink a photo. A transparent photo shows the tile's own background around it. A photo with a plain background gets a fill in its own background colour, so no border shows in light or dark mode, and an edge line hides the faint grey fringe that compression leaves on such photos.
+- 67 characters still use the stored card art or the Asmodee store photo, because AMG's site has no photo of that model on its own. This includes the original core set, the retired packs whose pages are gone (e.g. CP08–CP32), Iron Man (Hulkbuster), Hood (Possessed), Honey Badger, Valkyrie, and the Black Order, Rocket and Groot sculpts.
+
 ## [3.15.3] - 2026-12-10
 
 ### Fixed

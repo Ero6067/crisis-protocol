@@ -102,11 +102,13 @@ for (const c of characters) {
     fail(who, "painted but not owned");
   if (!isText(c.image)) fail(who, "image missing");
   if (c.imageFocus) {
-    const { x, y, zoom } = c.imageFocus;
+    const { x, y, zoom, fill } = c.imageFocus;
     if (!(x >= 0 && x <= 100 && y >= 0 && y <= 100))
       fail(who, "imageFocus x and y must be from 0 to 100");
-    if (!(zoom >= 1 && zoom <= 5))
-      fail(who, "imageFocus zoom must be from 1 to 5");
+    if (!(zoom >= 0.5 && zoom <= 5))
+      fail(who, "imageFocus zoom must be from 0.5 to 5");
+    if (fill !== undefined && !isText(fill))
+      fail(who, "imageFocus fill must be a colour");
   }
   if (!c.affiliation.every(isText)) fail(who, "affiliation has an empty name");
   else if (c.affiliation.length === 0 && !GRUNTS.includes(c.index))
