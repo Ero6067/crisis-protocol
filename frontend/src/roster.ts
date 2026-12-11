@@ -1,5 +1,6 @@
 // Roster filtering and sorting. Plain functions with no React, so they can be tested on their own.
 import { isYes, compareExpansion } from "./utils";
+import { isGrunt } from "../../shared/grunts.ts";
 import type { Character } from "../../shared/types";
 
 export type CollectionKey =
@@ -60,7 +61,8 @@ export const oneOf = <K extends string>(
 export interface RosterQuery {
   /**
    * Search text: matches name, alias, pack code or superpower names, ignoring case.
-   * "Leadership" also matches every character with a Leadership ability.
+   * "Leadership" also matches every character with a Leadership ability, and
+   * "grunt" or "grunts" shows only the grunt units.
    */
   q: string;
   /** Only characters with this affiliation; '' for all. */
@@ -75,11 +77,13 @@ export const filterRoster = (
   { q, affiliation, collection, sort }: RosterQuery,
 ): Character[] => {
   const needle = q.trim().toLowerCase();
+  const gruntsOnly = needle === "grunt" || needle === "grunts";
   return characters
     .filter(COLLECTION_FILTERS[collection].test)
     .filter((c) => !affiliation || c.affiliation.includes(affiliation))
     .filter((c) => {
       if (!needle) return true;
+      if (gruntsOnly) return isGrunt(c);
       const hay = [
         c.name,
         c.alias,

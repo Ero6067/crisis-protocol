@@ -7,13 +7,13 @@
 
 A collection tracker and character reference for **Marvel: Crisis Protocol**, the tabletop miniatures game by Atomic Mass Games.
 
-It lists every released character (248 so far) with its pack, photo, stats, affiliations, attacks and superpowers, and tracks which miniatures I own and have painted. It also tracks which Team Tactic and Crisis cards I own.
+It lists every released character (251 so far) with its pack, photo, stats, affiliations, attacks and superpowers, and tracks which miniatures I own and have painted. It also tracks which Team Tactic and Crisis cards I own.
 
 ## Features
 
 **Roster**
 
-- Search by name, alias, pack code or superpower. Searching "leadership" lists every character with a Leadership ability.
+- Search by name, alias, pack code or superpower. Searching "leadership" lists every character with a Leadership ability, and searching "grunt" lists only the grunt units (Hydra Troopers, Hand Ninjas and the like), which carry a squad badge in place of a threat value.
 - Filter by affiliation or collection status, and sort by release order, name or Threat.
 - Switch between photo tiles and a compact list. The app remembers your choice.
 - Filters are kept in the address bar, so a filtered view can be bookmarked, and "Back to roster" returns to the same list.
@@ -91,6 +91,7 @@ backend/
   data/tactics.ts      every Team Tactic card
   data/crisis.ts       every Crisis Card
 shared/types.ts        the shape of a character, a tactic card and a crisis card, used by both backend and frontend
+shared/grunts.ts       how the app tells a grunt unit from a character (its "Grunts [...]" ability)
 frontend/src/
   screens/             the roster, character, Team Tactics, tactic card, Crisis Cards and crisis card pages
   components/          header, footer, tiles, list and character art

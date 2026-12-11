@@ -3,6 +3,8 @@ import { Link, useParams, useLocation } from "react-router";
 import { useCharacters } from "../data";
 import { cardSide, type Side } from "../cardSide";
 import CharacterArt from "../components/CharacterArt";
+import GruntIcon from "../components/GruntIcon";
+import { isGrunt } from "../../../shared/grunts.ts";
 import {
   show,
   speedName,
@@ -185,10 +187,22 @@ const CharacterScreen = () => {
             ) : (
               <>
                 <div className="stat-row">
-                  <div className="stat stat--threat">
-                    <b>{show(s.points)}</b>
-                    <span>Threat</span>
-                  </div>
+                  {isGrunt(character) ? (
+                    <div
+                      className="stat stat--grunt"
+                      title="Grunt unit: no threat of its own"
+                    >
+                      <b>
+                        <GruntIcon />
+                      </b>
+                      <span>Grunt</span>
+                    </div>
+                  ) : (
+                    <div className="stat stat--threat">
+                      <b>{show(s.points)}</b>
+                      <span>Threat</span>
+                    </div>
+                  )}
                   <div
                     className={`stat ${changedStat("health") ? "is-changed" : ""}`}
                   >

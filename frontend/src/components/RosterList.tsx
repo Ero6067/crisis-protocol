@@ -1,5 +1,7 @@
 import { Link } from "react-router";
+import GruntIcon from "./GruntIcon";
 import { isYes, shownAffiliations } from "../utils";
+import { isGrunt } from "../../../shared/grunts.ts";
 import type { Character } from "../../../shared/types";
 
 interface Props {
@@ -37,7 +39,15 @@ const RosterList = ({ characters, from, onAffiliation }: Props) => (
               </Link>
             </th>
             <td className="roster-list__threat">
-              {threat ? (
+              {isGrunt(c) ? (
+                <span
+                  className="roster-list__grunt"
+                  title="Grunt unit: no threat of its own"
+                >
+                  <GruntIcon />
+                  <small>Grunt</small>
+                </span>
+              ) : threat ? (
                 <span className="roster-list__threat-value">
                   <small>Threat </small>
                   {threat}

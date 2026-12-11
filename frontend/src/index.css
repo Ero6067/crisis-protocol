@@ -17,6 +17,7 @@
   --hero-red: #e8232f;
   --hero-red-dark: #a3121b;
   --threat: #ffc93c;
+  --grunt: #a9b8cc; /* steel grey: grunt units, which have no threat */
   --power: #5b6cff; /* power costs, on attacks and superpowers */
   --injured: #f28c38; /* the orange of a stat card's injured side */
   --owned: #4ade80;
@@ -69,6 +70,7 @@
 
   --hero-red: #d71f2a;
   --threat: #b07800;
+  --grunt: #6b7c93;
   --power: #4252e0;
   --injured: #e07a20;
   --owned: #1f9d55;
@@ -579,6 +581,27 @@ h3,
   color: var(--muted);
 }
 
+.roster-list__grunt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--grunt);
+}
+
+.roster-list__grunt .grunt-icon {
+  width: 1.6rem;
+  height: 1.2rem;
+  margin: 0;
+}
+
+/* Like the threat value, the label shows only on phones (see the media query below). */
+.roster-list__grunt small {
+  display: none;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
 .roster-list__not-owned,
 .roster-list__none {
   color: var(--muted);
@@ -950,7 +973,8 @@ button.chip:focus-visible {
     width: auto;
   }
 
-  .roster-list__threat-value small {
+  .roster-list__threat-value small,
+  .roster-list__grunt small {
     display: inline;
   }
 
@@ -1058,6 +1082,19 @@ button.chip:focus-visible {
   padding: 0.3rem 0.45rem 0.2rem;
   clip-path: polygon(15% 0, 100% 0, 85% 100%, 0 100%);
   box-shadow: 0 2px 0 #000;
+}
+
+.threat-badge--grunt {
+  background: var(--grunt);
+  padding-bottom: 0.25rem;
+}
+
+.grunt-icon {
+  display: block;
+  width: 2rem;
+  height: 1.5rem;
+  margin: 0.1rem auto 0;
+  fill: currentColor;
 }
 
 .threat-badge small {
@@ -1350,6 +1387,20 @@ a.chip:hover {
 
 .stat--threat b {
   color: var(--threat);
+}
+
+.stat--grunt {
+  border-top-color: var(--grunt);
+}
+
+.stat--grunt b {
+  color: var(--grunt);
+}
+
+.stat--grunt .grunt-icon {
+  width: 3.2rem;
+  height: 2.4rem;
+  margin: 0 auto;
 }
 
 .stat--physical {

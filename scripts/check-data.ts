@@ -12,13 +12,12 @@ import type {
   Statistics,
   Superpower,
 } from "../shared/types.ts";
+import { isGrunt } from "../shared/grunts.ts";
 
 const problems: string[] = [];
 const fail = (who: string, msg: string): void => {
   problems.push(`${who}: ${msg}`);
 };
-
-const GRUNTS = ["hydra-troopers", "hand-ninjas"]; // grunt cards have no threat value
 
 const isInt = (v: unknown, min: number, max: number): v is number =>
   Number.isInteger(v) && (v as number) >= min && (v as number) <= max;
@@ -102,7 +101,9 @@ for (const c of characters) {
     fail(who, "painted but not owned");
   if (!isText(c.image)) fail(who, "image missing");
   if (c.imageFocus) {
-    const { x, y, zoom, fill } = c.imageFocus;
+    const { x, y, zoom, fill, pan } = c.imageFocus;
+    if (pan !== undefined && !(pan >= 0 && pan <= 100))
+      fail(who, "imageFocus pan must be from 0 to 100");
     if (!(x >= 0 && x <= 100 && y >= 0 && y <= 100))
       fail(who, "imageFocus x and y must be from 0 to 100");
     if (!(zoom >= 0.5 && zoom <= 5))
@@ -111,12 +112,12 @@ for (const c of characters) {
       fail(who, "imageFocus fill must be a colour");
   }
   if (!c.affiliation.every(isText)) fail(who, "affiliation has an empty name");
-  else if (c.affiliation.length === 0 && !GRUNTS.includes(c.index))
+  else if (c.affiliation.length === 0 && !isGrunt(c))
     fail(who, "no affiliation listed");
 
   // Grunts have no threat; a stub may not have one until AMG publishes its card.
   const points = c.statistics.points;
-  if (GRUNTS.includes(c.index)) {
+  if (isGrunt(c)) {
     if (points !== null)
       fail(who, `grunts have no threat, but this has ${points}`);
   } else if (

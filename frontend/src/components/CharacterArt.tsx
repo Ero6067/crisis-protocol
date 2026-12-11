@@ -18,7 +18,8 @@ interface Props {
 // zoom is how far to zoom in (1 = whole photo). A zoom below 1 shrinks the photo
 // (e.g. to keep a figure clear of the threat badge). That suits a transparent
 // photo as it is; for one with a plain background, `fill` paints that colour
-// around it so the frame shows no border.
+// around it so the frame shows no border. `pan` picks which part of a wide photo
+// fills the square first, for a figure near its side; x / y are then % of that square.
 const CharacterArt = ({ character, alt = "", placeholderSize }: Props) => {
   const [failed, setFailed] = useState(false);
   const src = imageSrc(character);
@@ -42,6 +43,9 @@ const CharacterArt = ({ character, alt = "", placeholderSize }: Props) => {
   const style: CSSProperties | undefined = f
     ? {
         transform: `scale(${f.zoom}) translate(${50 - f.x}%, ${50 - f.y}%)`,
+        // Which part of a wide / tall photo the square shows before zooming.
+        // Only the longer side has room to move, so the same % serves both axes.
+        ...(f.pan !== undefined ? { objectPosition: `${f.pan}% ${f.pan}%` } : {}),
         // A shadow far wider than the frame fills the space around a shrunk photo,
         // and an outline drawn just inside its edge hides the photo's slightly
         // grey compression fringe, so no seam shows.

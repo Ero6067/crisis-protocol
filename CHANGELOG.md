@@ -8,6 +8,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.16.0] - 2026-12-11
+
+### Fixed
+- Crossbones, Merciless Merc (CP143) sits in the middle of his tile again. 3.15.4 framed him well to the right of his figure, leaving him off-centre to the left. He is now framed on his figure and base.
+- Hydra Troopers no longer show a cut-off edge in light mode. Their black-background photo was framed past its left edge, which showed as a light strip in light mode. They now use AMG's transparent version of the same studio photo, which sits on the tile's own background in both modes and is framed on the three troopers in full.
+- Ultron, Metal Tyrant (CP143) is centred in his tile, with his head and base in full. He stands near the right edge of AMG's wide photo, outside the middle part a square tile shows, so the photo used to be zoomed in hard and cut him off.
+
+### Added
+- Three grunt units, entered from the stat cards in the box, since AMG doesn't publish these cards online. Like Hydra Troopers and Hand Ninjas, they have no threat or affiliation, and each is marked as owned, unpainted. The roster now has 251 characters.
+  - Ultron Drones (CP143), which Ultron, Metal Tyrant places into play. Its photo is the drone group from Ultron's CP143 photo.
+  - S.H.I.E.L.D. Agents (CP55), Nick Fury's grunts. Its photo is the three agents from AMG's studio shot of the pack.
+  - Sand Construct (CP156), Sandman's grunts. Its photo is a construct from AMG's photo of the pack.
+- Searching "grunt" or "grunts" on the roster lists only the grunt units: Hydra Troopers, Hand Ninjas, Ultron Drones, S.H.I.E.L.D. Agents and Sand Construct.
+- Grunt units show a steel-grey squad badge where a character's threat badge goes, on their tile, in the list view and on their character page. Before, the list view showed them as "threat not published yet" and the character page showed a blank threat.
+- A character's photo framing can pan across a wide photo, choosing which part fills the square tile before it is zoomed. A figure near the side of a wide photo can now be framed without being cut off.
+
+### Changed
+- The app now recognises a grunt from its "Grunts [...]" ability, rather than from a hand-kept list in the data check, so a new grunt card is picked up as soon as it's entered.
+- Baron Helmut Zemo (CP143) uses AMG's street-scene photo of his figure, like the rest of the CP143 characters, instead of the 2019-vs-2023 comparison photo.
+
 ## [3.15.4] - 2026-12-11
 
 ### Fixed

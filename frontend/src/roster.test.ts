@@ -15,6 +15,7 @@ import {
   type RosterQuery,
 } from "./roster";
 import { makeCharacter } from "./test/makeCharacter";
+import { isGrunt } from "../../shared/grunts.ts";
 import realCharacters from "../../backend/data/characters.ts";
 import type { Character } from "../../shared/types";
 
@@ -163,6 +164,50 @@ describe("searching for Leadership", () => {
     // Storm has an Active superpower and Magneto the default Passive one.
     expect(hasLeadership(storm)).toBe(false);
     expect(hasLeadership(magneto)).toBe(false);
+  });
+});
+
+describe("searching for grunts", () => {
+  const troopers = makeCharacter({
+    name: "Hydra Troopers",
+    superpowers: [{ name: "Grunts [Red Skull, Master of Hydra]", type: "Passive" }],
+  });
+  // The Grunts keyword can share a line with others, as on the Ultron Drones card.
+  const drones = makeCharacter({
+    name: "Ultron Drones",
+    superpowers: [
+      {
+        name: "Flight, Grunts [Ultron, Metal Tyrant], Immunity [Bleed, Poison]",
+        type: "Passive",
+      },
+    ],
+  });
+  // A character whose ability merely mentions grunts is not one.
+  const boss = makeCharacter({
+    name: "Sergeant",
+    superpowers: [{ name: "Grunt Work Bonus", type: "Active", cost: 1 }],
+  });
+  const team = [storm, troopers, drones, boss];
+
+  it("'grunt' and 'grunts' show only the grunt units, ignoring capitals", () => {
+    const grunts = ["Hydra Troopers", "Ultron Drones"];
+    expect(names(team, { q: "grunt", sort: "name" })).toEqual(grunts);
+    expect(names(team, { q: " Grunts ", sort: "name" })).toEqual(grunts);
+  });
+
+  it("knows which characters are grunts", () => {
+    expect(isGrunt(troopers)).toBe(true);
+    expect(isGrunt(drones)).toBe(true);
+    expect(isGrunt(boss)).toBe(false);
+    expect(isGrunt(storm)).toBe(false);
+  });
+
+  it("every grunt in the real roster has no threat, and everyone else has one or is a stub", () => {
+    for (const c of realCharacters) {
+      if (isGrunt(c)) expect(c.statistics.points, c.name).toBeNull();
+      else if (c.dataStatus !== "stub")
+        expect(c.statistics.points, c.name).not.toBeNull();
+    }
   });
 });
 

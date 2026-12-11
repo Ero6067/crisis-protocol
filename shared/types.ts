@@ -77,6 +77,12 @@ export interface ImageFocus {
   zoom: number;
   /** The photo's own plain background colour (e.g. "#000"), shown around a photo shrunk below zoom 1. */
   fill?: string;
+  /**
+   * For a wide (or tall) photo, which part of it fills the square frame before x / y / zoom
+   * apply: 0 = the left (top) edge, 50 = the middle (the default), 100 = the right (bottom) edge.
+   * Lets a figure near the side of a wide photo be framed without cutting it off.
+   */
+  pan?: number;
 }
 
 export interface Character {

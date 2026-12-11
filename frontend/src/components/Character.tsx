@@ -1,6 +1,8 @@
 import { Link } from "react-router";
 import CharacterArt from "./CharacterArt";
+import GruntIcon from "./GruntIcon";
 import { show, isYes, isStub, shownAffiliations } from "../utils";
+import { isGrunt } from "../../../shared/grunts.ts";
 import type { Character as CharacterData } from "../../../shared/types";
 
 interface Props {
@@ -13,6 +15,7 @@ const Character = ({ character, from }: Props) => {
   const { statistics: s, defence: d } = character;
   const stub = isStub(character);
   const affiliations = shownAffiliations(character);
+  const grunt = isGrunt(character);
 
   return (
     <Link
@@ -20,13 +23,21 @@ const Character = ({ character, from }: Props) => {
       state={{ from }}
       className="char-card"
       aria-label={`${character.name}, ${character.expansion}${
-        s.points ? `, Threat ${s.points}` : ""
+        grunt ? ", Grunt" : s.points ? `, Threat ${s.points}` : ""
       }`}
     >
       <div className="char-card__art">
         <CharacterArt character={character} />
 
-        {s.points ? (
+        {grunt ? (
+          <div
+            className="threat-badge threat-badge--grunt"
+            title="Grunt unit: no threat of its own"
+          >
+            <small>Grunt</small>
+            <GruntIcon />
+          </div>
+        ) : s.points ? (
           <div className="threat-badge" title="Threat">
             <small>Threat</small>
             {s.points}
