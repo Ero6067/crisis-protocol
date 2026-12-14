@@ -8,6 +8,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.17.4] - 2026-12-14
+
+### Fixed
+- Vulture, Shocker, Electro and Sandman (CP156) use AMG's solo gallery photos instead of crops of the box photo, each centered with their whole base in view.
+- 23 more characters use AMG's solo gallery photos instead of a box or group photo that showed other units' bases, each centered in their tile: Mighty Thor, Lady Sif, Thor (Hero of Midgard) and Loki (Prince of Lies) (CP91), Shang-Chi and Silver Sable (CP69), Weapon X and Maverick (CP109), Bishop and Nightcrawler (CP112), Professor X and Shadow King (CP151), Angel and Archangel (CP152), Sunspot and Warlock (CP153), Gwenom and Scarlet Spider (CP155), Black Panther (Chosen of Bast) and Namor (CP158), Wrecking Crew (CP162), Ronin (CP168) and Dracula (CP245).
+- Reframed 125 tiles from CP74 onward so each miniature's body (not just its base) sits in the middle of the tile, with the whole mini in frame. Small or distant minis are zoomed in to cut empty space above and below, while busy backdrops such as Spider-Woman's rooftop and King T'Challa's waterfall stay in view.
+- Fine-tuned 10 of those tiles: Hydra Troopers are centered on the troopers, Loki, Bishop, Skurge (on his head) and Psylocke (on her body, not her sword) shift left, Nightcrawler and Sunspot shift right, Warriors Three show their whole bases, and Heimdall, Skurge, Psylocke, Sunspot and Archangel are zoomed in a little, with Archangel raised.
+- Loki, God of Mischief (CP12) is zoomed in and centered so Thor, who shares his photo, is cropped out except for a sliver of cape. AMG no longer has a solo photo of this sculpt.
+
 ## [3.17.3] - 2026-12-14
 
 ### Fixed
