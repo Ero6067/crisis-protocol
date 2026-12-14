@@ -8,6 +8,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.17.5] - 2026-12-14
+
+### Fixed
+- Reframed 98 tiles before CP74 so each miniature's body sits in the middle of the tile with the whole mini in frame, zooming in on small or distant minis and keeping busy backdrops such as Kingpin's warehouse and Moon Knight's moon in view.
+- Green Goblin is zoomed in, and Doctor Strange is centered on Strange with his own head in frame, with Wong pushed to the edge of the shared photo.
+- Baron Zemo (CP01) is zoomed back in so he fills his tile, with his head and base in view.
+
 ## [3.17.4] - 2026-12-14
 
 ### Fixed
