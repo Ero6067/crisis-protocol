@@ -9,9 +9,11 @@ interface Props {
   character: CharacterData;
   /** Roster URL to return to from the detail page. */
   from: string;
+  /** Hide the Owned flag, e.g. in My Collection where every tile is owned. */
+  hideOwned?: boolean;
 }
 
-const Character = ({ character, from }: Props) => {
+const Character = ({ character, from, hideOwned = false }: Props) => {
   const { statistics: s, defence: d } = character;
   const stub = isStub(character);
   const affiliations = shownAffiliations(character);
@@ -45,7 +47,7 @@ const Character = ({ character, from }: Props) => {
         ) : null}
 
         <div className="status-flags">
-          {isYes(character.owned) && (
+          {!hideOwned && isYes(character.owned) && (
             <span className="flag flag--owned">Owned</span>
           )}
           {isYes(character.painted) && (

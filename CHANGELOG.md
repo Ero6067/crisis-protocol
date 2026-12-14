@@ -8,6 +8,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.17.7] - 2026-12-14
+
+### Changed
+- Tiles in My Collection, Painted and Unpainted no longer show the Owned badge, since everything in those views is owned.
+
+## [3.17.6] - 2026-12-14
+
+### Fixed
+- Black Panther (CP07) is zoomed out a little so the top of his head is no longer cut off.
+- Hood (Possessed) uses AMG's product photo, zoomed in on him, front-facing with his whole base in view. Hulkbuster keeps its street-scene photo, recentered on the Hulkbuster's body, and Iron Man (Hulkbuster) now uses the same scene zoomed in on the Iron Man suit instead of a card image showing both minis.
+- Mysterio is recentered on his head and torso, Doctor Strange (Sorcerer Supreme) is raised, zoomed in a little and centered on his head, Nick Fury is zoomed out so his base is in view and centered on his head, and Sin is zoomed in closer and centered.
+
 ## [3.17.5] - 2026-12-14
 
 ### Fixed

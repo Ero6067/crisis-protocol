@@ -170,6 +170,7 @@ const HomeScreen = () => {
                 key={character.index}
                 character={character}
                 from={from}
+                hideOwned={collection !== "all" && collection !== "wanted"}
               />
             ))}
           </div>
