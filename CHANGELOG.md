@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.17.8] - 2026-12-14
+
+### Changed
+- Character tiles no longer show a Painted badge; the Painted and Unpainted filters cover it.
+
 ## [3.17.7] - 2026-12-14
 
 ### Changed

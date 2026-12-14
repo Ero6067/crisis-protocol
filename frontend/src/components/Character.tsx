@@ -50,9 +50,6 @@ const Character = ({ character, from, hideOwned = false }: Props) => {
           {!hideOwned && isYes(character.owned) && (
             <span className="flag flag--owned">Owned</span>
           )}
-          {isYes(character.painted) && (
-            <span className="flag flag--painted">Painted</span>
-          )}
           {stub && <span className="flag flag--pending">Stats pending</span>}
         </div>
       </div>

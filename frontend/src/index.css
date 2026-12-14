@@ -1129,10 +1129,6 @@ button.chip:focus-visible {
   background: var(--owned);
 }
 
-.flag--painted {
-  background: var(--painted);
-}
-
 .flag--pending {
   background: var(--pending);
   color: var(--text);
