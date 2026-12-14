@@ -8,6 +8,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.17.3] - 2026-12-14
+
+### Fixed
+- Carnage (CP50) is centered in his tile, with his tendrils and whole base in view.
+- Magik (CP57) is zoomed in a little and centered on her figure, with her whole base in view.
+- Recentered 18 tiles after CP57 whose figures sat off to one side: Gambit, Sin, Viper, both Ms. Marvels, Scarlet Witch, Quicksilver, Hood, Hydra Troopers, Baron Strucker, Elektra, Black Swan, Crimson Dynamo, Warriors Three, Psylocke, Invincible Iron Man, Captain America (First Avenger) and Exodus. Gambit is also zoomed in a little.
+- Ms. Marvel (Embiggened) now shows her big figure instead of being cut off at the tile's edge.
+- Warriors Three and Hydra Troopers no longer show a blank strip at one edge of their tiles.
+- Iceman and Shadowcat (CP96) use AMG's solo gallery photos of them on a city street instead of crops of the box photo, centered with their whole bases in view.
+- Nova (CP126) uses AMG's solo gallery photo of him on a rooftop instead of a crop of the box photo, centered with his whole base in view.
+
 ## [3.17.2] - 2026-12-13
 
 ### Fixed
