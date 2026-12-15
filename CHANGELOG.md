@@ -8,6 +8,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.18.2] - 2026-12-14
+
+### Changed
+- Brought in main's 3.17.9 changes. The List Builder's picker now leaves out alternate forms (like Wasp (Tiny)) and Iron Man (Hulkbuster), which come with another character, as well as grunts.
+
+## [3.18.1] - 2026-12-14
+
+### Added
+- Leadership checks in the List Builder's squad preview.
+  - Leaders are marked with a ★ in the squad picker.
+  - For each available Squad Affiliation it says whose Leadership is active, that none is when no leader of that affiliation is in the squad, or that one must be picked when there are several.
+  - Leaders whose affiliation the squad can't use are listed as inactive.
+  - Dormammu and Onslaught, whose Leadership says the Squad must use their affiliation, set the Squad Affiliation themselves.
+
 ## [3.18.0] - 2026-12-14
 
 ### Added

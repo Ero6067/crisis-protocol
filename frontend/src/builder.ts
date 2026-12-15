@@ -2,6 +2,7 @@
 // From AMG's Core Rules (Earth's Mightiest Core Set, v1.4) and the Formats document (effective 12/1/2026).
 import type { Character, CrisisCard, TacticCard } from "../../shared/types";
 import { isStub } from "./utils";
+import { onRoster } from "../../shared/forms.ts";
 
 /** A Roster: 10 characters, 10 Team Tactic cards, 5 Secure and 5 Extract Crisis Cards. */
 export const ROSTER_LIMITS = {
@@ -58,11 +59,12 @@ export const emptyList = (): RosterList => ({
 export const THREAT_LEVELS = [15, 16, 17, 18, 19, 20] as const;
 
 /**
- * Characters that can go on a Roster here: ones with a Threat value.
- * Grunt units (no Threat of their own) and characters still waiting for their stat card are left out.
+ * Characters that can go on a Roster here: the ones on the app's roster that have a Threat value.
+ * Left out: grunt units (no Threat of their own), alternate forms like Wasp (Tiny) and reserves like
+ * Iron Man (Hulkbuster) (they come with another character), and characters still waiting for their stat card.
  */
-export const isPickable = (c: Character): boolean =>
-  !isStub(c) && typeof c.statistics.points === "number";
+export const isPickable = (c: Character, all: Character[]): boolean =>
+  !isStub(c) && typeof c.statistics.points === "number" && onRoster(c, all);
 
 /** The Alter Ego, which identifies the same character across versions. Falls back to the name. */
 export const alterEgo = (c: Character): string => c.alias || c.name;
@@ -152,12 +154,55 @@ export const rosterIssues = (list: RosterList, data: ListData): string[] => {
   return issues;
 };
 
+/** One Leadership ability a character brings, and the affiliation it needs. */
+export interface Leader {
+  character: Character;
+  /** The ability's name, without its "(Affiliation: …)" tag. */
+  power: string;
+  affiliation: string;
+  /** True for leaders like Dormammu whose Squad must use their affiliation and Leadership. */
+  forces: boolean;
+}
+
+/** A Squad Affiliation the squad can use, and the leaders whose Leadership it would turn on. */
+export interface AffiliationOption {
+  name: string;
+  leaders: Leader[];
+  /** Taken because a leader forces it, not because more than half the squad shares it. */
+  forced: boolean;
+}
+
+/**
+ * The Leadership abilities on a character's (healthy) stat card. The affiliation comes from the
+ * name's tag: "A Day Unlike Any Other (Affiliation: Avengers)", or "Shadow War (Criminal Syndicate)".
+ */
+export const leadersOf = (c: Character): Leader[] =>
+  c.superpowers
+    .filter((p) => p.type === "Leadership")
+    .flatMap((p) => {
+      const m = p.name.match(/^(.*?)\s*\((?:Affiliation:\s*)?([^)]+)\)\s*$/);
+      if (!m) return [];
+      return [
+        {
+          character: c,
+          power: m[1],
+          affiliation: m[2].trim(),
+          forces: /must use this Leadership/i.test(p.text ?? "") &&
+            /Squad is affiliated with/i.test(p.text ?? ""),
+        },
+      ];
+    });
+
 export interface SquadCheck {
   threat: number;
   /** Alter Egos shared by more than one squad character. */
   duplicates: string[];
   /** Affiliations more than half the squad share: the ones it can use as its Squad Affiliation. */
   affiliations: string[];
+  /** The Squad Affiliations available, each with the leaders that would make its Leadership active. */
+  options: AffiliationOption[];
+  /** Leaders in the squad whose affiliation the squad can't use, so their Leadership stays off. */
+  inactive: Leader[];
   issues: string[];
 }
 
@@ -171,12 +216,27 @@ export const checkSquad = (squad: Character[], maxThreat: number): SquadCheck =>
     .filter((a) => a.count * 2 > squad.length)
     .map((a) => a.name);
 
+  const leaders = squad.flatMap(leadersOf);
+  const forced = [...new Set(leaders.filter((l) => l.forces).map((l) => l.affiliation))];
+  // A forcing leader (Dormammu, Onslaught) fixes the Squad Affiliation; otherwise any majority one.
+  const names = forced.length ? forced : affiliations;
+  const options: AffiliationOption[] = names.map((name) => ({
+    name,
+    leaders: leaders.filter((l) => l.affiliation === name),
+    forced: forced.includes(name),
+  }));
+  const inactive = leaders.filter((l) => !names.includes(l.affiliation));
+
   const issues: string[] = [];
   if (threat > maxThreat)
     issues.push(`Threat ${threat} is over the Maximum Threat of ${maxThreat}.`);
   for (const d of duplicates)
     issues.push(`Two characters share the Alter Ego ${d}.`);
-  return { threat, duplicates, affiliations, issues };
+  if (forced.length > 1)
+    issues.push(
+      `${forced.join(" and ")} leaders each force their own Squad Affiliation; only one can be used.`,
+    );
+  return { threat, duplicates, affiliations, options, inactive, issues };
 };
 
 /** Reads a saved list, falling back to an empty one if it's missing or broken. */

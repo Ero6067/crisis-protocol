@@ -18,6 +18,7 @@ import {
   isLegalCrisis,
   isLegalTactic,
   isPickable,
+  leadersOf,
   parseList,
   resolveList,
   rosterIssues,
@@ -80,7 +81,7 @@ const BuilderScreen = () => {
     !needle || fields.join(" ").toLowerCase().includes(needle);
 
   const pickCharacters = allCharacters
-    .filter(isPickable)
+    .filter((c) => isPickable(c, allCharacters))
     .filter((c) => !ownedOnly || isYes(c.owned))
     .filter((c) => matches(c.name, c.alias, c.expansion, ...c.affiliation))
     .sort((a, b) => compareExpansion(a.expansion, b.expansion));
@@ -398,8 +399,9 @@ const BuilderScreen = () => {
         <p className="builder__hint">
           Pick characters from your Roster for one game. Their Threat must add
           up to no more than the Crisis's Maximum Threat, and no two can share
-          an Alter Ego. You'll also pick up to {SQUAD_TACTICS} of your Team
-          Tactics.
+          an Alter Ego. A leader's Leadership (★) is active only when more
+          than half the squad shares its affiliation. You'll also pick up to{" "}
+          {SQUAD_TACTICS} of your Team Tactics.
         </p>
         {roster.characters.length === 0 ? (
           <p className="builder__hint">Add characters to the Roster first.</p>
@@ -417,7 +419,18 @@ const BuilderScreen = () => {
                   checked={list.squad.includes(c.index)}
                   onChange={() => update({ squad: toggle(list.squad, c.index) })}
                 />
-                {c.name} <span className="builder__threat">{c.statistics.points}</span>
+                {c.name}
+                {leadersOf(c).length > 0 && (
+                  <span
+                    className="builder__leader"
+                    title={`Leadership: ${leadersOf(c)
+                      .map((l) => l.affiliation)
+                      .join(", ")}`}
+                  >
+                    ★
+                  </span>
+                )}
+                <span className="builder__threat">{c.statistics.points}</span>
               </label>
             ))}
           </div>
@@ -429,11 +442,57 @@ const BuilderScreen = () => {
                 {i}
               </p>
             ))}
-            <p>
-              {squadCheck.affiliations.length
-                ? `Squad Affiliation available: ${squadCheck.affiliations.join(", ")}.`
-                : "No affiliation is shared by more than half the squad."}
-            </p>
+            {squadCheck.options.length === 0 ? (
+              <p>
+                No affiliation is shared by more than half the squad, so no
+                Leadership is active.
+              </p>
+            ) : (
+              <ul className="builder__leadership">
+                {squadCheck.options.map((o) => (
+                  <li key={o.name}>
+                    <strong>{o.name}</strong>
+                    {o.forced ? " (required by its leader)" : ""}:{" "}
+                    {o.leaders.length === 0 ? (
+                      <span className="builder__warn">
+                        no {o.name} leader in the squad, so no Leadership is
+                        active.
+                      </span>
+                    ) : o.leaders.length === 1 ? (
+                      <span className="builder__good">
+                        {o.leaders[0].character.name}'s {o.leaders[0].power}{" "}
+                        Leadership is active.
+                      </span>
+                    ) : (
+                      <span>
+                        pick one Leadership to use:{" "}
+                        {o.leaders
+                          .map((l) => `${l.character.name}'s ${l.power}`)
+                          .join(", or ")}
+                        .
+                      </span>
+                    )}
+                  </li>
+                ))}
+                {squadCheck.options.length > 1 && (
+                  <li className="builder__hint">
+                    The squad can choose one of these as its Squad Affiliation.
+                  </li>
+                )}
+              </ul>
+            )}
+            {squadCheck.inactive.length > 0 && (
+              <p className="builder__hint">
+                Inactive Leadership:{" "}
+                {squadCheck.inactive
+                  .map(
+                    (l) =>
+                      `${l.character.name}'s ${l.power} (needs ${l.affiliation})`,
+                  )
+                  .join("; ")}
+                .
+              </p>
+            )}
           </div>
         )}
       </section>

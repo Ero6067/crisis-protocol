@@ -49,7 +49,7 @@ It lists every released character (241 so far) with its pack, photo, stats, affi
 
 - Build a Roster by AMG's rules: 10 characters, 10 Team Tactic cards, and 5 Secure plus 5 Extract Crisis Cards, in the Standard or Extended format.
 - It flags what's missing, duplicate characters, cards not legal in Standard, more than 2 Restricted cards, and tactics whose affiliation isn't on the Roster.
-- A squad preview adds up Threat against a chosen Maximum Threat, catches two versions of the same Alter Ego, and shows which Squad Affiliation is available.
+- A squad preview adds up Threat against a chosen Maximum Threat, catches two versions of the same Alter Ego, shows which Squad Affiliation is available, and whose Leadership is active.
 - The list is saved in the browser.
 
 ## Built with

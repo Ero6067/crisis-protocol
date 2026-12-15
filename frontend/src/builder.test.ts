@@ -2,6 +2,7 @@
 import { describe, it, expect } from "vitest";
 import {
   checkSquad,
+  leadersOf,
   emptyList,
   isPickable,
   parseList,
@@ -152,9 +153,21 @@ describe("checkSquad", () => {
 
 describe("helpers", () => {
   it("leaves out Grunts and stubs, which have no Threat", () => {
-    expect(isPickable(char("agents", null))).toBe(false);
-    expect(isPickable(char("new", null, { dataStatus: "stub" }))).toBe(false);
-    expect(isPickable(char("cap", 3))).toBe(true);
+    const cap = char("cap", 3);
+    expect(isPickable(char("agents", null), [])).toBe(false);
+    expect(isPickable(char("new", null, { dataStatus: "stub" }), [])).toBe(false);
+    expect(isPickable(cap, [cap])).toBe(true);
+  });
+
+  it("leaves out alternate forms, which come with their main form", () => {
+    const wasp = char("wasp", 3, { name: "Wasp", expansion: "CP26" });
+    const tiny = char("wasp-tiny", 3, {
+      name: "Wasp (Tiny)",
+      expansion: "CP26",
+      superpowers: [{ name: "Change Size", type: "Active", text: "This character transforms into Wasp (Normal)." }],
+    });
+    expect(isPickable(wasp, [wasp, tiny])).toBe(true);
+    expect(isPickable(tiny, [wasp, tiny])).toBe(false);
   });
 
   it("warns when a tactic's affiliation isn't on the Roster", () => {
@@ -172,5 +185,64 @@ describe("helpers", () => {
       characters: ["a"],
       format: "extended",
     });
+  });
+});
+
+describe("leadership", () => {
+  const lead = (name: string, text = "") => ({
+    name,
+    type: "Leadership" as const,
+    text,
+  });
+  const cap = char("cap", 4, {
+    alias: "Steve Rogers",
+    affiliation: ["Avengers"],
+    superpowers: [lead("A Day Unlike Any Other (Affiliation: Avengers)")],
+  });
+  const panther = char("panther", 4, {
+    alias: "T'Challa",
+    affiliation: ["Avengers", "Wakanda"],
+    superpowers: [lead("King of Wakanda (Affiliation: Wakanda)")],
+  });
+  const thor = char("thor", 4, { alias: "Thor", affiliation: ["Avengers", "Asgard"] });
+  const loki = char("loki", 5, { alias: "Loki", affiliation: ["Asgard"] });
+  const dormammu = char("dormammu", 6, {
+    alias: "Dormammu",
+    affiliation: ["Dark Dimension"],
+    superpowers: [
+      lead(
+        "Flames of the Faltine (Affiliation: Dark Dimension)",
+        "If Dormammu is included in a Squad, that Squad is affiliated with Dark Dimension and must use this Leadership.",
+      ),
+    ],
+  });
+
+  it("reads the affiliation from the ability's name, in both styles", () => {
+    expect(leadersOf(cap)).toMatchObject([
+      { power: "A Day Unlike Any Other", affiliation: "Avengers", forces: false },
+    ]);
+    const shadowland = char("sd", 4, {
+      superpowers: [lead("Shadow War (Criminal Syndicate)")],
+    });
+    expect(leadersOf(shadowland)[0].affiliation).toBe("Criminal Syndicate");
+  });
+
+  it("turns on the leader of the Squad Affiliation and leaves others off", () => {
+    const r = checkSquad([cap, panther, thor], 20);
+    expect(r.options).toHaveLength(1);
+    expect(r.options[0].name).toBe("Avengers");
+    expect(r.options[0].leaders.map((l) => l.character.index)).toEqual(["cap"]);
+    expect(r.inactive.map((l) => l.affiliation)).toEqual(["Wakanda"]);
+  });
+
+  it("lists an affiliation with no leader in the squad", () => {
+    const r = checkSquad([thor, loki], 20);
+    expect(r.options).toMatchObject([{ name: "Asgard", leaders: [] }]);
+  });
+
+  it("lets a forcing leader set the Squad Affiliation", () => {
+    const r = checkSquad([dormammu, cap, thor], 20);
+    expect(r.options).toMatchObject([{ name: "Dark Dimension", forced: true }]);
+    expect(r.inactive.map((l) => l.character.index)).toEqual(["cap"]);
   });
 });
