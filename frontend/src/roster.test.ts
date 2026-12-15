@@ -15,7 +15,8 @@ import {
   type RosterQuery,
 } from "./roster";
 import { makeCharacter } from "./test/makeCharacter";
-import { isGrunt } from "../../shared/grunts.ts";
+import { gruntOwners, gruntsOf, isGrunt } from "../../shared/grunts.ts";
+import { altFormsOf, isAltForm, mainForm, reserveHost, reservesOf } from "../../shared/forms.ts";
 import realCharacters from "../../backend/data/characters.ts";
 import type { Character } from "../../shared/types";
 
@@ -168,6 +169,7 @@ describe("searching for Leadership", () => {
 });
 
 describe("searching for grunts", () => {
+  const redSkull = makeCharacter({ name: "Red Skull (Hydra)", index: "red-skull-hydra" });
   const troopers = makeCharacter({
     name: "Hydra Troopers",
     superpowers: [{ name: "Grunts [Red Skull, Master of Hydra]", type: "Passive" }],
@@ -187,12 +189,19 @@ describe("searching for grunts", () => {
     name: "Sergeant",
     superpowers: [{ name: "Grunt Work Bonus", type: "Active", cost: 1 }],
   });
-  const team = [storm, troopers, drones, boss];
+  const team = [storm, redSkull, troopers, drones, boss];
 
-  it("'grunt' and 'grunts' show only the grunt units, ignoring capitals", () => {
-    const grunts = ["Hydra Troopers", "Ultron Drones"];
-    expect(names(team, { q: "grunt", sort: "name" })).toEqual(grunts);
-    expect(names(team, { q: " Grunts ", sort: "name" })).toEqual(grunts);
+  it("never lists grunt units on the roster", () => {
+    expect(names(team, { sort: "name" })).toEqual([
+      "Red Skull (Hydra)",
+      "Sergeant",
+      "Storm",
+    ]);
+  });
+
+  it("'grunt' and 'grunts' show the characters that bring grunts, ignoring capitals", () => {
+    expect(names(team, { q: "grunt", sort: "name" })).toEqual(["Red Skull (Hydra)"]);
+    expect(names(team, { q: " Grunts ", sort: "name" })).toEqual(["Red Skull (Hydra)"]);
   });
 
   it("knows which characters are grunts", () => {
@@ -202,12 +211,77 @@ describe("searching for grunts", () => {
     expect(isGrunt(storm)).toBe(false);
   });
 
+  it("finds each real grunt's owners, however the card names them", () => {
+    const owners = (id: string) => {
+      const g = realCharacters.find((c) => c.index === id)!;
+      return gruntOwners(g, realCharacters).map((o) => o.index);
+    };
+    expect(owners("shield-agents")).toEqual(["nick-fury"]);
+    // "Red Skull, Master of Hydra" is Red Skull (Hydra), not the CP01 Red Skull.
+    expect(owners("hydra-troopers")).toEqual(["red-skull-hydra"]);
+    // Two owners in one tag.
+    expect(owners("hand-ninjas").sort()).toEqual(["elektra", "shadowland-daredevil"]);
+    // One name with a comma in it.
+    expect(owners("ultron-drones")).toEqual(["ultron-metal-tyrant"]);
+    expect(owners("sand-construct")).toEqual(["sandman"]);
+  });
+
+  it("every real grunt has an owner, and owners list their grunts", () => {
+    for (const g of realCharacters.filter(isGrunt))
+      expect(gruntOwners(g, realCharacters).length, g.name).toBeGreaterThan(0);
+    const fury = realCharacters.find((c) => c.index === "nick-fury")!;
+    expect(gruntsOf(fury, realCharacters).map((g) => g.index)).toEqual(["shield-agents"]);
+  });
+
   it("every grunt in the real roster has no threat, and everyone else has one or is a stub", () => {
     for (const c of realCharacters) {
       if (isGrunt(c)) expect(c.statistics.points, c.name).toBeNull();
       else if (c.dataStatus !== "stub")
         expect(c.statistics.points, c.name).not.toBeNull();
     }
+  });
+});
+
+describe("alternate forms", () => {
+  const find = (id: string) => realCharacters.find((c) => c.index === id)!;
+
+  it("links each real alternate form to its main form", () => {
+    const pairs = realCharacters
+      .filter((c) => isAltForm(c, realCharacters))
+      .map((c) => [c.index, mainForm(c, realCharacters)!.index])
+      .sort();
+    expect(pairs).toEqual([
+      ["ant-man-tiny", "ant-man"],
+      ["hood-possessed", "hood"],
+      ["ms-marvel-embiggen", "ms-marvel"],
+      ["wasp-tiny", "wasp"],
+    ]);
+    expect(altFormsOf(find("wasp"), realCharacters).map((c) => c.index)).toEqual([
+      "wasp-tiny",
+    ]);
+  });
+
+  it("puts Iron Man (Hulkbuster) on the Hulkbuster's page as its reserve", () => {
+    const ironMan = find("iron-man-hulkbuster");
+    expect(reserveHost(ironMan, realCharacters)?.index).toBe("hulkbuster");
+    expect(reservesOf(find("hulkbuster"), realCharacters).map((c) => c.index)).toEqual([
+      "iron-man-hulkbuster",
+    ]);
+    expect(names(realCharacters, { sort: "name" })).not.toContain("Iron Man (Hulkbuster)");
+  });
+
+  it("doesn't treat a different version as a form", () => {
+    // Red Skull (Hydra) is its own character from another pack, not a form of Red Skull.
+    expect(isAltForm(find("red-skull-hydra"), realCharacters)).toBe(false);
+  });
+
+  it("keeps forms off the roster, and searching a form finds its main form", () => {
+    const listed = names(realCharacters, { sort: "name" });
+    expect(listed).not.toContain("Wasp (Tiny)");
+    expect(listed).toContain("Wasp");
+    expect(names(realCharacters, { q: "embiggened", sort: "name" })).toEqual([
+      "Ms. Marvel",
+    ]);
   });
 });
 

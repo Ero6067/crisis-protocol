@@ -4,6 +4,7 @@ import Character from "../components/Character";
 import RosterList from "../components/RosterList";
 import ViewToggle, { useSavedView } from "../components/ViewToggle";
 import { useCharacters } from "../data";
+import { onRoster } from "../../../shared/forms.ts";
 import { shownAffiliations } from "../utils";
 import {
   COLLECTION_FILTERS,
@@ -130,7 +131,8 @@ const HomeScreen = () => {
         <div className="result-bar" aria-live="polite">
           <span>
             Showing <strong>{results.length}</strong> of{" "}
-            <strong>{characters.length}</strong> characters
+            <strong>{characters.filter((c) => onRoster(c, characters)).length}</strong>{" "}
+            characters
           </span>
           <div className="result-bar__actions">
             {filtered && (
