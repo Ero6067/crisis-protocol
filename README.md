@@ -45,6 +45,13 @@ It lists every released character (251 so far) with its pack, photo, stats, affi
 - Search by name, token, rule, pack or format ("Extended"), filter by type and owned status, and switch between card tiles and a compact list.
 - Click a card for its own page, and Previous / Next to step through the cards.
 
+**List Builder** (experimental)
+
+- Build a Roster by AMG's rules: 10 characters, 10 Team Tactic cards, and 5 Secure plus 5 Extract Crisis Cards, in the Standard or Extended format.
+- It flags what's missing, duplicate characters, cards not legal in Standard, more than 2 Restricted cards, and tactics whose affiliation isn't on the Roster.
+- A squad preview adds up Threat against a chosen Maximum Threat, catches two versions of the same Alter Ego, and shows which Squad Affiliation is available.
+- The list is saved in the browser.
+
 ## Built with
 
 TypeScript throughout.
@@ -93,11 +100,12 @@ backend/
 shared/types.ts        the shape of a character, a tactic card and a crisis card, used by both backend and frontend
 shared/grunts.ts       how the app tells a grunt unit from a character (its "Grunts [...]" ability)
 frontend/src/
-  screens/             the roster, character, Team Tactics, tactic card, Crisis Cards and crisis card pages
+  screens/             the roster, character, Team Tactics, tactic card, Crisis Cards, crisis card and List Builder pages
   components/          header, footer, tiles, list and character art
   roster.ts            roster search, filter and sort logic
   tactics.ts           Team Tactics search and filters
   crisis.ts            Crisis Cards search and filters
+  builder.ts           List Builder roster and squad rules
   cardSide.ts          merges a card's injured side over its healthy side
 scripts/check-data.ts  data checks TypeScript can't do
 docs/TESTING.md        a beginner's guide to the tests
@@ -117,7 +125,7 @@ The data was gathered from the [Atomic Mass Games product gallery](https://www.a
 
 ## Tests
 
-Automated tests cover the roster search, filters and sorting, the healthy / injured stat card merge, the Team Tactics search and filters, and the Crisis Cards search and filters. Run them with `npm test`. GitHub also runs `npm run check` and a production build on every push; the badge at the top shows whether the latest run passed. See [docs/TESTING.md](docs/TESTING.md) for how they work and how to add your own.
+Automated tests cover the roster search, filters and sorting, the healthy / injured stat card merge, the Team Tactics search and filters, the Crisis Cards search and filters, and the List Builder's roster and squad rules. Run them with `npm test`. GitHub also runs `npm run check` and a production build on every push; the badge at the top shows whether the latest run passed. See [docs/TESTING.md](docs/TESTING.md) for how they work and how to add your own.
 
 ## Changes
 

@@ -50,6 +50,10 @@ export const tacticsLoader = (): Promise<TacticCard[]> => {
   return tacticsRequest;
 };
 
+/** Route loader for the List Builder: the Team Tactic and Crisis cards together. */
+export const builderLoader = (): Promise<[TacticCard[], CrisisCard[]]> =>
+  Promise.all([tacticsLoader(), crisisLoader()]);
+
 let crisisRequest: Promise<CrisisCard[]> | null = null;
 
 /** Route loader for the Crisis Cards page. Fetches the cards the first time, then reuses the result. */

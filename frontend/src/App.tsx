@@ -14,7 +14,13 @@ import TacticsScreen from "./screens/TacticsScreen";
 import TacticScreen from "./screens/TacticScreen";
 import CrisisCardsScreen from "./screens/CrisisCardsScreen";
 import CrisisScreen from "./screens/CrisisScreen";
-import { charactersLoader, crisisLoader, tacticsLoader } from "./data";
+import BuilderScreen from "./screens/BuilderScreen";
+import {
+  builderLoader,
+  charactersLoader,
+  crisisLoader,
+  tacticsLoader,
+} from "./data";
 
 // Header and footer around every page.
 const Shell = ({ children }: { children: ReactNode }) => (
@@ -114,6 +120,12 @@ const router = createBrowserRouter(
           path: "crisis",
           element: <CrisisCardsScreen />,
           loader: crisisLoader,
+          errorElement: <CrisisError />,
+        },
+        {
+          path: "builder",
+          element: <BuilderScreen />,
+          loader: builderLoader,
           errorElement: <CrisisError />,
         },
         {

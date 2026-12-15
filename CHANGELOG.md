@@ -8,6 +8,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.18.0] - 2026-12-14
+
+### Added
+- A **List Builder** tab (experimental, on the `list-builder` branch). It builds a Roster by AMG's Core Rules: 10 characters, 10 Team Tactic cards, and 5 Secure plus 5 Extract Crisis Cards.
+  - Standard or Extended format. Standard hides rotated-out cards and allows at most 2 Restricted Team Tactics (Brace for Impact, Fall Back, Indomitable, Patch Up, Sacrifice), per AMG's Formats document effective 12/1/2026.
+  - Flags missing cards, two characters with the same name and Alter Ego, and Team Tactics whose affiliation nobody on the Roster has.
+  - An "Only what I own" filter for the picker.
+  - A squad preview: pick Roster characters, choose a Maximum Threat (15 to 20), and see the total Threat, shared Alter Egos and which Squad Affiliation (more than half the squad) is available.
+  - The list is saved in the browser. Grunts and characters without a stat card yet can't be added.
+- Tests for the roster and squad rules.
+
 ## [3.17.8] - 2026-12-14
 
 ### Changed
