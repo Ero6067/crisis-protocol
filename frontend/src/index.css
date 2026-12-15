@@ -1837,6 +1837,80 @@ a.chip:hover {
   }
 }
 
+/* ---------- grunt units inside their owner's profile ---------- */
+.grunt-card {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--grunt);
+  background: var(--ink);
+  /* also used for alternate forms, which get the threat colour below */
+  padding: 0.8rem 0.9rem;
+  margin-top: 0.8rem;
+  scroll-margin-top: calc(var(--header-h, 64px) + 1rem);
+}
+
+.grunt-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.7rem;
+}
+
+.grunt-card__art {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  background: var(--art-bg);
+}
+
+.grunt-card__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.grunt-card h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.grunt-card__meta {
+  margin: 0.15rem 0 0;
+  color: var(--grunt);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.grunt-card__meta svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.grunt-card__stats {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.4rem;
+  margin-bottom: 0.7rem;
+}
+
+@media (max-width: 560px) {
+  .grunt-card__stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+#h-forms ~ .grunt-card,
+#h-reserves ~ .grunt-card {
+  border-left-color: var(--threat);
+}
+
+#h-forms ~ .grunt-card .grunt-card__meta,
+#h-reserves ~ .grunt-card .grunt-card__meta {
+  color: var(--threat);
+}
+
 /* ---------- List Builder ---------- */
 .builder__toolbar {
   align-items: flex-end;

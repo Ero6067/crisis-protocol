@@ -1,10 +1,16 @@
 import { useState, useEffect, useMemo } from "react";
-import { Link, useParams, useLocation } from "react-router";
+import { Link, Navigate, useParams, useLocation } from "react-router";
 import { useCharacters } from "../data";
 import { cardSide, type Side } from "../cardSide";
 import CharacterArt from "../components/CharacterArt";
 import GruntIcon from "../components/GruntIcon";
-import { isGrunt } from "../../../shared/grunts.ts";
+import { gruntsOf, isGrunt } from "../../../shared/grunts.ts";
+import {
+  altFormsOf,
+  hostOf,
+  onRoster,
+  reservesOf,
+} from "../../../shared/forms.ts";
 import {
   show,
   speedName,
@@ -14,6 +20,7 @@ import {
   shownAffiliations,
 } from "../utils";
 import type {
+  Attack,
   AttackType,
   Character,
   Defence,
@@ -60,6 +67,106 @@ const PowerBlock = ({ power: p }: { power: Superpower }) => (
   </div>
 );
 
+// One attack: name, type, Range, Strength and Power cost, then its effects.
+const AttackBlock = ({ attack: a }: { attack: Attack }) => (
+  <div className={`attack attack--${typeClass(a.type)}`}>
+    <div className="attack__top">
+      <div>
+        <span className="attack__name">{a.name}</span>
+        <span className={`attack__type type-${typeClass(a.type)}`}>
+          {a.type}
+        </span>
+      </div>
+      <dl className="attack__nums">
+        <div className="attack__num">
+          <dt>Range</dt>
+          <dd>{show(a.range)}</dd>
+        </div>
+        <div className="attack__num">
+          <dt>Strength</dt>
+          <dd>{show(a.damage)}</dd>
+        </div>
+        <div className="attack__num attack__num--power">
+          <dt>Power</dt>
+          <dd>{show(a.cost)}</dd>
+        </div>
+      </dl>
+    </div>
+    {a.desc.length > 0 && (
+      <ul>
+        {a.desc.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+    )}
+  </div>
+);
+
+// The stat card of a grunt unit or an alternate form, shown inside the profile it belongs to.
+const LinkedCard = ({ character: g }: { character: Character }) => {
+  const { statistics: s, defence: d } = g;
+  const grunt = isGrunt(g);
+  return (
+    <article className="grunt-card" id={`card-${g.index}`}>
+      <div className="grunt-card__head">
+        <div className="grunt-card__art">
+          <CharacterArt
+            character={g}
+            alt={`${g.name} miniature`}
+            placeholderSize="2rem"
+          />
+        </div>
+        <div>
+          <h3>{g.name}</h3>
+          <p className="grunt-card__meta">
+            {grunt ? (
+              <>
+                <GruntIcon /> Grunt
+              </>
+            ) : (
+              <>Threat {show(s.points)}</>
+            )}{" "}
+            · {g.expansion}
+            {g.baseType && g.baseType !== "TBD" ? ` · ${g.baseType} base` : ""}
+          </p>
+        </div>
+      </div>
+      <div className="grunt-card__stats">
+        <div className="stat">
+          <b>{show(s.health)}</b>
+          <span>Stamina</span>
+        </div>
+        <div className="stat">
+          <b>{show(s.speed)}</b>
+          <span>Speed</span>
+        </div>
+        <div className="stat">
+          <b>{show(s.height)}</b>
+          <span>Size</span>
+        </div>
+        <div className="stat stat--physical">
+          <b>{show(d.physical)}</b>
+          <span>Physical</span>
+        </div>
+        <div className="stat stat--energy">
+          <b>{show(d.energy)}</b>
+          <span>Energy</span>
+        </div>
+        <div className="stat stat--mystic">
+          <b>{show(d.mystic)}</b>
+          <span>Mystic</span>
+        </div>
+      </div>
+      {g.attacks.map((att) => (
+        <AttackBlock key={att.name} attack={att} />
+      ))}
+      {g.superpowers.map((p) => (
+        <PowerBlock key={p.name} power={p} />
+      ))}
+    </article>
+  );
+};
+
 // "Horsemen Card" -> "Horsemen Cards"; a mix of kinds falls back to "Other Cards".
 const extraCardsHeading = (cards: ExtraCard[]) => {
   const kinds = new Set(cards.map((c) => c.kind));
@@ -88,20 +195,38 @@ const CharacterScreen = () => {
     setSide("healthy");
   }, [id]);
 
+  // Arriving from a grunt's or alternate form's old link (#card-…), scroll to its card.
+  useEffect(() => {
+    if (location.hash.startsWith("#card-"))
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }, [id, location.hash]);
+
   // Prev / next follow release order, like flipping through the binder.
   const { character, prev, next } = useMemo<Neighbours>(() => {
-    const ordered = [...characters].sort((a, b) =>
-      compareExpansion(a.expansion, b.expansion),
-    );
+    // Grunts and alternate forms aren't on the roster, so browsing skips them.
+    const ordered = characters
+      .filter((c) => onRoster(c, characters))
+      .sort((a, b) => compareExpansion(a.expansion, b.expansion));
     const i = ordered.findIndex((c) => c.index === id);
     return {
-      character: ordered[i],
+      character: characters.find((c) => c.index === id),
       prev: i > 0 ? ordered[i - 1] : null,
       next: i >= 0 && i < ordered.length - 1 ? ordered[i + 1] : null,
     };
   }, [characters, id]);
 
   const backTo = (location.state as LocationState | null)?.from || "/";
+
+  // A grunt's or alternate form's own page goes to the profile it belongs to.
+  const owner = character && hostOf(character, characters);
+  if (character && owner)
+    return (
+      <Navigate
+        to={`/character/${owner.index}#card-${character.index}`}
+        state={location.state}
+        replace
+      />
+    );
 
   if (!character) {
     return (
@@ -130,6 +255,15 @@ const CharacterScreen = () => {
     card.changedStats.includes(key);
   const changedDef = (key: keyof Defence) => card.changedDefence.includes(key);
   const affiliations = shownAffiliations(character);
+  const grunts = gruntsOf(character, characters);
+  const forms = altFormsOf(character, characters);
+  // On its own page a character with an alternate form is titled as its stat card names it,
+  // "Wasp (Normal)", to pair with the "Wasp (Tiny)" card below. The roster shows just "Wasp".
+  const title =
+    forms.length > 0 && !/\)$/.test(character.name)
+      ? `${character.name} (Normal)`
+      : character.name;
+  const reserves = reservesOf(character, characters);
 
   return (
     <div className="container">
@@ -153,7 +287,7 @@ const CharacterScreen = () => {
         <div>
           <div className="detail__head">
             <span className="code">{character.expansion}</span>
-            <h1>{character.name}</h1>
+            <h1>{title}</h1>
             {character.alias && <p className="alias">{character.alias}</p>}
           </div>
 
@@ -308,42 +442,7 @@ const CharacterScreen = () => {
                 )}
               </h2>
               {attacks.map((att) => (
-                <div
-                  key={att.name}
-                  className={`attack attack--${typeClass(att.type)}`}
-                >
-                  <div className="attack__top">
-                    <div>
-                      <span className="attack__name">{att.name}</span>
-                      <span
-                        className={`attack__type type-${typeClass(att.type)}`}
-                      >
-                        {att.type}
-                      </span>
-                    </div>
-                    <dl className="attack__nums">
-                      <div className="attack__num">
-                        <dt>Range</dt>
-                        <dd>{show(att.range)}</dd>
-                      </div>
-                      <div className="attack__num">
-                        <dt>Strength</dt>
-                        <dd>{show(att.damage)}</dd>
-                      </div>
-                      <div className="attack__num attack__num--power">
-                        <dt>Power</dt>
-                        <dd>{show(att.cost)}</dd>
-                      </div>
-                    </dl>
-                  </div>
-                  {att.desc.length > 0 && (
-                    <ul>
-                      {att.desc.map((line) => (
-                        <li key={line}>{line}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
+                <AttackBlock key={att.name} attack={att} />
               ))}
             </section>
           )}
@@ -358,6 +457,46 @@ const CharacterScreen = () => {
               </h2>
               {powers.map((p) => (
                 <PowerBlock key={p.name} power={p} />
+              ))}
+            </section>
+          )}
+
+          {grunts.length > 0 && (
+            <section className="section panel" aria-labelledby="h-grunts">
+              <h2 id="h-grunts">Grunts</h2>
+              <p className="side-note">
+                Grunt units {character.name} brings into play. They have no
+                Threat of their own.
+              </p>
+              {grunts.map((g) => (
+                <LinkedCard key={g.index} character={g} />
+              ))}
+            </section>
+          )}
+
+          {forms.length > 0 && (
+            <section className="section panel" aria-labelledby="h-forms">
+              <h2 id="h-forms">
+                {forms.length === 1 ? "Alternate Form" : "Alternate Forms"}
+              </h2>
+              <p className="side-note">
+                The stat card {character.name} transforms into during the game.
+              </p>
+              {forms.map((f) => (
+                <LinkedCard key={f.index} character={f} />
+              ))}
+            </section>
+          )}
+
+          {reserves.length > 0 && (
+            <section className="section panel" aria-labelledby="h-reserves">
+              <h2 id="h-reserves">Reserve</h2>
+              <p className="side-note">
+                The character {character.name} places into play during the
+                game. It isn't picked for the squad on its own.
+              </p>
+              {reserves.map((r) => (
+                <LinkedCard key={r.index} character={r} />
               ))}
             </section>
           )}

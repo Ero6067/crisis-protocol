@@ -7,13 +7,13 @@
 
 A collection tracker and character reference for **Marvel: Crisis Protocol**, the tabletop miniatures game by Atomic Mass Games.
 
-It lists every released character (251 so far) with its pack, photo, stats, affiliations, attacks and superpowers, and tracks which miniatures I own and have painted. It also tracks which Team Tactic and Crisis cards I own.
+It lists every released character (241 so far) with its pack, photo, stats, affiliations, attacks and superpowers, and tracks which miniatures I own and have painted. Grunt units, alternate forms like Wasp (Tiny), and Iron Man (Hulkbuster), whom the Hulkbuster places into play, are shown on the page of the character they belong to. It also tracks which Team Tactic and Crisis cards I own.
 
 ## Features
 
 **Roster**
 
-- Search by name, alias, pack code or superpower. Searching "leadership" lists every character with a Leadership ability, and searching "grunt" lists only the grunt units (Hydra Troopers, Hand Ninjas and the like), which carry a squad badge in place of a threat value. Apocalypse's page also lists his Horsemen Cards, and searching a Horsemen power finds him.
+- Search by name, alias, pack code or superpower. Searching "leadership" lists every character with a Leadership ability, and searching "grunt" lists the characters that bring grunt units. Grunts (Hydra Troopers, Hand Ninjas and the like) aren't on the roster; their stat cards appear in a Grunts section on their owner's page. Alternate forms (Wasp (Tiny), Ant-Man (Tiny), Ms. Marvel (Embiggened), Hood (Possessed)) appear in an Alternate Form section on their main form's page, and searching a form's name finds it. Apocalypse's page also lists his Horsemen Cards, and searching a Horsemen power finds him.
 - Filter by affiliation or collection status, and sort by release order, name or Threat.
 - Switch between photo tiles and a compact list. The app remembers your choice.
 - Filters are kept in the address bar, so a filtered view can be bookmarked, and "Back to roster" returns to the same list.
@@ -98,7 +98,8 @@ backend/
   data/tactics.ts      every Team Tactic card
   data/crisis.ts       every Crisis Card
 shared/types.ts        the shape of a character, a tactic card and a crisis card, used by both backend and frontend
-shared/grunts.ts       how the app tells a grunt unit from a character (its "Grunts [...]" ability)
+shared/grunts.ts       how the app tells a grunt unit from a character (its "Grunts [...]" ability) and finds who it belongs to
+shared/forms.ts        how the app spots alternate forms (like Wasp (Tiny)) and reserves (Iron Man (Hulkbuster)), and who they belong to
 frontend/src/
   screens/             the roster, character, Team Tactics, tactic card, Crisis Cards, crisis card and List Builder pages
   components/          header, footer, tiles, list and character art

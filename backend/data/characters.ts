@@ -4225,7 +4225,7 @@ const characters: Character[] = [
   },
   {
     index: 'wasp',
-    name: 'Wasp (Normal)',
+    name: 'Wasp',
     alias: 'Janet Van Dyne',
     statistics: {
       health: 6,
@@ -4349,7 +4349,7 @@ const characters: Character[] = [
   },
   {
     index: 'ant-man',
-    name: 'Ant-Man (Normal)',
+    name: 'Ant-Man',
     alias: 'Scott Lang',
     statistics: {
       health: 6,
@@ -10656,7 +10656,7 @@ const characters: Character[] = [
   },
   {
     index: 'hood',
-    name: 'Hood (Normal)',
+    name: 'Hood',
     alias: 'Parker Robbins',
     statistics: {
       health: 5,

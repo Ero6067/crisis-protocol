@@ -19,6 +19,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   - The list is saved in the browser. Grunts and characters without a stat card yet can't be added.
 - Tests for the roster and squad rules.
 
+## [3.17.9] - 2026-12-14
+
+### Changed
+- Grunt units are no longer on the roster. Each grunt's stat card (stats, defences, attacks and superpowers) now appears in a **Grunts** section on the page of the character that brings it: S.H.I.E.L.D. Agents on Nick Fury, Hydra Troopers on Red Skull (Hydra), Hand Ninjas on both Elektra and Shadowland Daredevil, Ultron Drones on Ultron, Metal Tyrant, and Sand Construct on Sandman.
+- A grunt's old page link now opens its owner's page, scrolled to the grunt. Previous / Next skip grunts.
+- Searching "grunt" lists the characters that bring grunts.
+- Alternate forms are folded in the same way. Wasp (Tiny), Ant-Man (Tiny), Ms. Marvel (Embiggened) and Hood (Possessed) are no longer on the roster; each appears in an **Alternate Form** section on its main form's page, and their old links open that page. Searching a form's name (e.g. "embiggened") finds the main form.
+- Iron Man (Hulkbuster), whom the Hulkbuster places into play when it's injured, is folded in too: he's in a **Reserve** section on the Hulkbuster's page instead of on the roster.
+- The roster count is now 241.
+- Wasp, Ant-Man and Hood drop "(Normal)" from their names on the roster. Their own pages, and Ms. Marvel's, still title them "(Normal)" to pair with the alternate form shown below.
+
 ## [3.17.8] - 2026-12-14
 
 ### Changed
