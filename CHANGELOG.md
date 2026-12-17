@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.18.4] - 2026-12-16
+
+### Changed
+- The List Builder is merged into main and live on the site, no longer experimental. The `list-builder` branch is kept for future work.
+
 ## [3.18.3] - 2026-12-16
 
 ### Removed

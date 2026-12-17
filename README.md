@@ -45,7 +45,7 @@ It lists every released character (241 so far) with its pack, photo, stats, affi
 - Search by name, token, rule, pack or format ("Extended"), filter by type and owned status, and switch between card tiles and a compact list.
 - Click a card for its own page, and Previous / Next to step through the cards.
 
-**List Builder** (experimental)
+**List Builder**
 
 - Build a Roster by AMG's rules: 10 characters, 10 Team Tactic cards, and 5 Secure plus 5 Extract Crisis Cards, in the Standard or Extended format.
 - It flags what's missing, duplicate characters, cards not legal in Standard, more than 2 Restricted cards, and tactics whose affiliation isn't on the Roster.
