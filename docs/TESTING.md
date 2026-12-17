@@ -7,12 +7,12 @@ This project has automated tests for two pieces of logic that are easy to break 
 A test is a small program that runs a piece of your code with known input and checks the result. For example:
 
 ```ts
-it("'wanted' (the Wishlist) keeps characters you don't own", () => {
+it("'wanted' (Don't own yet) keeps characters you don't own", () => {
   expect(names(roster, { collection: "wanted" })).toEqual(["Magneto"]);
 });
 ```
 
-This says: given a roster of Storm (owned), Cyclops (owned) and Magneto (not owned), the Wishlist filter should return only Magneto. If someone later changes the filter and it starts returning Storm too, this test fails and tells you exactly which behaviour broke.
+This says: given a roster of Storm (owned), Cyclops (owned) and Magneto (not owned), the "Don't own yet" filter should return only Magneto. If someone later changes the filter and it starts returning Storm too, this test fails and tells you exactly which behaviour broke.
 
 The value of tests is that they check everything, every time, in under a second. Clicking through every filter combination in the browser after each change isn't realistic; running `npm test` is.
 

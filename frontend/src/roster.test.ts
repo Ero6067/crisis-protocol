@@ -83,7 +83,7 @@ describe("collection filters", () => {
     expect(names(roster, { collection: "unpainted" })).toEqual(["Cyclops"]);
   });
 
-  it("'wanted' (the Wishlist) keeps characters you don't own", () => {
+  it("'wanted' (Don't own yet) keeps characters you don't own", () => {
     expect(names(roster, { collection: "wanted" })).toEqual(["Magneto"]);
   });
 });
@@ -383,7 +383,7 @@ describe("with the real roster", () => {
   const count = (collection: RosterQuery["collection"]) =>
     filterRoster(realCharacters, { ...everything, collection }).length;
 
-  it("owned plus wishlist adds up to everyone", () => {
+  it("owned plus not-owned adds up to everyone", () => {
     expect(count("owned") + count("wanted")).toBe(count("all"));
   });
 

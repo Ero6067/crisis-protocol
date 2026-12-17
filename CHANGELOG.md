@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.17.10] - 2026-12-16
+
+### Removed
+- The **Wishlist** header tab. Characters you don't own yet are still one click away with the Collection filter's "Don't own yet" option.
+
 ## [3.17.9] - 2026-12-14
 
 ### Changed

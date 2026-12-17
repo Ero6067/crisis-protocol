@@ -17,7 +17,7 @@ It lists every released character (241 so far) with its pack, photo, stats, affi
 - Filter by affiliation or collection status, and sort by release order, name or Threat.
 - Switch between photo tiles and a compact list. The app remembers your choice.
 - Filters are kept in the address bar, so a filtered view can be bookmarked, and "Back to roster" returns to the same list.
-- Header tabs jump straight to **My Collection** and the **Wishlist** (not owned yet). The Collection filter can also show owned models that aren't painted yet.
+- A header tab jumps straight to **My Collection**. The Collection filter can also show owned models that aren't painted yet, or characters I don't own yet.
 
 **Everywhere**
 

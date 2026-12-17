@@ -50,9 +50,6 @@ const Header = () => {
             <NavLink to="/?collection=owned" className={() => tab("owned")}>
               <span>My Collection</span>
             </NavLink>
-            <NavLink to="/?collection=wanted" className={() => tab("wanted")}>
-              <span>Wishlist</span>
-            </NavLink>
             <NavLink to="/tactics">
               <span>Team Tactics</span>
             </NavLink>
