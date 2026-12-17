@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.18.3] - 2026-12-16
+
+### Removed
+- Brought in main's 3.17.10: the **Wishlist** header tab is gone here too. The Collection filter's "Don't own yet" option still shows characters you don't own.
+
 ## [3.18.2] - 2026-12-14
 
 ### Changed
@@ -32,6 +37,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   - A squad preview: pick Roster characters, choose a Maximum Threat (15 to 20), and see the total Threat, shared Alter Egos and which Squad Affiliation (more than half the squad) is available.
   - The list is saved in the browser. Grunts and characters without a stat card yet can't be added.
 - Tests for the roster and squad rules.
+
+## [3.17.10] - 2026-12-16
+
+### Removed
+- The **Wishlist** header tab. Characters you don't own yet are still one click away with the Collection filter's "Don't own yet" option.
 
 ## [3.17.9] - 2026-12-14
 

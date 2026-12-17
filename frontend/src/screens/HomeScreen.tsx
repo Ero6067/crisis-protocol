@@ -19,7 +19,7 @@ const TITLES: Record<CollectionKey, [title: string, subtitle: string]> = {
   owned: ["My Collection", "Miniatures on your shelf"],
   painted: ["Painted", "Table-ready and looking good"],
   unpainted: ["Unpainted", "Owned but still grey plastic"],
-  wanted: ["Wishlist", "Characters you don't own yet"],
+  wanted: ["Not Owned Yet", "Characters you don't own yet"],
 };
 
 const HomeScreen = () => {
