@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.18.5] - 2026-12-18
+
+### Changed
+- The List Builder's character lists no longer show the pack code (like CP01). The picker shows affiliations and Owned; the Roster shows the alias.
+
 ## [3.18.4] - 2026-12-16
 
 ### Changed

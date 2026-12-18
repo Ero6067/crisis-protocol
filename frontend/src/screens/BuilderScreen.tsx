@@ -205,7 +205,7 @@ const BuilderScreen = () => {
                 </span>
                 <Link to={`/character/${c.index}`} className="builder__row-name">
                   {c.name}
-                  <small>{c.alias || c.expansion}</small>
+                  {c.alias && <small>{c.alias}</small>}
                 </Link>
                 <span className="builder__threat" title="Threat">
                   {c.statistics.points}
@@ -573,7 +573,7 @@ const CharacterPick = ({
     <span className="builder__row-name">
       {c.name}
       <small>
-        {c.expansion} · {c.affiliation.filter((a) => a !== "TBD").slice(0, 2).join(" · ")}
+        {c.affiliation.filter((a) => a !== "TBD").slice(0, 2).join(" · ")}
         {isYes(c.owned) ? " · Owned" : ""}
       </small>
     </span>
